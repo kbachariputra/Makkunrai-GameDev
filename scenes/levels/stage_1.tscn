@@ -115,12 +115,12 @@ tile_set = SubResource("TileSet_8gl46")
 
 [node name="npc_kucing" parent="." unique_id=915670387 instance=ExtResource("2_j2bik")]
 unique_name_in_owner = true
-position = Vector2(1157, 846)
+position = Vector2(1153, 872)
 scale = Vector2(3, 3)
 npc_name = "Kucing Hitam"
-dialogue_lines = Array[String](["Kamu pasti baru pertama kali di sini ya?", "Pergilah cari anakmu yang berharga itu."])
+dialogue_lines = Array[String](["Kamu pasti baru pertama kali di sini ya?", "Pergilah cari anak tersayangmu itu..."])
 
-[node name="npc_dialogue" parent="." unique_id=1782790949 instance=ExtResource("3_g43sa")]
+[node name="npc_dialogue" parent="npc_kucing" unique_id=1782790949 instance=ExtResource("3_g43sa")]
 unique_name_in_owner = true
 
 [node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("4_rpiws")]
