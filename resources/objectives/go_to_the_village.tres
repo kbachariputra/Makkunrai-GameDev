@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://cvee5sds6cuji"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_bnooq"]
+
+[resource]
+script = ExtResource("1_bnooq")
+id = "go_to_the_village"
+title = "Go to The Village"
+description = "Go outside the house and into The Village"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"
