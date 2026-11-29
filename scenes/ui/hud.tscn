@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fmfcd4vhchl2"]
 
 [ext_resource type="Script" uid="uid://ddfge58biqel" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
+[ext_resource type="PackedScene" uid="uid://bsmc5qy6ii8q4" path="res://scenes/ui/objective_ui/objective_tracker.tscn" id="2_hqnrr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqnrr"]
 bg_color = Color(0.6, 0.85882354, 0.6, 1)
@@ -30,3 +31,6 @@ layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_hqnrr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8qguk")
 value = 70.0
+
+[node name="objective_tracker" parent="MarginContainer/VBoxContainer" unique_id=1833514098 instance=ExtResource("2_hqnrr")]
+layout_mode = 2
