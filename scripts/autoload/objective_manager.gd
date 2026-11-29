@@ -79,7 +79,7 @@ func _complete_objective(id: String) -> void:
 	objective_completed.emit(objective)
 
 
-# --- Questions other scripts can ask ---
+# --- Other scripts can call these to get info on objectives ---
 
 func is_active(id: String) -> bool:
 	return active_objectives.has(id)
@@ -94,7 +94,7 @@ func get_active_objectives() -> Array:
 	return active_objectives.values()
 
 
-# Call this when starting a new game
+# Reset the objective manager
 func reset() -> void:
 	active_objectives.clear()
 	completed_objectives.clear()
