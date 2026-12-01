@@ -2,6 +2,8 @@ extends StaticBody2D
 
 @export var npc_name: String = ""
 
+@export var objective_id: String = ""
+
 # baris dialog
 @export_multiline var dialogue_lines: Array[String] = []
 
@@ -23,12 +25,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			dialogue_box.next_line()
 			if not dialogue_box.is_active:
 				prompt_label.visible = true
+				ObjectiveManager.add_progress(objective_id)
 
+# signal to detect if the player gets within range npc
 func _on_interaction_area_body_entered(body: Node2D) -> void:
 	if body.name == "sang_ibu":
 		player_in_range = true
 		prompt_label.visible = true
 
+# signal to detect if the player exits range of npc
 func _on_interaction_area_body_exited(body: Node2D) -> void:
 	if body.name == "sang_ibu":
 		player_in_range = false
