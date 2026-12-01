@@ -118,6 +118,7 @@ unique_name_in_owner = true
 position = Vector2(1153, 872)
 scale = Vector2(3, 3)
 npc_name = "Kucing Hitam"
+objective_id = "talk_to_kucing_hitam"
 dialogue_lines = Array[String](["Kamu pasti baru pertama kali di sini ya?", "Pergilah cari anak tersayangmu itu..."])
 
 [node name="npc_dialogue" parent="npc_kucing" unique_id=1782790949 instance=ExtResource("3_g43sa")]
