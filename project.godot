@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 ObjectiveManager="*uid://dq3joee1wp1bb"
+ScreenFader="*uid://dt4ihdgyaujlq"
 
 [display]
 

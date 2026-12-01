@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dt4ihdgyaujlq"]
+
+[ext_resource type="Script" uid="uid://cnehsumv8gd7j" path="res://scenes/ui/screen_fader.gd" id="1_tp13w"]
+
+[node name="screen_fader" type="CanvasLayer" unique_id=891754531]
+layer = 100
+script = ExtResource("1_tp13w")
+
+[node name="fade_rectangle" type="ColorRect" parent="." unique_id=56895356]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
