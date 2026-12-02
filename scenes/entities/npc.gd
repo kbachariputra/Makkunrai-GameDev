@@ -3,10 +3,7 @@ extends StaticBody2D
 @export var npc_name: String = ""
 
 # baris dialog
-@export_multiline var dialogue_lines: Array[String] = [
-	"Halo! Apakah kamu seorang Eyekon?",
-	"BTS DISBAND 2027!!!"
-]
+@export_multiline var dialogue_lines: Array[String] = []
 
 @onready var prompt_label: Label = $prompt_label
 
