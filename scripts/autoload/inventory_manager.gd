@@ -27,7 +27,7 @@ func _load_definitions() -> void:
 
 		var resource := load(ITEMS_FOLDER + clean_name)
 		if resource is ItemData:
-			definitions[resource.id] = resource
+			definitions[resource.item_id] = resource
 	
 # Add item
 func add_item(id: String, amount: int) -> int:
