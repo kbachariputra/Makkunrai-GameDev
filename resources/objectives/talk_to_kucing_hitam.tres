@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://by2wfqsxvcl3o"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_6khi1"]
+
+[resource]
+script = ExtResource("1_6khi1")
+id = "talk_to_kucing_hitam"
+title = "Talk to The Kucing Hitam"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"

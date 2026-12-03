@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bsmc5qy6ii8q4"]
+
+[ext_resource type="Script" uid="uid://bhsftlbtbw0ci" path="res://scenes/ui/objective_ui/objective_tracker.gd" id="1_nv804"]
+[ext_resource type="PackedScene" uid="uid://b6hnbb2bnar41" path="res://scenes/ui/objective_ui/objective_row.tscn" id="2_qds3a"]
+
+[node name="objective_tracker" type="VBoxContainer" unique_id=1833514098]
+script = ExtResource("1_nv804")
+
+[node name="objective_row" parent="." unique_id=1583288392 instance=ExtResource("2_qds3a")]
+layout_mode = 2

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6hnbb2bnar41"]
+
+[ext_resource type="Script" uid="uid://b4pif06a81eqt" path="res://scenes/ui/objective_ui/objective_row.gd" id="1_xej0b"]
+
+[node name="objective_row" type="HBoxContainer" unique_id=1583288392]
+script = ExtResource("1_xej0b")
+
+[node name="title" type="Label" parent="." unique_id=725489246]
+layout_mode = 2
+
+[node name="progress" type="Label" parent="." unique_id=954089100]
+layout_mode = 2
