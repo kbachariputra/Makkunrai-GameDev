@@ -39,7 +39,7 @@ func add_item(id: String, amount: int) -> int:
 		return amount
 	
 	var item: ItemData = definitions[id]
-	var leftover: int = 0
+	var leftover: int = amount
 	
 	for i in inventory.size():
 		var slot := inventory[i]
