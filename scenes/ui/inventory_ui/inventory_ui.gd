@@ -25,5 +25,7 @@ func _refresh_slot(index: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory") and visible == false:
 		visible = true
+		$"../Hotbar".visible = false
 	elif event.is_action_pressed("toggle_inventory") and visible == true:
 		visible = false
+		$"../Hotbar".visible = true

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1cu7cmgo416e"]
+
+[ext_resource type="Script" uid="uid://fhd7up7wx8dd" path="res://scenes/ui/inventory_ui/hotbar.gd" id="1_6d1js"]
+
+[node name="Hotbar" type="HBoxContainer" unique_id=1686859074]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 8
+script = ExtResource("1_6d1js")
