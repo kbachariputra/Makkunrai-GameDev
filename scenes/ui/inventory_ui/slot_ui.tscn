@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cdcml2yl45hlj"]
+
+[ext_resource type="Script" uid="uid://cjna42mdyuydu" path="res://scenes/ui/inventory_ui/slot_ui.gd" id="1_yai3g"]
+
+[node name="SlotUI" type="PanelContainer" unique_id=874873976]
+custom_minimum_size = Vector2(128, 128)
+script = ExtResource("1_yai3g")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=304110760]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AmountLabel" type="Label" parent="." unique_id=394774814]
+layout_mode = 2
+vertical_alignment = 1

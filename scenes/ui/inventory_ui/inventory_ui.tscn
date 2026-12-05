@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cjrpr2vso0xrt"]
+
+[ext_resource type="Script" uid="uid://ckamjpqqhqti3" path="res://scenes/ui/inventory_ui/inventory_ui.gd" id="1_p70uk"]
+
+[node name="InventoryUi" type="CanvasLayer" unique_id=1584120798]
+layer = 2
+visible = false
+script = ExtResource("1_p70uk")
+
+[node name="Control" type="Control" parent="." unique_id=936302467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=2058722019]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="Control/PanelContainer" unique_id=2018539776]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
