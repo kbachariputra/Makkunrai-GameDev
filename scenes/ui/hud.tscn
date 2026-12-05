@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ddfge58biqel" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
 [ext_resource type="PackedScene" uid="uid://bsmc5qy6ii8q4" path="res://scenes/ui/objective_ui/objective_tracker.tscn" id="2_hqnrr"]
 [ext_resource type="PackedScene" uid="uid://cjrpr2vso0xrt" path="res://scenes/ui/inventory_ui/inventory_ui.tscn" id="3_bo48s"]
-[ext_resource type="Script" uid="uid://ckqolm1b1vqqn" path="res://scenes/ui/node.gd" id="4_8qguk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqnrr"]
 bg_color = Color(0.6, 0.85882354, 0.6, 1)
@@ -38,6 +37,3 @@ value = 70.0
 layout_mode = 2
 
 [node name="InventoryUi" parent="." unique_id=1584120798 instance=ExtResource("3_bo48s")]
-
-[node name="Node" type="Node" parent="." unique_id=736802005]
-script = ExtResource("4_8qguk")
