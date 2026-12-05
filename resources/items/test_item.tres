@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cgoqgeai4u1rw"]
+
+[ext_resource type="Texture2D" uid="uid://c70i2vo5g83n1" path="res://assets/icon.svg" id="1_bppqf"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_psov8"]
+
+[resource]
+script = ExtResource("1_psov8")
+item_id = "test_item"
+item_name = "Test Item"
+item_description = "This is a Test Item"
+item_texture = ExtResource("1_bppqf")
+item_max_stack = 5
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"
