@@ -2,6 +2,7 @@ extends Node
 
 signal inventory_changed(slot_index: int)
 signal selected_changed(index: int)
+signal inventory_full(item_id: String)
 
 const ITEMS_FOLDER := "res://resources/items/"
 const SLOT_COUNT: int = 16
@@ -70,7 +71,10 @@ func add_item(id: String, amount: int) -> int:
 		inventory_changed.emit(i)
 		if leftover == 0:
 			return 0
-	
+
+	if leftover > 0:
+		inventory_full.emit(item.item_id)
+
 	return leftover
 
 # Remove item

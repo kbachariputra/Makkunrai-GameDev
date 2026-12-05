@@ -26,6 +26,10 @@ InventoryManager="*uid://c14x4ygmghxr"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+player=""
+
 [input]
 
 ui_left={

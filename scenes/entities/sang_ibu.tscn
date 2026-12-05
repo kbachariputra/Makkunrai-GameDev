@@ -138,7 +138,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="sang_ibu" type="CharacterBody2D" unique_id=53272092]
+[node name="sang_ibu" type="CharacterBody2D" unique_id=53272092 groups=["player"]]
 scale = Vector2(2, 2)
 script = ExtResource("1_lguvg")
 
