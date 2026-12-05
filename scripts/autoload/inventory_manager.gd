@@ -1,0 +1,109 @@
+extends Node
+
+signal inventory_changed(slot_index: int)
+
+const ITEMS_FOLDER := "res://resources/items/"
+const SLOT_COUNT: int = 16
+
+var definitions: Dictionary = {}
+var inventory: Array[Slot] = []
+
+func _ready() -> void:
+	_load_definitions()
+	for i in SLOT_COUNT:
+		inventory.append(Slot.new())
+
+func _load_definitions() -> void:
+	var dir := DirAccess.open(ITEMS_FOLDER)
+	if dir == null:
+		push_warning("InventoryManager: folder not found: " + ITEMS_FOLDER)
+		return
+	
+	for file_name in dir.get_files():
+		# In exported games, files can show up with a .remap suffix
+		var clean_name := file_name.trim_suffix(".remap")
+		if not clean_name.ends_with(".tres"):
+			continue
+
+		var resource := load(ITEMS_FOLDER + clean_name)
+		if resource is ItemData:
+			definitions[resource.item_id] = resource
+	
+# Add item
+func add_item(id: String, amount: int) -> int:
+	if amount <= 0:
+		push_warning("InventoryManager: Amount is 0 or under")
+		return amount
+	if not definitions.has(id):
+		push_warning("InventoryManager: Unknown Object id: " + id)
+		return amount
+	
+	var item: ItemData = definitions[id]
+	var leftover: int = amount
+	
+	for i in inventory.size():
+		var slot := inventory[i]
+		if slot.item_id != id:
+			continue
+		var space := item.item_max_stack - slot.item_amount
+		if space <= 0:
+			continue
+		var to_add := mini(space, leftover)
+		slot.item_amount += to_add
+		leftover -= to_add
+		inventory_changed.emit(i)
+		if leftover == 0:
+			return 0
+	
+	for i in inventory.size():
+		var slot := inventory[i]
+		if not slot.is_empty():
+			continue
+		var to_add := mini(item.item_max_stack, leftover)
+		slot.item_id = id
+		slot.item_amount = to_add
+		
+		leftover -= to_add
+		inventory_changed.emit(i)
+		if leftover == 0:
+			return 0
+	
+	return leftover
+
+# Remove item
+func remove_item(id: String, amount: int = 1) -> bool:
+	if amount <= 0 or not has_item(id, amount):
+		return false
+	
+	var leftover := amount
+	for i in inventory.size():
+		var slot := inventory[i]
+		if slot.item_id != id:
+			continue
+		
+		var to_remove := mini(slot.item_amount, leftover)
+		slot.item_amount -= to_remove
+		leftover -= to_remove
+		if slot.item_amount <= 0:
+			slot.clear()
+		inventory_changed.emit(i)
+		if leftover == 0:
+			break
+	return true
+
+# Has item + count item
+func count_item(id:String) -> int:
+	var total := 0
+	for slot in inventory:
+		if slot.item_id == id:
+			total += slot.item_amount
+	return total
+
+func has_item(id:String, amount: int = 1) -> bool:
+	return count_item(id) >= amount
+
+# Get slot
+func get_slot(index: int) -> Slot:
+	if index < 0 or index >= inventory.size():
+		return null
+	return inventory[index]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kxqwntuxkorx"]
 
-[ext_resource type="Script" uid="uid://bqwa3yfm6nvs1" path="res://scenes/ui/main_menu.gd" id="1_yo0lp"]
+[ext_resource type="Script" uid="uid://bqwa3yfm6nvs1" path="res://scenes/ui/menu_ui/main_menu.gd" id="1_yo0lp"]
 
 [sub_resource type="GDScript" id="GDScript_62e2m"]
 script/source = "extends Button
