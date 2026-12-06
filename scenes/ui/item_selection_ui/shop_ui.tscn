@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c4clhp3lilnr7"]
+
+[ext_resource type="Script" uid="uid://y1xiuojt3k30" path="res://scenes/ui/item_selection_ui/shop_ui.gd" id="1_aw4tu"]
+[ext_resource type="PackedScene" uid="uid://kkj78b84idrg" path="res://scenes/ui/item_selection_ui/shop_item.tscn" id="2_aw4tu"]
+
+[node name="ShopUI" type="CanvasLayer" unique_id=95028663]
+script = ExtResource("1_aw4tu")
+
+[node name="ShopPanel" type="Control" parent="." unique_id=1125562188]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -210.0
+offset_right = 320.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Panel" parent="ShopPanel" unique_id=609791836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainContainer" type="VBoxContainer" parent="ShopPanel" unique_id=851888496]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -190.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopTitle" type="Label" parent="ShopPanel/MainContainer" unique_id=1021603997]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "TOKO KELONTONG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemCenter" type="CenterContainer" parent="ShopPanel/MainContainer" unique_id=501283169]
+layout_mode = 2
+
+[node name="ItemContainer" type="GridContainer" parent="ShopPanel/MainContainer/ItemCenter" unique_id=1552717904]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 5
+
+[node name="ShopItem" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=403804702 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem2" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=2039270093 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem3" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1044279114 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem4" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1451015344 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem5" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=892907778 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem6" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1714165109 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem7" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=441961008 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem8" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1885567288 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem9" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1738547934 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem10" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=241518340 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem11" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=401684260 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem12" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1976833002 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem13" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=919931849 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem14" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=157585071 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="ShopItem15" parent="ShopPanel/MainContainer/ItemCenter/ItemContainer" unique_id=1856343809 instance=ExtResource("2_aw4tu")]
+layout_mode = 2
+
+[node name="DetailPanel" type="HBoxContainer" parent="ShopPanel/MainContainer" unique_id=1010214852]
+layout_mode = 2
+
+[node name="DetailMargin" type="MarginContainer" parent="ShopPanel/MainContainer/DetailPanel" unique_id=1638920958]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="DetailInfo" type="VBoxContainer" parent="ShopPanel/MainContainer/DetailPanel/DetailMargin" unique_id=414084398]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailName" type="Label" parent="ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo" unique_id=492791649]
+layout_mode = 2
+
+[node name="DetailDescription" type="Label" parent="ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo" unique_id=1583062435]
+layout_mode = 2
+autowrap_mode = 2

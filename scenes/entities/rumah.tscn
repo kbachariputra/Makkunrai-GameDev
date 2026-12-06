@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://t75ia4vpy6hk"]
+
+[ext_resource type="Script" uid="uid://71gak2yd1wt7" path="res://scenes/entities/rumah.gd" id="1_dwtlv"]
+[ext_resource type="Texture2D" uid="uid://dibgxrn3bu7kh" path="res://assets/art/Group 3.png" id="2_23ujk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tg72y"]
+size = Vector2(173, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vdnw"]
+size = Vector2(369, 286.5)
+
+[node name="rumah" type="StaticBody2D" unique_id=386641937]
+position = Vector2(481, 265)
+script = ExtResource("1_dwtlv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=447698950]
+position = Vector2(9.5, 23.5)
+shape = SubResource("RectangleShape2D_tg72y")
+
+[node name="placeholder_rumah" type="Sprite2D" parent="." unique_id=1006535397]
+position = Vector2(4, 0)
+texture = ExtResource("2_23ujk")
+
+[node name="[rumah]interaction_area" type="Area2D" parent="." unique_id=993233737]
+position = Vector2(8, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="[rumah]interaction_area" unique_id=469510262]
+position = Vector2(1, 18.75)
+shape = SubResource("RectangleShape2D_5vdnw")
+
+[node name="InteractionPrompt" type="Label" parent="." unique_id=596033075]
+offset_left = -48.0
+offset_top = 63.0
+offset_right = 76.0
+offset_bottom = 86.0
+text = "[Spasi] Interaksi"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="[rumah]interaction_area" to="." method="_on_rumahinteraction_area_body_entered"]
+[connection signal="body_exited" from="[rumah]interaction_area" to="." method="_on_rumahinteraction_area_body_exited"]

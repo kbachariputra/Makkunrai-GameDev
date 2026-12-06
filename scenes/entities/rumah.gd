@@ -4,6 +4,8 @@ extends StaticBody2D
 @onready var interaction_prompt = $InteractionPrompt
 @onready var interaction_area = $rumahinteraction_area
 
+@onready var shop_ui = get_node("../ShopUI")
+
 var player_nearby: bool = false
 
 
@@ -16,8 +18,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# Cek apakah pemain berada di area interaksi
-	if player_nearby:
+	if player_nearby and not shop_ui.visible:
 		if Input.is_action_just_pressed("interact"):
 			interact_with_house()
 
@@ -41,4 +42,4 @@ func _on_rumahinteraction_area_body_exited(body: Node2D) -> void:
 
 
 func interact_with_house() -> void:
-	print("Rumah berhasil diinteraksikan!")
+	shop_ui.open_shop()
