@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://t54vpgbhmu2l" path="res://scenes/ui/dialogues/dialogue_ui.tscn" id="3_u47qm"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="4_e77qm"]
 [ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/entities/rumah.tscn" id="4_kx1yv"]
+[ext_resource type="Resource" uid="uid://clalxm5v7k76q" path="res://resources/shops/toko_sayur.tres" id="5_tgiw8"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_e4xaw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wou21"]
@@ -125,6 +126,7 @@ unique_name_in_owner = true
 
 [node name="rumah" parent="." unique_id=386641937 instance=ExtResource("4_kx1yv")]
 position = Vector2(2297, 295)
+shop_data = ExtResource("5_tgiw8")
 
 [node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("2_0dgab")]
 position = Vector2(2217, 605)

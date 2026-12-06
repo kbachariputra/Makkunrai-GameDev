@@ -1,20 +1,21 @@
-
 extends StaticBody2D
 
+@export var shop_data: ShopData
+
 @onready var interaction_prompt = $InteractionPrompt
-@onready var interaction_area = $rumahinteraction_area
+@onready var interaction_area = $"[rumah]interaction_area"
 
 @onready var shop_ui = get_node("../ShopUI")
 
 var player_nearby: bool = false
-
+var shop_stock: Array[bool] = []
 
 func _ready() -> void:
-	# Sembunyikan prompt saat game dimulai
 	interaction_prompt.hide()
 
-	# Pastikan Area2D aktif
-	#interaction_area.monitoring = true
+	if shop_data != null:
+		for i in range(shop_data.shop_items.size()):
+			shop_stock.append(false)
 
 
 func _process(_delta: float) -> void:
@@ -42,4 +43,7 @@ func _on_rumahinteraction_area_body_exited(body: Node2D) -> void:
 
 
 func interact_with_house() -> void:
-	shop_ui.open_shop()
+	if shop_data == null:
+		return
+
+	shop_ui.open_shop(shop_data, shop_stock)

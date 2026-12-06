@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kkj78b84idrg"]
 
-[ext_resource type="Texture2D" uid="uid://cy07llkxg4g15" path="res://assets/items/Chicken_animation_free 2.png" id="1_a4emf"]
+[ext_resource type="Script" uid="uid://bbwowoq6em5yn" path="res://scenes/ui/item_selection_ui/shop_item.gd" id="1_a4emf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg72y"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -18,6 +18,7 @@ corner_radius_bottom_left = 6
 custom_minimum_size = Vector2(80, 80)
 offset_right = 80.0
 offset_bottom = 80.0
+script = ExtResource("1_a4emf")
 
 [node name="ItemBackground" type="Panel" parent="." unique_id=226320008]
 layout_mode = 1
@@ -36,7 +37,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("1_a4emf")
 expand_mode = 1
 stretch_mode = 5
 

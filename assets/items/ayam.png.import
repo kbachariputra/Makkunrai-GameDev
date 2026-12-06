@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cy07llkxg4g15"
-path="res://.godot/imported/Chicken_animation_free 2.png-ec70805e7b5c202f8995a625abb4c058.ctex"
+path="res://.godot/imported/ayam.png-40e7020c532b5c7c89b50ed417ab9c7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items/Chicken_animation_free 2.png"
-dest_files=["res://.godot/imported/Chicken_animation_free 2.png-ec70805e7b5c202f8995a625abb4c058.ctex"]
+source_file="res://assets/items/ayam.png"
+dest_files=["res://.godot/imported/ayam.png-40e7020c532b5c7c89b50ed417ab9c7e.ctex"]
 
 [params]
 
