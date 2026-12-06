@@ -1,9 +1,9 @@
-
 extends CanvasLayer
 
 @onready var item_container = $ShopPanel/MainContainer/ItemCenter/ItemContainer
 @onready var detail_name = $ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo/DetailName
 @onready var detail_description = $ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo/DetailDescription
+@onready var shop_title = $ShopPanel/MainContainer/ShopTitle
 
 var current_shop_items: Array = []
 var current_shop_stock: Array[bool] = []
@@ -40,6 +40,8 @@ func open_shop(shop_data: ShopData, shop_stock: Array[bool]) -> void:
 
 	current_shop_items = shop_data.shop_items
 	current_shop_stock = shop_stock
+	
+	shop_title.text = shop_data.shop_name
 
 	clear_shop_display()
 

@@ -39,7 +39,6 @@ grow_horizontal = 2
 [node name="ShopTitle" type="Label" parent="ShopPanel/MainContainer" unique_id=1021603997]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "TOKO KELONTONG"
 horizontal_alignment = 1
 vertical_alignment = 1
 

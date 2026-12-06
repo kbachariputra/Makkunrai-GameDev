@@ -6,5 +6,6 @@
 
 [resource]
 script = ExtResource("1_g7so5")
+shop_name = "Toko Sayur"
 shop_items = Array[ExtResource("2_fyvn0")]([ExtResource("3_fyvn0")])
 metadata/_custom_type_script = "uid://bg1scoy00he5i"
