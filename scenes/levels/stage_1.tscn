@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://t54vpgbhmu2l" path="res://scenes/ui/dialogues/dialogue_ui.tscn" id="3_g43sa"]
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="4_rpiws"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_isweb"]
+[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_j2bik"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wou21"]
 texture = ExtResource("1_gjriu")
@@ -132,3 +133,6 @@ scale = Vector2(0.5, 0.5)
 
 [node name="hud" parent="." unique_id=1422023191 instance=ExtResource("5_isweb")]
 unique_name_in_owner = true
+
+[node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("6_j2bik")]
+visible = false

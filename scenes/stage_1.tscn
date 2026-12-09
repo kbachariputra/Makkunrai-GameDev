@@ -140,3 +140,4 @@ npc_name = "Jokwi"
 dialogue_lines = Array[String](["Kebetulan saya orang solo", "STAN LOONA"])
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("6_e4xaw")]
+visible = false

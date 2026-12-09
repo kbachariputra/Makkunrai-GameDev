@@ -188,5 +188,5 @@ func close_shop() -> void:
 
 	clear_shop_display()
 
-	current_shop_items.clear()
-	current_shop_stock.clear()
+	current_shop_items = []
+	current_shop_stock = []
