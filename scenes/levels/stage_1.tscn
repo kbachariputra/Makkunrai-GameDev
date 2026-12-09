@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://t54vpgbhmu2l" path="res://scenes/ui/dialogues/dialogue_ui.tscn" id="3_g43sa"]
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="4_rpiws"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_isweb"]
-[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_j2bik"]
 [ext_resource type="PackedScene" uid="uid://bho1voduemcrj" path="res://scenes/entities/pickup.tscn" id="6_g43sa"]
+[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_j2bik"]
 [ext_resource type="Resource" uid="uid://cgoqgeai4u1rw" path="res://resources/items/test_item.tres" id="7_rpiws"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wou21"]

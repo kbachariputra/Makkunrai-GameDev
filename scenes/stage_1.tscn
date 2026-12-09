@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="2_0dgab"]
 [ext_resource type="PackedScene" uid="uid://t54vpgbhmu2l" path="res://scenes/ui/dialogues/dialogue_ui.tscn" id="3_u47qm"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="4_e77qm"]
-[ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/entities/rumah.tscn" id="4_kx1yv"]
+[ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/buildings/rumah.tscn" id="4_kx1yv"]
 [ext_resource type="Resource" uid="uid://clalxm5v7k76q" path="res://resources/shops/toko_sayur.tres" id="5_tgiw8"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_e4xaw"]
 

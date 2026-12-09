@@ -1,3 +1,4 @@
+
 extends PanelContainer
 
 @onready var icon: TextureRect = $Icon
@@ -10,16 +11,18 @@ func set_slot(slot: Slot) -> void:
 		icon.texture = null
 		amount_label.text = ""
 		return
-	
+
 	if not InventoryManager.definitions.has(slot.item_id):
-		push_warning("InventoryManager: Uknown Object id: " + InventoryManager.definitions[slot.item_id])
+		push_warning("InventoryManager: Unknown Object ID: " + slot.item_id)
 		icon.texture = null
 		amount_label.text = ""
 		return
-	
+
 	var item: ItemData = InventoryManager.definitions[slot.item_id]
+
 	icon.texture = item.item_texture
 	amount_label.text = str(slot.item_amount)
+
 
 func set_selected(selected: bool) -> void:
 	selection_frame.visible = selected

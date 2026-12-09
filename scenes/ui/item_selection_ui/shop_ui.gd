@@ -174,8 +174,12 @@ func take_item() -> void:
 	if current_shop_stock[selected_item]:
 		return
 
-	current_shop_stock[selected_item] = true
-
+	var leftover := InventoryManager.add_item(item.item_id, 1)
+	if leftover == 0:
+		current_shop_stock[selected_item] = true
+	else:
+		pass
+		
 	var slot = item_container.get_child(selected_item)
 	slot.clear_item()
 
