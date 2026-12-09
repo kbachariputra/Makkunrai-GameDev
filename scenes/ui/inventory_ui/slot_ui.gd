@@ -2,6 +2,8 @@ extends PanelContainer
 
 @onready var icon: TextureRect = $Icon
 @onready var amount_label: Label = $AmountLabel
+@onready var selection_frame: ColorRect = $SelectionFrame
+
 
 func set_slot(slot: Slot) -> void:
 	if slot == null or slot.is_empty():
@@ -18,3 +20,6 @@ func set_slot(slot: Slot) -> void:
 	var item: ItemData = InventoryManager.definitions[slot.item_id]
 	icon.texture = item.item_texture
 	amount_label.text = str(slot.item_amount)
+
+func set_selected(selected: bool) -> void:
+	selection_frame.visible = selected

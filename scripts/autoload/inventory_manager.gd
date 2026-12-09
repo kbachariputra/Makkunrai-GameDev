@@ -1,12 +1,16 @@
 extends Node
 
 signal inventory_changed(slot_index: int)
+signal selected_changed(index: int)
+signal inventory_full(item_id: String)
 
 const ITEMS_FOLDER := "res://resources/items/"
 const SLOT_COUNT: int = 16
+const HOTBAR_SIZE: int = 4
 
 var definitions: Dictionary = {}
 var inventory: Array[Slot] = []
+var selected_index: int = 0
 
 func _ready() -> void:
 	_load_definitions()
@@ -67,7 +71,10 @@ func add_item(id: String, amount: int) -> int:
 		inventory_changed.emit(i)
 		if leftover == 0:
 			return 0
-	
+
+	if leftover > 0:
+		inventory_full.emit(item.item_id)
+
 	return leftover
 
 # Remove item
@@ -92,14 +99,14 @@ func remove_item(id: String, amount: int = 1) -> bool:
 	return true
 
 # Has item + count item
-func count_item(id:String) -> int:
+func count_item(id: String) -> int:
 	var total := 0
 	for slot in inventory:
 		if slot.item_id == id:
 			total += slot.item_amount
 	return total
 
-func has_item(id:String, amount: int = 1) -> bool:
+func has_item(id: String, amount: int = 1) -> bool:
 	return count_item(id) >= amount
 
 # Get slot
@@ -107,3 +114,16 @@ func get_slot(index: int) -> Slot:
 	if index < 0 or index >= inventory.size():
 		return null
 	return inventory[index]
+
+func select_slot(index: int) -> void:
+	if index < 0 or index >= HOTBAR_SIZE:
+		push_warning("Invalid index " + str(index))
+		return
+	if index == selected_index:
+		return
+	
+	selected_index = index
+	selected_changed.emit(selected_index)
+	
+func get_selected_slot() -> Slot:
+	return get_slot(selected_index)
