@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://kkj78b84idrg"]
+
+[ext_resource type="Script" uid="uid://bbwowoq6em5yn" path="res://scenes/ui/item_selection_ui/shop_item.gd" id="1_a4emf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg72y"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9607843, 0.77254903, 0.25882354, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ShopItem" type="TextureButton" unique_id=403804702]
+custom_minimum_size = Vector2(80, 80)
+offset_right = 80.0
+offset_bottom = 80.0
+script = ExtResource("1_a4emf")
+
+[node name="ItemBackground" type="Panel" parent="." unique_id=226320008]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ItemImage" type="TextureRect" parent="ItemBackground" unique_id=1324770460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionHighlight" type="Panel" parent="ItemBackground" unique_id=1543316369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tg72y")

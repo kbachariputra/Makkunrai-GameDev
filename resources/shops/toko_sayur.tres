@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://clalxm5v7k76q"]
+
+[ext_resource type="Script" uid="uid://bg1scoy00he5i" path="res://resources/shops/shop_data.gd" id="1_g7so5"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="2_fyvn0"]
+[ext_resource type="Resource" uid="uid://cihbpndamo7pa" path="res://resources/items/ayam.tres" id="3_fyvn0"]
+
+[resource]
+script = ExtResource("1_g7so5")
+shop_name = "Toko Sayur"
+shop_items = Array[ExtResource("2_fyvn0")]([ExtResource("3_fyvn0")])
+metadata/_custom_type_script = "uid://bg1scoy00he5i"
