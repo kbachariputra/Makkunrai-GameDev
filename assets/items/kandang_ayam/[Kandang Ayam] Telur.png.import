@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy07llkxg4g15"
-path="res://.godot/imported/ayam.png-40e7020c532b5c7c89b50ed417ab9c7e.ctex"
+uid="uid://dnyq1vd8hx1ou"
+path="res://.godot/imported/[Kandang Ayam] Telur.png-3896cfd85270be0e45541ba25bb0a459.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items/ayam.png"
-dest_files=["res://.godot/imported/ayam.png-40e7020c532b5c7c89b50ed417ab9c7e.ctex"]
+source_file="res://assets/items/kandang_ayam/[Kandang Ayam] Telur.png"
+dest_files=["res://.godot/imported/[Kandang Ayam] Telur.png-3896cfd85270be0e45541ba25bb0a459.ctex"]
 
 [params]
 
