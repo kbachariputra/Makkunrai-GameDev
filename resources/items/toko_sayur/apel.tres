@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://60kvey3utf6l"]
+
+[ext_resource type="Texture2D" uid="uid://bfsy1yxf2w2lg" path="res://assets/items/toko_sayur/[Toko Sayur] Apel.png" id="1_i5ord"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_snyxe"]
+
+[resource]
+script = ExtResource("1_snyxe")
+item_id = "TS1"
+item_name = "Apel"
+item_texture = ExtResource("1_i5ord")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

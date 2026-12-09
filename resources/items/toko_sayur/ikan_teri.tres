@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cmknw6eepuwi3"]
+
+[ext_resource type="Texture2D" uid="uid://citv15mtlogy4" path="res://assets/items/toko_sayur/[Toko Sayur] Ikan Teri.png" id="1_504w7"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_lb3s6"]
+
+[resource]
+script = ExtResource("1_lb3s6")
+item_id = "TS4"
+item_name = "Ikan Teri"
+item_texture = ExtResource("1_504w7")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

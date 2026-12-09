@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://yy68vniakaq7"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_jmtv2"]
+[ext_resource type="Texture2D" uid="uid://cv6oeuj387bfn" path="res://assets/items/lapak_ikan/[Lapak Ikan] Kepiting.png" id="1_jy1pn"]
+
+[resource]
+script = ExtResource("1_jmtv2")
+item_id = "LI9"
+item_name = "Kepiting"
+item_texture = ExtResource("1_jy1pn")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

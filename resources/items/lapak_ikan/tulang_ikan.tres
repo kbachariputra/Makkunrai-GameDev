@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cq4c4mougbao5"]
+
+[ext_resource type="Texture2D" uid="uid://bs1kgpfp0s20g" path="res://assets/items/lapak_ikan/[Lapak Ikan] Tulang Ikan.png" id="1_8dial"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_r3e3c"]
+
+[resource]
+script = ExtResource("1_r3e3c")
+item_id = "LI12"
+item_name = "Tulang Ikan"
+item_texture = ExtResource("1_8dial")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

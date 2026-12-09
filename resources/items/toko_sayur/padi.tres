@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cgywacxhlfkit"]
+
+[ext_resource type="Texture2D" uid="uid://dodulo177amu5" path="res://assets/items/toko_sayur/[Toko Sayur] Padi.png" id="1_guxr1"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_pjh1x"]
+
+[resource]
+script = ExtResource("1_pjh1x")
+item_id = "TS9"
+item_name = "Padi"
+item_texture = ExtResource("1_guxr1")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

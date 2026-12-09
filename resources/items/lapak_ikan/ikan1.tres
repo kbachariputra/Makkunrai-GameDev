@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bhjdfb2m24v7h"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_ahqvr"]
+[ext_resource type="Texture2D" uid="uid://yr03foxs1xl" path="res://assets/items/lapak_ikan/[Lapak Ikan] Ikan 1.png" id="1_gkp51"]
+
+[resource]
+script = ExtResource("1_ahqvr")
+item_id = "LI3"
+item_name = "Ikan 1"
+item_texture = ExtResource("1_gkp51")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

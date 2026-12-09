@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cpnxmyohbnnbx"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_q6f0t"]
+[ext_resource type="Texture2D" uid="uid://bg7c4ui2yfa67" path="res://assets/items/toko_kelontong/[Toko Kelontong] Pancingan.png" id="1_qqub5"]
+
+[resource]
+script = ExtResource("1_q6f0t")
+item_id = "TK9"
+item_name = "Pancingan"
+item_texture = ExtResource("1_qqub5")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

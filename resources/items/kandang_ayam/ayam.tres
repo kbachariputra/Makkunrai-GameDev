@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c5krsegry3ayq"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_6okr0"]
+[ext_resource type="Texture2D" uid="uid://bcgctwkv0fsud" path="res://assets/items/kandang_ayam/[Kandang Ayam] Ayam.png" id="1_t7cjs"]
+
+[resource]
+script = ExtResource("1_6okr0")
+item_id = "KA2"
+item_name = "Ayam"
+item_texture = ExtResource("1_t7cjs")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

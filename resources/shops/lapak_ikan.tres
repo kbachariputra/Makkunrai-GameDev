@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://5jfrf4p165bw"]
+
+[ext_resource type="Script" uid="uid://bg1scoy00he5i" path="res://resources/shops/shop_data.gd" id="1_8nrxv"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="2_u63m2"]
+[ext_resource type="Resource" uid="uid://up1pcr6a82o6" path="res://resources/items/lapak_ikan/peta.tres" id="3_5l8ll"]
+[ext_resource type="Resource" uid="uid://b278fh6ssei6t" path="res://resources/items/lapak_ikan/belut.tres" id="4_o5dub"]
+[ext_resource type="Resource" uid="uid://bmg1ou3ao7x2d" path="res://resources/items/lapak_ikan/ember.tres" id="5_smljn"]
+[ext_resource type="Resource" uid="uid://bhjdfb2m24v7h" path="res://resources/items/lapak_ikan/ikan1.tres" id="6_jut1j"]
+[ext_resource type="Resource" uid="uid://ctfgd0mkreciu" path="res://resources/items/lapak_ikan/ikan2.tres" id="7_uxfim"]
+[ext_resource type="Resource" uid="uid://c0v6vc56vjvbj" path="res://resources/items/lapak_ikan/ikan3.tres" id="8_gny3e"]
+[ext_resource type="Resource" uid="uid://cbeji22d4f05c" path="res://resources/items/lapak_ikan/ikan4.tres" id="9_ofcsr"]
+[ext_resource type="Resource" uid="uid://d27fwy6b01ggd" path="res://resources/items/lapak_ikan/ikan5.tres" id="10_6hfs1"]
+[ext_resource type="Resource" uid="uid://yy68vniakaq7" path="res://resources/items/lapak_ikan/kepiting.tres" id="11_dwd64"]
+[ext_resource type="Resource" uid="uid://cy72idi4vuxfh" path="res://resources/items/lapak_ikan/ikan_teri.tres" id="12_00tp7"]
+[ext_resource type="Resource" uid="uid://uw14c47k50ai" path="res://resources/items/lapak_ikan/pancingan.tres" id="13_hok05"]
+[ext_resource type="Resource" uid="uid://cq4c4mougbao5" path="res://resources/items/lapak_ikan/tulang_ikan.tres" id="14_twju6"]
+
+[resource]
+script = ExtResource("1_8nrxv")
+shop_name = "Lapak Ikan"
+shop_items = Array[ExtResource("2_u63m2")]([ExtResource("3_5l8ll"), ExtResource("4_o5dub"), ExtResource("5_smljn"), ExtResource("6_jut1j"), ExtResource("7_uxfim"), ExtResource("7_uxfim"), ExtResource("8_gny3e"), ExtResource("9_ofcsr"), ExtResource("10_6hfs1"), ExtResource("11_dwd64"), ExtResource("12_00tp7"), ExtResource("13_hok05"), ExtResource("14_twju6")])
+metadata/_custom_type_script = "uid://bg1scoy00he5i"

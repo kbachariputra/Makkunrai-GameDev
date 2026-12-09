@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ib0ghicl4ltk"]
+
+[ext_resource type="Texture2D" uid="uid://lksmnhkabuno" path="res://assets/items/toko_sayur/[Toko Sayur] Kentang.png" id="1_2xgsa"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_otyoi"]
+
+[resource]
+script = ExtResource("1_otyoi")
+item_id = "TS6"
+item_name = "Kentang"
+item_texture = ExtResource("1_2xgsa")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dveyil8shxuhw"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_33mjj"]
+[ext_resource type="Texture2D" uid="uid://bccsgk7scsq6p" path="res://assets/items/toko_kelontong/[Toko Kelontong] Kompas.png" id="1_jxdod"]
+
+[resource]
+script = ExtResource("1_33mjj")
+item_id = "TK4"
+item_name = "Kompas"
+item_texture = ExtResource("1_jxdod")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

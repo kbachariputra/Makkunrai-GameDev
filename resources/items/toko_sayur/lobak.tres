@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bwicmfkc042jx"]
+
+[ext_resource type="Texture2D" uid="uid://ckf18jdcg0nma" path="res://assets/items/toko_sayur/[Toko Sayur] Lobak.png" id="1_55iei"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_gyuex"]
+
+[resource]
+script = ExtResource("1_gyuex")
+item_id = "TS8"
+item_name = "Lobak"
+item_texture = ExtResource("1_55iei")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

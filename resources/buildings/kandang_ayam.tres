@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://gmqs5ruab0h1"]
+
+[ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="1_8eoqb"]
+[ext_resource type="Texture2D" uid="uid://5wj3e4vhkn5m" path="res://assets/bangunan/Kandang Ayam.png" id="1_jeex6"]
+[ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="3_8auh6"]
+
+[resource]
+script = ExtResource("1_8eoqb")
+building_id = "shop001"
+building_name = "Kandang Ayam"
+building_texture = ExtResource("1_jeex6")
+shop_data = ExtResource("3_8auh6")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"

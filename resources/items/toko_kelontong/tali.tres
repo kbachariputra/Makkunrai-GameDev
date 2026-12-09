@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://peqj2f2ka8w3"]
+
+[ext_resource type="Texture2D" uid="uid://bypidcu8b2we5" path="res://assets/items/toko_kelontong/[Toko Kelontong] Tali.png" id="1_dppdx"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_fjtq7"]
+
+[resource]
+script = ExtResource("1_fjtq7")
+item_id = "TK12"
+item_name = "Tali"
+item_texture = ExtResource("1_dppdx")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

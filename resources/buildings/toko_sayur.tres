@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://pdxxligxntrp"]
+
+[ext_resource type="Texture2D" uid="uid://gww4o0y1rxv0" path="res://assets/bangunan/Toko Sayur.png" id="1_apxwu"]
+[ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="1_oaxo0"]
+[ext_resource type="Resource" uid="uid://clalxm5v7k76q" path="res://resources/shops/toko_sayur.tres" id="3_at1tp"]
+
+[resource]
+script = ExtResource("1_oaxo0")
+building_id = "shop004"
+building_name = "Toko Sayur"
+building_texture = ExtResource("1_apxwu")
+shop_data = ExtResource("3_at1tp")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"

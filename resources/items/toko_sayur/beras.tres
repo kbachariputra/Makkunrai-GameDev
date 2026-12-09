@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cpdnrpx47axn"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_aigfx"]
+[ext_resource type="Texture2D" uid="uid://eyuv66ynwao8" path="res://assets/items/toko_sayur/[Toko Sayur] Beras.png" id="1_fxa5a"]
+
+[resource]
+script = ExtResource("1_aigfx")
+item_id = "TS3"
+item_name = "Beras"
+item_texture = ExtResource("1_fxa5a")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

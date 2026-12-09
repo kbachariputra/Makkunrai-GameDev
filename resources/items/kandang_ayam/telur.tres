@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cfptg8wx5bgu5"]
+
+[ext_resource type="Texture2D" uid="uid://dnyq1vd8hx1ou" path="res://assets/items/kandang_ayam/[Kandang Ayam] Telur.png" id="1_r5w3a"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_tvnsc"]
+
+[resource]
+script = ExtResource("1_tvnsc")
+item_id = "KA1"
+item_name = "Telur"
+item_texture = ExtResource("1_r5w3a")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

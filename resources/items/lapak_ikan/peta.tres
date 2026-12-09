@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://up1pcr6a82o6"]
+
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="1_tj8xp"]
+[ext_resource type="Texture2D" uid="uid://dr5cd32pet1e7" path="res://assets/items/lapak_ikan/[Lapak Ikan] Peta.png" id="1_xgdvt"]
+
+[resource]
+script = ExtResource("1_tj8xp")
+item_id = "LI11"
+item_name = "Peta"
+item_texture = ExtResource("1_xgdvt")
+item_max_stack = 1
+metadata/_custom_type_script = "uid://cgkakn2rpqiy1"
