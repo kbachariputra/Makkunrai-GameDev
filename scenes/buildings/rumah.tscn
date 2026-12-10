@@ -26,9 +26,9 @@ shape = SubResource("RectangleShape2D_5vdnw")
 
 [node name="InteractionPrompt" type="Label" parent="." unique_id=596033075]
 offset_left = -62.0
-offset_top = 180.0
+offset_top = 129.0
 offset_right = 62.0
-offset_bottom = 203.0
+offset_bottom = 152.0
 text = "[Spasi] Interaksi"
 metadata/_edit_use_anchors_ = true
 

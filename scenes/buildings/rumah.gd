@@ -7,7 +7,7 @@ extends StaticBody2D
 @onready var interaction_prompt: Label = $InteractionPrompt
 @onready var interaction_area: Area2D = $"[rumah]interaction_area"
 
-@onready var shop_ui = get_node("../../ShopUI")
+@onready var shop_ui = get_node("../../../ShopUI")
 
 var player_nearby: bool = false
 var shop_stock: Array[bool] = []

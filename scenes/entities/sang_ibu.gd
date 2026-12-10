@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var shop_ui = get_node("../ShopUI")
+@onready var shop_ui = get_node("../../ShopUI")
 
 # movement speed constant
 const SPEED = 200
