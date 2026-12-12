@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c6r12oasfhjli"]
+
+[ext_resource type="Script" uid="uid://bisms2dbvvk7g" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/ring.gd" id="1_vga8x"]
+[ext_resource type="Script" uid="uid://bp6xk72j4nrab" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/skill_check_ui.gd" id="1_vp72a"]
+
+[node name="skill_check_ui" type="CanvasLayer" unique_id=1062001965]
+layer = 20
+script = ExtResource("1_vp72a")
+
+[node name="Control" type="Control" parent="." unique_id=2100904045]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="dim" type="ColorRect" parent="Control" unique_id=1991059729]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="dial" type="Node2D" parent="Control" unique_id=1221120768]
+position = Vector2(576, 324)
+
+[node name="ring" type="Node2D" parent="Control/dial" unique_id=1765412066]
+script = ExtResource("1_vga8x")
+
+[node name="needle_pivot" type="Node2D" parent="Control/dial" unique_id=874070454]
+
+[node name="needle" type="Line2D" parent="Control/dial/needle_pivot" unique_id=370374584]
+points = PackedVector2Array(0, 0, 120, 0)
+width = 4.0
+default_color = Color(1, 0, 0, 1)
