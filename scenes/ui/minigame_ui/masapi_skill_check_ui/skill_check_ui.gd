@@ -1,6 +1,11 @@
 extends CanvasLayer
 
+signal check_resolved(success: bool)
 signal finished(success: bool)
+
+@export var max_misses := 3
+@export var required_hits := 1
+@export var pause_between_checks := 0.6
 
 @export var needle_speed_deg := 180.0
 @export var zone_size_deg := 50.0
@@ -8,18 +13,31 @@ signal finished(success: bool)
 @onready var ring: Node2D = $Control/dial/ring
 @onready var needle_pivot: Node2D = $Control/dial/needle_pivot
 
+var hits := 0
+var misses := 0
+
 var active := false
 
 func _ready() -> void:
 	visible = false
 
 func start() -> void:
+	if visible == true or active == true:
+		return
+	hits = 0
+	misses = 0
+	PlayerLock.lock()
+
 	ring.zone_size_deg = zone_size_deg
+	visible = true
+	
+	_begin_check()
+
+func _begin_check() -> void:
 	ring.zone_start_deg = randf_range(0.0, 360.0)
 	ring.queue_redraw()
 	needle_pivot.rotation_degrees = 0.0
 	active = true
-	visible = true
 
 func _process(delta: float) -> void:
 	if not active:
@@ -36,5 +54,24 @@ func _check() -> void:
 	var needle_angle := fposmod(needle_pivot.rotation_degrees, 360.0)
 	var offset := fposmod(needle_angle - ring.zone_start_deg, 360.0)
 	var success := offset <= zone_size_deg
+	check_resolved.emit(success)
+	
+	if success:
+		hits += 1
+	else:
+		misses += 1
+	
+	if hits >= required_hits:
+		await get_tree().create_timer(pause_between_checks).timeout
+		_end(true)
+	elif misses >= max_misses:
+		await get_tree().create_timer(pause_between_checks).timeout
+		_end(false)
+	else:
+		await get_tree().create_timer(pause_between_checks).timeout
+		_begin_check()
+
+func _end(success: bool) -> void:
 	visible = false
+	PlayerLock.unlock()
 	finished.emit(success)

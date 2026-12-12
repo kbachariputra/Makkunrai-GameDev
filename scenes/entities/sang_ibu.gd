@@ -7,6 +7,11 @@ extends CharacterBody2D
 const SPEED = 200
 
 func _physics_process(delta: float) -> void:
+	if PlayerLock.is_locked():
+		velocity = Vector2.ZERO
+		animated_sprite.play("sang_ibu_idle")
+		return
+	
 	if shop_ui.visible:
 		velocity = Vector2.ZERO
 		move_and_slide()

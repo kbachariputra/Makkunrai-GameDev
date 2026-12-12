@@ -20,6 +20,7 @@ config/icon="res://assets/icon.svg"
 ObjectiveManager="*uid://dq3joee1wp1bb"
 ScreenFader="*uid://dt4ihdgyaujlq"
 InventoryManager="*uid://c14x4ygmghxr"
+PlayerLock="*uid://b05uocf20ugif"
 
 [display]
 
