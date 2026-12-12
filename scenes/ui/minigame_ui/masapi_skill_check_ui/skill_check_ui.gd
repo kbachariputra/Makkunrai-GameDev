@@ -27,6 +27,7 @@ func start() -> void:
 	hits = 0
 	misses = 0
 	PlayerLock.lock()
+	PlayerLock.hold_locks = true
 
 	ring.zone_size_deg = zone_size_deg
 	visible = true
@@ -63,15 +64,27 @@ func _check() -> void:
 	
 	if hits >= required_hits:
 		await get_tree().create_timer(pause_between_checks).timeout
+		if not is_inside_tree():
+			return
 		_end(true)
 	elif misses >= max_misses:
 		await get_tree().create_timer(pause_between_checks).timeout
+		if not is_inside_tree():
+			return
 		_end(false)
 	else:
 		await get_tree().create_timer(pause_between_checks).timeout
+		if not is_inside_tree():
+			return
 		_begin_check()
 
 func _end(success: bool) -> void:
 	visible = false
 	PlayerLock.unlock()
+	PlayerLock.hold_locks = false
 	finished.emit(success)
+
+func _exit_tree() -> void:
+	if PlayerLock.hold_locks == true:
+		PlayerLock.unlock()
+		PlayerLock.hold_locks = false

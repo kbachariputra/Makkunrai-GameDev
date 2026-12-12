@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bxb1u5xf03id5"]
+
+[ext_resource type="Script" uid="uid://dsk15rklfl05t" path="res://scenes/test_scene.gd" id="1_j8ivh"]
+[ext_resource type="PackedScene" uid="uid://c6r12oasfhjli" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/skill_check_ui.tscn" id="2_nd71p"]
+
+[node name="TestScene" type="Node2D" unique_id=1826491791]
+script = ExtResource("1_j8ivh")
+
+[node name="skill_check_ui" parent="." unique_id=1062001965 instance=ExtResource("2_nd71p")]
+
+[node name="skill_check_ui2" parent="." unique_id=171638559 instance=ExtResource("2_nd71p")]

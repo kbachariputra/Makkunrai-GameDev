@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal dialogue_ended()
+
 @onready var panel: PanelContainer = $PanelContainer
 @onready var name_label: Label = $PanelContainer/MarginContainer/VBoxContainer/name_label
 @onready var label: Label = $PanelContainer/MarginContainer/VBoxContainer/dialogue_label
@@ -30,3 +32,4 @@ func next_line() -> void:
 func end_dialogue() -> void:
 	is_active = false
 	panel.visible = false
+	dialogue_ended.emit()
