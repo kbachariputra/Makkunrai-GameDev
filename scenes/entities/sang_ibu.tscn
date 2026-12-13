@@ -26,7 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://duedgp64yvsfa" path="res://assets/art/Sang Ibu/Sang Ibu Walk/sprite_IBU JALAN ATAS5.png" id="19_7qyni"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_juam5"]
-size = Vector2(6.25, 6.125)
+size = Vector2(6.25, 6)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_juam5"]
 animations = [{
@@ -143,7 +143,7 @@ scale = Vector2(2, 2)
 script = ExtResource("1_lguvg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1060499338]
-position = Vector2(0, 11.75)
+position = Vector2(0, 12)
 scale = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_juam5")
 
