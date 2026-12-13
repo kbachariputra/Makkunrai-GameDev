@@ -1,11 +1,13 @@
-
 extends PanelContainer
 
+signal slot_clicked(slot_ui: PanelContainer)
 @onready var icon: TextureRect = $Icon
 @onready var amount_label: Label = $AmountLabel
 @onready var selection_frame: ColorRect = $SelectionFrame
 
-
+func _ready() -> void:
+	selection_frame.visible = false
+	
 func set_slot(slot: Slot) -> void:
 	if slot == null or slot.is_empty():
 		icon.texture = null
@@ -26,3 +28,8 @@ func set_slot(slot: Slot) -> void:
 
 func set_selected(selected: bool) -> void:
 	selection_frame.visible = selected
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			slot_clicked.emit(self)

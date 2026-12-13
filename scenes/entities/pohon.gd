@@ -3,9 +3,10 @@ extends StaticBody2D
 @onready var gambar_pohon: Sprite2D = $gambar_pohon
 @onready var interaction_prompt: Label = $InteractionPrompt
 @onready var interaction_area: Area2D = $interaction_area
+@onready var inventory_ui = get_node("../hud/InventoryUi")
 
 var player_nearby: bool = false
-
+@export var required_item_id: String = "TK12"
 
 func _ready() -> void:
 	interaction_prompt.hide()
@@ -30,4 +31,4 @@ func _on_interaction_area_body_exited(body: Node2D) -> void:
 
 
 func interact_with_tree() -> void:
-	print("Pohon ritual diinteraksikan!")
+	inventory_ui.open_for_submission(required_item_id)

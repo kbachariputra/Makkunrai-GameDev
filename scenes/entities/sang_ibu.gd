@@ -2,16 +2,18 @@ extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shop_ui = get_node("../../ShopUI")
+@onready var inventory_ui = get_node("../hud/InventoryUi")
 
 # movement speed constant
 const SPEED = 200
 
 func _physics_process(delta: float) -> void:
-	if shop_ui.visible:
+	if shop_ui.visible or inventory_ui.visible:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		animated_sprite.play("sang_ibu_idle")
 		return
+	
 	var input_direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
 	if input_direction.x < 0:
@@ -35,4 +37,8 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.play("sang_ibu_walk_down")
 	elif input_direction == Vector2.ZERO:
 		animated_sprite.play("sang_ibu_idle")
-	
+
+#func _ready() -> void:
+	#print("HUD CHILDREN:")
+	#for child in hud.get_children():
+		#print(child.name)
