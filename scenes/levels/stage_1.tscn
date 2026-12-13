@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bho1voduemcrj" path="res://scenes/entities/pickup.tscn" id="6_g43sa"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_j2bik"]
 [ext_resource type="Resource" uid="uid://cgoqgeai4u1rw" path="res://resources/items/test_item.tres" id="7_rpiws"]
+[ext_resource type="PackedScene" uid="uid://cg1xl6gmqy8fs" path="res://scenes/debug_scene.tscn" id="13_fivxl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_86kdh"]
 texture = ExtResource("1_00b7e")
@@ -4365,3 +4366,5 @@ unique_name_in_owner = true
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("6_j2bik")]
 visible = false
+
+[node name="DebugScene" parent="." unique_id=1681391605 instance=ExtResource("13_fivxl")]
