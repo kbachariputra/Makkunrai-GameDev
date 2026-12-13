@@ -22,6 +22,7 @@ ScreenFader="*uid://dt4ihdgyaujlq"
 InventoryManager="*uid://c14x4ygmghxr"
 PlayerLock="*uid://b05uocf20ugif"
 SanityManager="*uid://dvol3po0bayb6"
+CheckpointManager="*uid://bx2ooxab1vtqb"
 
 [display]
 

@@ -6,6 +6,8 @@
 [node name="skill_check_ui" type="CanvasLayer" unique_id=1062001965]
 layer = 20
 script = ExtResource("1_vp72a")
+max_misses = 4
+required_hits = 2
 
 [node name="Control" type="Control" parent="." unique_id=2100904045]
 layout_mode = 3

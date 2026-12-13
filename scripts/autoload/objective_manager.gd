@@ -129,3 +129,4 @@ func get_active_objectives() -> Array:
 func reset() -> void:
 	active_objectives.clear()
 	completed_objectives.clear()
+	objectives_loaded.emit()

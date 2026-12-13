@@ -6,6 +6,11 @@ extends CharacterBody2D
 # movement speed constant
 const SPEED = 200
 
+func _ready() -> void:
+	var respawn = CheckpointManager.take_respawn_position()
+	if respawn != null:
+		global_position = respawn
+
 func _physics_process(delta: float) -> void:
 	if PlayerLock.is_locked():
 		velocity = Vector2.ZERO
