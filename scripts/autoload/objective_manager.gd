@@ -4,6 +4,7 @@ extends Node
 signal objective_started(objective: ObjectiveData)
 signal objective_progressed(objective: ObjectiveData)
 signal objective_completed(objective: ObjectiveData)
+signal objectives_loaded
 
 # Folder where all objective .tres files live
 const OBJECTIVES_FOLDER := "res://resources/objectives/"
@@ -84,17 +85,48 @@ func _complete_objective(id: String) -> void:
 func is_active(id: String) -> bool:
 	return active_objectives.has(id)
 
-
 func is_completed(id: String) -> bool:
 	return completed_objectives.has(id)
 
+func get_state() -> Dictionary:
+	var state := {}
+	for id in active_objectives:
+		state[id] = active_objectives[id].current_progress
+	return {
+		"active": state,
+		"completed": completed_objectives.keys(),
+	}
+
+func load_state(data: Dictionary) -> void:
+	active_objectives.clear()
+	completed_objectives.clear()
+	
+	var active: Dictionary = data.get("active", {})
+	for id in active:
+		if not definitions.has(id):
+			push_warning("ObjectiveManager: unknown objective in save: " + str(id))
+			continue
+		var objective: ObjectiveData = definitions[id].duplicate()
+		objective.current_progress = int(active[id])
+		objective.status = ObjectiveData.State.ACTIVE
+		active_objectives[id] = objective
+	
+	for id in data.get("completed", []):
+		if not definitions.has(id):
+			continue
+		var objective: ObjectiveData = definitions[id].duplicate()
+		objective.current_progress = objective.target_amount
+		objective.status = ObjectiveData.State.COMPLETED
+		completed_objectives[id] = objective
+	
+	objectives_loaded.emit()
 
 # The HUD calls this when it loads, to build its list
 func get_active_objectives() -> Array:
 	return active_objectives.values()
 
-
 # Reset the objective manager
 func reset() -> void:
 	active_objectives.clear()
 	completed_objectives.clear()
+	objectives_loaded.emit()

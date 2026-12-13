@@ -23,6 +23,8 @@ func _refresh_slot(index: int) -> void:
 	slot_uis[index].set_slot(InventoryManager.get_slot(index))
 
 func _unhandled_input(event: InputEvent) -> void:
+	if PlayerLock.is_locked():
+		return
 	if event.is_action_pressed("toggle_inventory") and visible == false:
 		visible = true
 		$"../Hotbar".visible = false

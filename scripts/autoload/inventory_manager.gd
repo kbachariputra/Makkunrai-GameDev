@@ -74,8 +74,41 @@ func add_item(id: String, amount: int) -> int:
 
 	if leftover > 0:
 		inventory_full.emit(item.item_id)
-
+	
 	return leftover
+
+func reset() -> void:
+	for i in inventory.size():
+		inventory[i].clear()
+		inventory_changed.emit(i)
+	selected_index = 0
+	selected_changed.emit(selected_index)
+
+func get_state() -> Dictionary:
+	var slots: Array = []
+	for slot in inventory:
+		slots.append([slot.item_id, slot.item_amount])
+	return {
+		"slots": slots,
+		"selected": selected_index
+	}
+
+func load_state(data: Dictionary) -> void:
+	var slots: Array = data.get("slots", [])
+	for i in inventory.size():
+		var slot := inventory[i]
+		slot.clear()
+		if i < slots.size():
+			var id := str(slots[i][0])
+			var amount := int(slots[i][1])
+			if definitions.has(id) and amount > 0:
+				slot.item_id = id
+				slot.item_amount = amount
+		
+		inventory_changed.emit(i)
+	
+	selected_index = clampi(int(data.get("selected", 0)), 0, HOTBAR_SIZE - 1)
+	selected_changed.emit(selected_index)
 
 # Remove item
 func remove_item(id: String, amount: int = 1) -> bool:

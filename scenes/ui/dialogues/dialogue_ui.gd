@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal dialogue_ended()
+
 @onready var panel: PanelContainer = $PanelContainer
 @onready var name_label: Label = $PanelContainer/MarginContainer/VBoxContainer/name_label
 @onready var label: Label = $PanelContainer/MarginContainer/VBoxContainer/dialogue_label
@@ -12,6 +14,9 @@ func _ready() -> void:
 	panel.visible = false
 
 func start_dialogue(new_lines: Array[String], speaker: String = "") -> void:
+	if new_lines.is_empty():
+		push_warning("Dialogue started with no lines (speaker: " + speaker + ")")
+		return
 	lines = new_lines
 	current_line = 0
 	is_active = true
@@ -30,3 +35,4 @@ func next_line() -> void:
 func end_dialogue() -> void:
 	is_active = false
 	panel.visible = false
+	dialogue_ended.emit()
