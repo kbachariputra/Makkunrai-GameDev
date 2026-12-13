@@ -619,7 +619,7 @@ texture = ExtResource("2_pipme")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_pu7io")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rxqpy"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k3p0l"]
 texture = ExtResource("2_bnu0w")
 0:0/0 = 0
 1:0/0 = 0
@@ -1463,9 +1463,9 @@ texture = ExtResource("2_bnu0w")
 21:34/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_utt2i"]
-sources/5 = SubResource("TileSetAtlasSource_rxqpy")
+sources/5 = SubResource("TileSetAtlasSource_k3p0l")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k3p0l"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ilkkl"]
 texture = ExtResource("1_rxqpy")
 0:0/0 = 0
 1:0/0 = 0
@@ -2374,9 +2374,9 @@ texture = ExtResource("1_rxqpy")
 
 [sub_resource type="TileSet" id="TileSet_ctscf"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_k3p0l")
+sources/0 = SubResource("TileSetAtlasSource_ilkkl")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ilkkl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kiwqh"]
 texture = ExtResource("6_rxqpy")
 0:0/0 = 0
 1:0/0 = 0
@@ -3246,7 +3246,7 @@ texture = ExtResource("6_rxqpy")
 20:34/0 = 0
 21:34/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kiwqh"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s6chy"]
 texture = ExtResource("7_pu7io")
 0:0/0 = 0
 1:0/0 = 0
@@ -3730,10 +3730,10 @@ texture = ExtResource("7_pu7io")
 
 [sub_resource type="TileSet" id="TileSet_vbmls"]
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_ilkkl")
-sources/2 = SubResource("TileSetAtlasSource_kiwqh")
+sources/1 = SubResource("TileSetAtlasSource_kiwqh")
+sources/2 = SubResource("TileSetAtlasSource_s6chy")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pipme"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hfdmh"]
 texture = ExtResource("1_rxqpy")
 0:0/0 = 0
 1:0/0 = 0
@@ -4292,14 +4292,10 @@ texture = ExtResource("1_rxqpy")
 
 [sub_resource type="TileSet" id="TileSet_mn8ll"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_pipme")
+sources/0 = SubResource("TileSetAtlasSource_hfdmh")
 
 [node name="stage_1" type="Node2D" unique_id=1279148238]
 y_sort_enabled = true
-
-[node name="npc_dialogue" parent="." unique_id=1782790949 instance=ExtResource("3_u47qm")]
-unique_name_in_owner = true
-visible = false
 
 [node name="floor_collision" type="TileMapLayer" parent="." unique_id=692747974]
 scale = Vector2(3, 3)
@@ -4346,9 +4342,14 @@ scale = Vector2(0.5, 0.5)
 
 [node name="npc_kucing" parent="." unique_id=915670387 instance=ExtResource("4_e77qm")]
 unique_name_in_owner = true
-position = Vector2(551, 738)
-scale = Vector2(1.5, 1.5)
+position = Vector2(651, 747.00006)
+scale = Vector2(2, 2)
 npc_name = "Kucing Hitam"
+objective_id = "talk_to_kucing_hitam"
+dialogue_lines = Array[String](["Kamu pasti baru pertama kali di sini ya?", "Pergilah cari anak tersayangmu itu..."])
+
+[node name="npc_dialogue" parent="npc_kucing" unique_id=1782790949 instance=ExtResource("3_u47qm")]
+unique_name_in_owner = true
 
 [node name="rumah" parent="." unique_id=386641937 instance=ExtResource("4_kx1yv")]
 visible = false
@@ -4356,7 +4357,6 @@ position = Vector2(2297, 295)
 shop_data = ExtResource("5_tgiw8")
 
 [node name="Npc" parent="." unique_id=459409511 instance=ExtResource("4_e77qm")]
-visible = false
 position = Vector2(313, 1035)
 npc_name = "Jokwi"
 dialogue_lines = Array[String](["Kebetulan saya orang solo", "STAN LOONA"])
