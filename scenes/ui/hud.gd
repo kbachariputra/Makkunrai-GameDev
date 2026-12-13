@@ -3,7 +3,9 @@ extends CanvasLayer
 @onready var bar: ProgressBar = $MarginContainer/VBoxContainer/ProgressBar
 
 func _ready() -> void:
-	ObjectiveManager.start_objective("talk_to_kucing_hitam")
+	SanityManager.sanity_changed.connect(_on_sanity_changed)
+	_on_sanity_changed(SanityManager.sanity, SanityManager.MAX_SANITY)
 
-func set_value(new_value: float) -> void:
-	bar.value = new_value
+func _on_sanity_changed(value: float, max_value: float) -> void:
+	bar.max_value = max_value
+	bar.value = value

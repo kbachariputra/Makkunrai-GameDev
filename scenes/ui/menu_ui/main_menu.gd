@@ -32,6 +32,7 @@ func _on_settings_button_pressed() -> void:
 
 func _on_new_game_button_pressed() -> void:
 	ObjectiveManager.reset()
+	SanityManager.reset()
 	ScreenFader.changing_scenes(FIRST_STAGE)
 
 func _on_back_button_pressed() -> void:

@@ -14,6 +14,9 @@ func _ready() -> void:
 	panel.visible = false
 
 func start_dialogue(new_lines: Array[String], speaker: String = "") -> void:
+	if new_lines.is_empty():
+		push_warning("Dialogue started with no lines (speaker: " + speaker + ")")
+		return
 	lines = new_lines
 	current_line = 0
 	is_active = true
