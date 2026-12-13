@@ -137,10 +137,14 @@ position = Vector2(-914, 462)
 building_data = ExtResource("7_vwaka")
 
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
-position = Vector2(1078, -137)
+position = Vector2(1136, -177)
+scale = Vector2(1.25, 1.25)
 
 [node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1788390975]
 scale = Vector2(0.5, 0.5)
+
+[node name="hud" parent="WorldObject" unique_id=1422023191 instance=ExtResource("15_w168h")]
+unique_name_in_owner = true
 
 [node name="collision" type="Node2D" parent="." unique_id=2122643628]
 
@@ -196,7 +200,7 @@ shape = SubResource("RectangleShape2D_ju2xw")
 [node name="RiverCollision" type="StaticBody2D" parent="collision" unique_id=1713321662]
 
 [node name="upper" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=613149598]
-polygon = PackedVector2Array(1321, -265, 1303, -247, 1265, -247, 1255, -237, 1253, -199, 1690, -195, 1689, -221, 1698, -233, 1744, -232, 1753, -243, 1754, -782, 1321, -782)
+polygon = PackedVector2Array(1321, -265, 1303, -247, 1265, -247, 1255, -237, 1256, -188, 1690, -189, 1689, -221, 1698, -233, 1744, -232, 1753, -243, 1754, -782, 1321, -782)
 
 [node name="below" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=775875472]
 polygon = PackedVector2Array(1259, -119, 1690, -118, 1690, -53, 1677, -40, 1633, -40, 1624, -29, 1624, 207, 1613, 216, 1571, 216, 1561, 226, 1561, 397, 1551, 409, 1505, 409, 1497, 419, 1497, 461, 1487, 473, 1438, 473, 1433, 485, 1433, 526, 1422, 539, 1375, 539, 1369, 546, 1369, 718, 1357, 730, 1313, 730, 1306, 739, 1306, 802, 874, 802, 874, 710, 925, 710, 934, 702, 934, 531, 947, 520, 992, 520, 1000, 510, 1000, 463, 1010, 455, 1056, 455, 1064, 446, 1064, 403, 1077, 391, 1116, 391, 1126, 381, 1125, 208, 1138, 199, 1184, 199, 1191, 190, 1189, -43, 1203, -58, 1253, -58)
@@ -233,6 +237,3 @@ shape = SubResource("RectangleShape2D_m5ull")
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("9_l88ix")]
 visible = false
-
-[node name="hud" parent="." unique_id=1422023191 instance=ExtResource("15_w168h")]
-unique_name_in_owner = true

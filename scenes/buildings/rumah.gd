@@ -1,4 +1,3 @@
-
 extends StaticBody2D
 
 @export var building_data: BuildingData

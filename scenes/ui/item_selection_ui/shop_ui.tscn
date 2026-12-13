@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://y1xiuojt3k30" path="res://scenes/ui/item_selection_ui/shop_ui.gd" id="1_aw4tu"]
 [ext_resource type="PackedScene" uid="uid://kkj78b84idrg" path="res://scenes/ui/item_selection_ui/shop_item.tscn" id="2_aw4tu"]
+[ext_resource type="Texture2D" uid="uid://c6sot88ad5wk6" path="res://assets/art/sprite_contoh place0.png" id="2_k26b3"]
 
 [node name="ShopUI" type="CanvasLayer" unique_id=95028663]
 script = ExtResource("1_aw4tu")
@@ -19,6 +20,10 @@ offset_right = 320.0
 offset_bottom = 230.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="ShopPanel" unique_id=146050472]
+position = Vector2(320, 230)
+texture = ExtResource("2_k26b3")
 
 [node name="Background" type="Panel" parent="ShopPanel" unique_id=609791836]
 layout_mode = 1

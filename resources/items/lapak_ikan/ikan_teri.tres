@@ -7,6 +7,7 @@
 script = ExtResource("2_tdh2h")
 item_id = "LI8"
 item_name = "Ikan Teri"
+item_description = "lalalalalalalllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll"
 item_texture = ExtResource("1_rj8vy")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"
