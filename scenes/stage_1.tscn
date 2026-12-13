@@ -3963,7 +3963,6 @@ texture = ExtResource("1_rxqpy")
 1:10/0 = 0
 10:10/0 = 0
 11:10/0 = 0
-20:10/0 = 0
 21:10/0 = 0
 30:10/0 = 0
 31:10/0 = 0
@@ -3971,7 +3970,6 @@ texture = ExtResource("1_rxqpy")
 1:11/0 = 0
 10:11/0 = 0
 11:11/0 = 0
-20:11/0 = 0
 21:11/0 = 0
 30:11/0 = 0
 31:11/0 = 0
@@ -4289,6 +4287,8 @@ texture = ExtResource("1_rxqpy")
 19:34/0 = 0
 20:34/0 = 0
 21:34/0 = 0
+20:10/0 = 0
+20:11/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_mn8ll"]
 physics_layer_0/collision_layer = 1
