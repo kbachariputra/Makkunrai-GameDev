@@ -11,6 +11,7 @@ var current_line: int = 0
 var is_active: bool = false
 
 func _ready() -> void:
+	SanityManager.sanity_depleted.connect(_on_sanity_depleted)
 	panel.visible = false
 
 func start_dialogue(new_lines: Array[String], speaker: String = "") -> void:
@@ -36,3 +37,7 @@ func end_dialogue() -> void:
 	is_active = false
 	panel.visible = false
 	dialogue_ended.emit()
+
+func _on_sanity_depleted() -> void:
+	if is_active:
+		end_dialogue()

@@ -28,10 +28,9 @@ func start() -> void:
 	misses = 0
 	PlayerLock.lock()
 	PlayerLock.hold_locks = true
-
+	SanityManager.sanity_depleted.connect(_on_sanity_depleted)
 	ring.zone_size_deg = zone_size_deg
 	visible = true
-	
 	_begin_check()
 
 func _begin_check() -> void:
@@ -56,6 +55,7 @@ func _check() -> void:
 	var offset := fposmod(needle_angle - ring.zone_start_deg, 360.0)
 	var success := offset <= zone_size_deg
 	check_resolved.emit(success)
+	if not PlayerLock.hold_locks: return
 	
 	if success:
 		hits += 1
@@ -79,12 +79,20 @@ func _check() -> void:
 		_begin_check()
 
 func _end(success: bool) -> void:
+	if not PlayerLock.hold_locks:
+		return
+	PlayerLock.hold_locks = false
+	active = false
 	visible = false
 	PlayerLock.unlock()
-	PlayerLock.hold_locks = false
+	if SanityManager.sanity_depleted.is_connected(_on_sanity_depleted):
+		SanityManager.sanity_depleted.disconnect(_on_sanity_depleted)
 	finished.emit(success)
 
 func _exit_tree() -> void:
-	if PlayerLock.hold_locks == true:
-		PlayerLock.unlock()
+	if PlayerLock.hold_locks:
 		PlayerLock.hold_locks = false
+		PlayerLock.unlock()
+
+func _on_sanity_depleted() -> void:
+	_end(false)
