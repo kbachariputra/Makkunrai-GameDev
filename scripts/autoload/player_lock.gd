@@ -18,6 +18,9 @@ func unlock() -> void:
 func is_locked() -> bool:
 	return counter > 0
 
+func reset() -> void:
+	counter = 0
+
 func _exit_tree() -> void:
 	if hold_locks == true:
 		unlock()
