@@ -7,6 +7,7 @@
 script = ExtResource("1_33mjj")
 item_id = "TK4"
 item_name = "Kompas"
+item_description = "Penunjuk arah mata angin agar tidak tersesat kabut."
 item_texture = ExtResource("1_jxdod")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

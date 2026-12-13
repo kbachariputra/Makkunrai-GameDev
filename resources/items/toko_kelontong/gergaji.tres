@@ -7,6 +7,7 @@
 script = ExtResource("1_bxwfq")
 item_id = "TK2"
 item_name = "Gergaji"
+item_description = "Gergaji tangan untuk memotong penghalang kayu."
 item_texture = ExtResource("1_dt6mr")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

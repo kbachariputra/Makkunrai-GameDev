@@ -7,6 +7,7 @@
 script = ExtResource("1_snyxe")
 item_id = "TS1"
 item_name = "Apel"
+item_description = "Buah apel merah segar sebagai bekal makanan."
 item_texture = ExtResource("1_i5ord")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

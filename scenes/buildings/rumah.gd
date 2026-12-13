@@ -53,5 +53,6 @@ func interact_with_building() -> void:
 
 	shop_ui.open_shop(
 		building_data.shop_data,
-		shop_stock
+		shop_stock,
+		building_data.etalase_texture
 	)

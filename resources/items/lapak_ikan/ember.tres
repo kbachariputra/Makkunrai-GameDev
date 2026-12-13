@@ -7,6 +7,7 @@
 script = ExtResource("2_wncgh")
 item_id = "LI2"
 item_name = "Ember"
+item_description = "Kayu gelap untuk menimba air atau ikan."
 item_texture = ExtResource("1_cwfye")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

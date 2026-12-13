@@ -7,6 +7,7 @@
 script = ExtResource("1_5bpxh")
 item_id = "TK3"
 item_name = "Kaca Pembesar"
+item_description = "Lensa cembung untuk mengamati jejak dan petunjuk."
 item_texture = ExtResource("1_g4uvb")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

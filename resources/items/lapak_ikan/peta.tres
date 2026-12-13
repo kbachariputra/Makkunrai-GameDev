@@ -7,6 +7,7 @@
 script = ExtResource("1_tj8xp")
 item_id = "LI11"
 item_name = "Peta"
+item_description = "Gulungan peta wilayah desa dan perairan."
 item_texture = ExtResource("1_xgdvt")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

@@ -7,6 +7,7 @@
 script = ExtResource("1_kv47q")
 item_id = "LI1"
 item_name = "Belut"
+item_description = "Ikan licin bertubuh panjang mirip penghuni Mata Air."
 item_texture = ExtResource("1_rt5g8")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

@@ -7,6 +7,7 @@
 script = ExtResource("1_tvnsc")
 item_id = "KA1"
 item_name = "Telur"
+item_description = "Telur ayam mentah utuh simbol kemurnian niat."
 item_texture = ExtResource("1_r5w3a")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

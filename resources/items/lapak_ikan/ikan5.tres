@@ -6,7 +6,8 @@
 [resource]
 script = ExtResource("1_igdro")
 item_id = "LI7"
-item_name = "Ikan 5q"
+item_name = "Ikan 5"
+item_description = "Ikan bertubuh pipih lebar bersisik abu-abu gelap."
 item_texture = ExtResource("1_kuda0")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

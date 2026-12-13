@@ -7,6 +7,7 @@
 script = ExtResource("1_fjtq7")
 item_id = "TK12"
 item_name = "Tali"
+item_description = "Tali untuk mengikat janji ritual di Tilanga."
 item_texture = ExtResource("1_dppdx")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"

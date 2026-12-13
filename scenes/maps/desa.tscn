@@ -4,17 +4,62 @@
 [ext_resource type="Texture2D" uid="uid://hm26rxyofmt8" path="res://assets/desa/Desa_Path.png" id="2_w168h"]
 [ext_resource type="Texture2D" uid="uid://6wmk8n7u1qas" path="res://assets/bangunan/Rumah NPC 1.png" id="3_cu4k2"]
 [ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/buildings/rumah.tscn" id="3_i64iw"]
-[ext_resource type="Resource" uid="uid://pdxxligxntrp" path="res://resources/buildings/toko_sayur.tres" id="4_dv4hp"]
 [ext_resource type="Texture2D" uid="uid://c8j7yihnbrx8i" path="res://assets/bangunan/Gudang Desa.png" id="4_w168h"]
 [ext_resource type="Texture2D" uid="uid://d7a18qhrh3ip" path="res://assets/bangunan/Rumah Padati.png" id="5_fwdve"]
-[ext_resource type="Resource" uid="uid://sldv4co5ef44" path="res://resources/buildings/toko_kelontong.tres" id="5_l88ix"]
-[ext_resource type="Resource" uid="uid://813qb7ir0jm4" path="res://resources/buildings/lapak_ikan.tres" id="6_0tmu1"]
 [ext_resource type="Texture2D" uid="uid://dqux6xti4m3h5" path="res://assets/bangunan/Rumah Pak RT.png" id="6_emvft"]
 [ext_resource type="Texture2D" uid="uid://vmnyua4cvb8h" path="res://assets/bangunan/Rumah yang punya Kandang Ayam.png" id="7_4qb6x"]
-[ext_resource type="Resource" uid="uid://gmqs5ruab0h1" path="res://resources/buildings/kandang_ayam.tres" id="7_vwaka"]
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="8_l2s4h"]
+[ext_resource type="Texture2D" uid="uid://gww4o0y1rxv0" path="res://assets/bangunan/Toko Sayur.png" id="9_4qb6x"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="9_l88ix"]
+[ext_resource type="Texture2D" uid="uid://qjkggskoromq" path="res://assets/art/Etalase/Etalase Kios Sayur.png" id="10_648x7"]
+[ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="11_2tflj"]
+[ext_resource type="Resource" uid="uid://clalxm5v7k76q" path="res://resources/shops/toko_sayur.tres" id="12_n0nto"]
+[ext_resource type="Texture2D" uid="uid://dt7rkw0aa7115" path="res://assets/bangunan/Toko Kelontong.png" id="13_2tflj"]
+[ext_resource type="Texture2D" uid="uid://20fdsekfytth" path="res://assets/art/Etalase/Etalase Toko Kelontong.png" id="14_n0nto"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="15_w168h"]
+[ext_resource type="Resource" uid="uid://2ent0bltjgfl" path="res://resources/shops/toko_kelontong.tres" id="15_xilbg"]
+[ext_resource type="Texture2D" uid="uid://bfoklt52jelt" path="res://assets/bangunan/Lapak Ikan.png" id="16_xilbg"]
+[ext_resource type="Texture2D" uid="uid://dhg8ttu2vd2dn" path="res://assets/art/Etalase/Etalase Lapak Ikan.png" id="17_iybsl"]
+[ext_resource type="Resource" uid="uid://5jfrf4p165bw" path="res://resources/shops/lapak_ikan.tres" id="18_e7wwq"]
+[ext_resource type="Texture2D" uid="uid://5wj3e4vhkn5m" path="res://assets/bangunan/Kandang Ayam.png" id="19_e7wwq"]
+[ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="20_65fvb"]
+[ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
+
+[sub_resource type="Resource" id="Resource_xilbg"]
+script = ExtResource("11_2tflj")
+building_id = "shop004"
+building_name = "Toko Sayur"
+building_texture = ExtResource("9_4qb6x")
+etalase_texture = ExtResource("10_648x7")
+shop_data = ExtResource("12_n0nto")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="Resource" id="Resource_iybsl"]
+script = ExtResource("11_2tflj")
+building_id = "shop003"
+building_name = "Toko Kelontong"
+building_texture = ExtResource("13_2tflj")
+etalase_texture = ExtResource("14_n0nto")
+shop_data = ExtResource("15_xilbg")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="Resource" id="Resource_65fvb"]
+script = ExtResource("11_2tflj")
+building_id = "shop002"
+building_name = "Lapak Ikan"
+building_texture = ExtResource("16_xilbg")
+etalase_texture = ExtResource("17_iybsl")
+shop_data = ExtResource("18_e7wwq")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="Resource" id="Resource_mf4ji"]
+script = ExtResource("11_2tflj")
+building_id = "shop001"
+building_name = "Kandang Ayam"
+building_texture = ExtResource("19_e7wwq")
+etalase_texture = ExtResource("20_65fvb")
+shop_data = ExtResource("21_6mr2m")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tg72y"]
 size = Vector2(350, 127)
@@ -122,19 +167,19 @@ y_sort_enabled = true
 
 [node name="toko_sayur" parent="WorldObject/InteractiveBuildings" unique_id=386641937 instance=ExtResource("3_i64iw")]
 position = Vector2(131, -355)
-building_data = ExtResource("4_dv4hp")
+building_data = SubResource("Resource_xilbg")
 
 [node name="toko_kelontong" parent="WorldObject/InteractiveBuildings" unique_id=189768248 instance=ExtResource("3_i64iw")]
 position = Vector2(-304, -369)
-building_data = ExtResource("5_l88ix")
+building_data = SubResource("Resource_iybsl")
 
 [node name="lapak_ikan" parent="WorldObject/InteractiveBuildings" unique_id=1182960865 instance=ExtResource("3_i64iw")]
 position = Vector2(673, 129)
-building_data = ExtResource("6_0tmu1")
+building_data = SubResource("Resource_65fvb")
 
 [node name="kandang_ayam" parent="WorldObject/InteractiveBuildings" unique_id=1639868103 instance=ExtResource("3_i64iw")]
 position = Vector2(-914, 462)
-building_data = ExtResource("7_vwaka")
+building_data = SubResource("Resource_mf4ji")
 
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
 position = Vector2(1136, -177)

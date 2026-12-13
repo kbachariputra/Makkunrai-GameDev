@@ -7,6 +7,7 @@
 script = ExtResource("1_j83mi")
 item_id = "TK8"
 item_name = "Palu"
+item_description = "Palu besi bergagang kayu."
 item_texture = ExtResource("1_1b4jv")
 item_max_stack = 1
 metadata/_custom_type_script = "uid://cgkakn2rpqiy1"
