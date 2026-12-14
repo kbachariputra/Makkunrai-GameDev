@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const MAIN_MENU := "res://scenes/ui/menu_ui/main_menu.tscn"
-const FIRST_STAGE := "res://scenes/levels/stage_1.tscn"
+const FIRST_STAGE := "res://scenes/maps/rumah.tscn"
 
 @onready var retry_button: Button = $Control/VBoxContainer/retry_button
 @onready var menu_button: Button = $Control/VBoxContainer/menu_button
