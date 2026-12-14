@@ -33,6 +33,8 @@ func clear_shop_display() -> void:
 
 
 func open_shop(shop_data: ShopData, shop_stock: Array[bool], etalase_texture: Texture2D = null) -> void:
+	if visible or PlayerLock.is_locked():
+		return
 	if etalase_texture != null:
 		background_etalase.texture = etalase_texture
 	if shop_data == null:
@@ -202,8 +204,7 @@ func _set_open(open: bool) -> void:
 		holds_locks = true
 	elif not open and holds_locks:
 		PlayerLock.unlock()
-		holds_locks = true
-	print(PlayerLock.counter)
+		holds_locks = false
 
 func _exit_tree() -> void:
 	if holds_locks:
