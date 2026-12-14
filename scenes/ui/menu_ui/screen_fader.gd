@@ -14,7 +14,8 @@ func changing_scenes(path: String) -> void:
 	if is_changing:
 		return
 	is_changing = true
-	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	PlayerLock.lock()
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	
 #	fade to black
 	var tween := create_tween()
@@ -22,7 +23,11 @@ func changing_scenes(path: String) -> void:
 	await tween.finished
 	
 #	swapping scenes
-	get_tree().change_scene_to_file(path)
+	var err := get_tree().change_scene_to_file(path)
+	if err != OK:
+		push_warning("ScreenFader: could not load scene: " + path)
+	else:
+		await get_tree().process_frame
 	
 #	fade back in
 	tween = create_tween()
@@ -30,5 +35,6 @@ func changing_scenes(path: String) -> void:
 	await tween.finished
 	
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	PlayerLock.unlock()
 	is_changing = false
 	

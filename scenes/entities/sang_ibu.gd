@@ -8,7 +8,12 @@ const SPEED = 200
 func _ready() -> void:
 	var respawn = CheckpointManager.take_respawn_position()
 	if respawn != null:
+		MapRouter.next_spawn_id = ""
 		global_position = respawn
+	
+	var spawn = MapRouter.take_spawn_position()
+	if spawn != null:
+		global_position = spawn
 
 func _physics_process(delta: float) -> void:
 	if PlayerLock.is_locked():

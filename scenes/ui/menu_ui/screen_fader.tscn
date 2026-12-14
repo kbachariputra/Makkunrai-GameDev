@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cnehsumv8gd7j" path="res://scenes/ui/menu_ui/screen_fader.gd" id="1_tp13w"]
 
 [node name="screen_fader" type="CanvasLayer" unique_id=891754531]
+process_mode = 3
 layer = 100
 script = ExtResource("1_tp13w")
 

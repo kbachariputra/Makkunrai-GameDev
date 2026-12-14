@@ -27,7 +27,7 @@ func _ready() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if minigame_running: return
+	if minigame_running or PlayerLock.is_locked(): return
 	
 	if player_in_range and event.is_action_pressed("interact"):
 #		starts dialogue
