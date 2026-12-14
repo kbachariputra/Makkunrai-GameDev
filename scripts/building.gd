@@ -29,13 +29,13 @@ func _process(_delta: float) -> void:
 
 
 func _on_rumahinteraction_area_body_entered(body: Node2D) -> void:
-	if body.name == "sang_ibu":
+	if body.is_in_group("player"):
 		player_nearby = true
 		interaction_prompt.show()
 
 
 func _on_rumahinteraction_area_body_exited(body: Node2D) -> void:
-	if body.name == "sang_ibu":
+	if body.is_in_group("player"):
 		player_nearby = false
 		interaction_prompt.hide()
 

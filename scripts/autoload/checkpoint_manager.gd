@@ -16,6 +16,7 @@ func save_checkpoint(order: int, respawn_pos: Vector2) -> void:
 		"position": [respawn_pos.x, respawn_pos.y],
 		"inventory": InventoryManager.get_state(),
 		"objective": ObjectiveManager.get_state(),
+		"world": WorldState.get_state(),
 	}
 
 func restore() -> void:
@@ -26,6 +27,7 @@ func restore() -> void:
 	SanityManager.reset()
 	InventoryManager.load_state(snapshot["inventory"].duplicate(true))
 	ObjectiveManager.load_state(snapshot["objective"].duplicate(true))
+	WorldState.load_state(snapshot["world"])
 	pending_position = true
 	ScreenFader.changing_scenes(snapshot["stage"])
 

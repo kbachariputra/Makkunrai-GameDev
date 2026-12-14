@@ -4,15 +4,13 @@ extends StaticBody2D
 
 @onready var gambar_rumah: Sprite2D = $gambar_rumah
 @onready var interaction_prompt: Label = $InteractionPrompt
-@onready var interaction_area: Area2D = $"[rumah]interaction_area"
-
-@onready var shop_ui = get_node("../../../ShopUI")
 
 var player_nearby: bool = false
 var shop_stock: Array[bool] = []
-
+var shop_ui: Node
 
 func _ready() -> void:
+	shop_ui = get_tree().get_first_node_in_group("shop_ui")
 	interaction_prompt.hide()
 
 	if building_data != null:
@@ -22,29 +20,37 @@ func _ready() -> void:
 
 		# Initialize independent shop stock
 		if building_data.shop_data != null:
-			for i in range(building_data.shop_data.shop_items.size()):
-				shop_stock.append(false)
+			var stock_key := WorldState.id_for(self) + ":stock"
+			if not WorldState.has_value(stock_key):
+				var fresh: Array[bool] = []
+				fresh.resize(building_data.shop_data.shop_items.size())
+				fresh.fill(false)
+				WorldState.set_value(stock_key, fresh)
+			shop_stock = WorldState.get_value(stock_key)
 
 
 func _process(_delta: float) -> void:
-	if player_nearby and not shop_ui.visible:
+	if shop_ui != null and player_nearby and not shop_ui.visible:
 		if Input.is_action_just_pressed("interact"):
 			interact_with_building()
 
 
 func _on_rumahinteraction_area_body_entered(body: Node2D) -> void:
-	if body.name == "sang_ibu":
+	if body.is_in_group("player"):
 		player_nearby = true
 		interaction_prompt.show()
 
 
 func _on_rumahinteraction_area_body_exited(body: Node2D) -> void:
-	if body.name == "sang_ibu":
+	if body.is_in_group("player"):
 		player_nearby = false
 		interaction_prompt.hide()
 
 
 func interact_with_building() -> void:
+	if shop_ui == null:
+		push_warning("No ShopUI found for " + name)
+		return
 	if building_data == null:
 		return
 

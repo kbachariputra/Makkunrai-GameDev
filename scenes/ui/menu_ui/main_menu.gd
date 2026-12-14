@@ -1,6 +1,6 @@
 extends Control
 
-const FIRST_STAGE := "res://scenes/levels/stage_1.tscn"
+const FIRST_STAGE := "res://scenes/maps/rumah.tscn"
 
 @onready var main_panel: VBoxContainer = $MarginContainer/main_panel
 @onready var settings_panel: VBoxContainer = $MarginContainer/settings_panel
@@ -36,6 +36,7 @@ func _on_new_game_button_pressed() -> void:
 	CheckpointManager.clear()
 	PlayerLock.reset()
 	InventoryManager.reset()
+	WorldState.reset()
 	ScreenFader.changing_scenes(FIRST_STAGE)
 
 func _on_back_button_pressed() -> void:

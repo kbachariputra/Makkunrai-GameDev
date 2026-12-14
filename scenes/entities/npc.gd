@@ -8,17 +8,21 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 @export var starts_minigame := false
 @export var needle_speed_deg := 180.0
 @export var zone_size_deg := 50.0
-@export_multiline var dialogue_lines: Array[String] = []
 @export var sanity_penalty_per_miss := 25.0
+@export var world_id = ""
+@export_multiline var dialogue_lines: Array[String] = []
 
 @onready var prompt_label: Label = $prompt_label
 @onready var dialogue_box: CanvasLayer = get_tree().current_scene.get_node("%npc_dialogue")
 
 var player_in_range: bool = false
 var minigame_running := false
-var minigame_done := false 
+var minigame_done := false
+var world_key := ""
 
 func _ready() -> void:
+	world_key = WorldState.id_for(self, world_id) + ":minigame_done"
+	minigame_done = WorldState.has_value(world_key)
 	prompt_label.visible = false
 
 
@@ -88,4 +92,5 @@ func _on_minigame_finished(success: bool, check: Node) -> void:
 	prompt_label.visible = player_in_range
 	if success:
 		minigame_done = true
+		WorldState.set_value(world_key)
 		_report_progress()
