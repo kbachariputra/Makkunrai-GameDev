@@ -46,3 +46,4 @@ func _reset_everything() -> void:
 	ObjectiveManager.reset()
 	InventoryManager.reset()
 	CheckpointManager.clear()
+	WorldState.reset()

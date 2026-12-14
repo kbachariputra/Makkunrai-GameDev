@@ -12,7 +12,7 @@ func set_value(key: String, value: Variant = true) -> void:
 	data[key] = value
 
 func has_value(key: String) -> bool:
-	return data.find_key(key)
+	return data.has(key)
 
 func get_value(key: String, default: Variant = null) -> Variant:
 	return data.get(key, default)
