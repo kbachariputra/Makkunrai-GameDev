@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://sldv4co5ef44"]
+
+[ext_resource type="Texture2D" uid="uid://dt7rkw0aa7115" path="res://assets/bangunan/Toko Kelontong.png" id="1_r2ush"]
+[ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="1_te7d5"]
+[ext_resource type="Resource" uid="uid://2ent0bltjgfl" path="res://resources/shops/toko_kelontong.tres" id="3_xxhas"]
+
+[resource]
+script = ExtResource("1_te7d5")
+building_id = "shop003"
+building_name = "Toko Kelontong"
+building_texture = ExtResource("1_r2ush")
+shop_data = ExtResource("3_xxhas")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"

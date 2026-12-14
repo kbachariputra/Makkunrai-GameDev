@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var detail_name = $ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo/DetailName
 @onready var detail_description = $ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo/DetailDescription
 @onready var shop_title = $ShopPanel/MainContainer/ShopTitle
+@onready var background_etalase: TextureRect = $ShopPanel/Background2
 
 var current_shop_items: Array = []
 var current_shop_stock: Array[bool] = []
@@ -30,7 +31,9 @@ func clear_shop_display() -> void:
 	detail_description.text = ""
 
 
-func open_shop(shop_data: ShopData, shop_stock: Array[bool]) -> void:
+func open_shop(shop_data: ShopData, shop_stock: Array[bool], etalase_texture: Texture2D = null) -> void:
+	if etalase_texture != null:
+		background_etalase.texture = etalase_texture
 	if shop_data == null:
 		return
 
@@ -174,8 +177,12 @@ func take_item() -> void:
 	if current_shop_stock[selected_item]:
 		return
 
-	current_shop_stock[selected_item] = true
-
+	var leftover := InventoryManager.add_item(item.item_id, 1)
+	if leftover == 0:
+		current_shop_stock[selected_item] = true
+	else:
+		pass
+		
 	var slot = item_container.get_child(selected_item)
 	slot.clear_item()
 

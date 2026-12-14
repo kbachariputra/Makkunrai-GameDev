@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://el3dkuf11eik"]
+
+[ext_resource type="Script" uid="uid://2qx5er2fu0kn" path="res://scenes/entities/pohon.gd" id="1_gvfr0"]
+[ext_resource type="Texture2D" uid="uid://cen3wtyassygc" path="res://assets/mata_air_tilanga/Pohon di Mata Air Tilanga.png" id="2_2nit3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vdnw"]
+size = Vector2(136, 133)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tg72y"]
+size = Vector2(19, 91)
+
+[node name="RitualTree" type="StaticBody2D" unique_id=1760878935]
+script = ExtResource("1_gvfr0")
+
+[node name="gambar_pohon" type="Sprite2D" parent="." unique_id=412680741]
+scale = Vector2(2, 2)
+texture = ExtResource("2_2nit3")
+
+[node name="interaction_area" type="Area2D" parent="." unique_id=1106332202]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=39099788]
+position = Vector2(0, 56.5)
+shape = SubResource("RectangleShape2D_5vdnw")
+
+[node name="InteractionPrompt" type="Label" parent="." unique_id=199447468]
+offset_left = -62.0
+offset_top = 91.0
+offset_right = 62.0
+offset_bottom = 114.0
+theme_override_font_sizes/font_size = 16
+text = "[Spasi] Interaksi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=8481446]
+position = Vector2(-1.5, 45.5)
+shape = SubResource("RectangleShape2D_tg72y")
+
+[connection signal="body_entered" from="interaction_area" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="interaction_area" to="." method="_on_interaction_area_body_exited"]

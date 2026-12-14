@@ -17,7 +17,6 @@ layout_mode = 2
 vertical_alignment = 1
 
 [node name="SelectionFrame" type="ColorRect" parent="." unique_id=1030300039]
-visible = false
 layout_mode = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0.39215687)

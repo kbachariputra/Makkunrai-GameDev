@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://d38jojys1dux8"]
+
+[ext_resource type="Script" uid="uid://bg1scoy00he5i" path="res://resources/shops/shop_data.gd" id="1_duw6x"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="2_hy8rt"]
+[ext_resource type="Resource" uid="uid://c5krsegry3ayq" path="res://resources/items/kandang_ayam/ayam.tres" id="3_ns1fw"]
+[ext_resource type="Resource" uid="uid://cfptg8wx5bgu5" path="res://resources/items/kandang_ayam/telur.tres" id="4_7ik50"]
+[ext_resource type="Resource" uid="uid://dhcxu0yil846d" path="res://resources/items/kandang_ayam/pantat_ayam.tres" id="5_bd6ld"]
+
+[resource]
+script = ExtResource("1_duw6x")
+shop_name = "Kandang Ayam"
+shop_items = Array[ExtResource("2_hy8rt")]([ExtResource("3_ns1fw"), ExtResource("4_7ik50"), ExtResource("5_bd6ld")])
+metadata/_custom_type_script = "uid://bg1scoy00he5i"

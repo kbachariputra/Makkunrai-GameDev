@@ -17,21 +17,52 @@ func _ready() -> void:
 	for i in SLOT_COUNT:
 		inventory.append(Slot.new())
 
-func _load_definitions() -> void:
-	var dir := DirAccess.open(ITEMS_FOLDER)
-	if dir == null:
-		push_warning("InventoryManager: folder not found: " + ITEMS_FOLDER)
-		return
-	
-	for file_name in dir.get_files():
-		# In exported games, files can show up with a .remap suffix
-		var clean_name := file_name.trim_suffix(".remap")
-		if not clean_name.ends_with(".tres"):
-			continue
 
-		var resource := load(ITEMS_FOLDER + clean_name)
-		if resource is ItemData:
-			definitions[resource.item_id] = resource
+func _load_definitions() -> void:
+	definitions.clear()
+
+	_load_items_from_directory(ITEMS_FOLDER)
+
+	print("=== ITEM DEFINITIONS LOADED ===")
+	print("Total items: ", definitions.size())
+	print("Item IDs: ", definitions.keys())
+
+
+func _load_items_from_directory(path: String) -> void:
+	var dir := DirAccess.open(path)
+
+	if dir == null:
+		push_warning("InventoryManager: Folder not found: " + path)
+		return
+
+	dir.list_dir_begin()
+
+	var file_name := dir.get_next()
+
+	while file_name != "":
+		if dir.current_is_dir():
+			if file_name != "." and file_name != "..":
+				var subfolder_path := path.path_join(file_name)
+				_load_items_from_directory(subfolder_path)
+
+		else:
+			var clean_name := file_name.trim_suffix(".remap")
+
+			if clean_name.ends_with(".tres"):
+				var resource_path := path.path_join(clean_name)
+				var resource = load(resource_path)
+
+				if resource is ItemData:
+					definitions[resource.item_id] = resource
+				else:
+					push_warning(
+						"InventoryManager: Invalid ItemData: "
+						+ resource_path
+					)
+
+		file_name = dir.get_next()
+
+	dir.list_dir_end()
 	
 # Add item
 func add_item(id: String, amount: int) -> int:
