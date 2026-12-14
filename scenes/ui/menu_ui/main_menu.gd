@@ -1,6 +1,6 @@
 extends Control
 
-const FIRST_STAGE := "res://scenes/levels/stage_1.tscn"
+const FIRST_STAGE := "res://scenes/maps/rumah.tscn"
 
 @onready var main_panel: VBoxContainer = $MarginContainer/main_panel
 @onready var settings_panel: VBoxContainer = $MarginContainer/settings_panel
