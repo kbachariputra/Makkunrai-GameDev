@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_h3fdc")
+id = "pergi_keluar_rumah"
+title = "Pergi Keluar Rumah"
+description = "Pergi menuju Pintu Utama untuk Meminta Bantuan Warga"
+next_objective_id = "temui_padati"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"

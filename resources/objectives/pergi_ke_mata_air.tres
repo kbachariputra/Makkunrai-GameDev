@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_nypf1")
+id = "pergi_ke_mata_air"
+title = "Pergi ke Mata Air Tilanga"
+description = "Pergi ke Mata Air Tilanga bersama Padati melewati Jembatan Kayu"
+next_objective_id = "ikatkan_tali_janji"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"

@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_cnh5v")
+id = "periksa_setiap_ruangan_rumah"
+title = "Periksa Setiap Ruangan Rumah"
+description = "Kunjungi dan Periksa Setiap Ruangan dalam Rumah (Kamar Mertua, Dapur, Ruang Tamu)"
+target_amount = 3
+next_objective_id = "pergi_keluar_rumah"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="4_t6dsp"]
 [ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="4_u11jo"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_k2rqd"]
+[ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="5_lowsh"]
 
 [node name="MataAirTilanga" type="Node2D" unique_id=496410919]
 
@@ -30,11 +31,19 @@ position = Vector2(-670, 410)
 position = Vector2(-800, 467)
 target_scene = "uid://ces3mgxiug1um"
 target_spawn = "from_mata_air"
+completes_objective_id = "kembali_ke_desa"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=986001336]
 
 [node name="RitualTree" parent="WorldObject" unique_id=759172908 instance=ExtResource("4_u11jo")]
 position = Vector2(0, 192)
+
+[node name="Npc" parent="WorldObject" unique_id=915670387 instance=ExtResource("5_lowsh")]
+position = Vector2(-235, 272)
+npc_name = "Masapi"
+objective_id = "suap_bale_masapi"
+starts_minigame = true
+dialogue_lines = Array[Dictionary]([{}])
 
 [node name="collision" type="Node2D" parent="WorldObject" unique_id=1815274412]
 

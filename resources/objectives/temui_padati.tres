@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_q8xbf")
+id = "temui_padati"
+title = "Temui Padati"
+description = "Temui Padati di Gubuk pada Hulu Air Mata Tilanga"
+next_objective_id = "kumpulkan_bahan_persembahan"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"

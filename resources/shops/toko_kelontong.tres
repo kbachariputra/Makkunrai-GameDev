@@ -19,4 +19,6 @@
 script = ExtResource("1_rlh0b")
 shop_name = "Toko Kelontong"
 shop_items = Array[ExtResource("2_s4dr7")]([ExtResource("3_qovrk"), ExtResource("4_qfyoh"), ExtResource("5_llp01"), ExtResource("6_cxrsc"), ExtResource("7_3gvvi"), ExtResource("8_8vmpx"), ExtResource("9_f1h10"), ExtResource("10_wy0td"), ExtResource("10_wy0td"), ExtResource("11_xj2yx"), ExtResource("12_jofrg"), ExtResource("13_63up8"), ExtResource("14_ahtj4")])
+quest_objective_id = "kumpulkan_bahan_persembahan"
+quest_item_id = "TK12"
 metadata/_custom_type_script = "uid://bg1scoy00he5i"

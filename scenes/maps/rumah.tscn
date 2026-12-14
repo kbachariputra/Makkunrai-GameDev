@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c7x0qu6meyo8t" path="res://assets/tileset/house interior/Messy_Furniture_16x16 1.png" id="5_bbr26"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_isweb"]
 [ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="6_1tgbk"]
-[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_j2bik"]
+[ext_resource type="PackedScene" uid="uid://4wqh2vjxkw0c" path="res://scenes/area/objective_area/objective_trigger.tscn" id="7_1tgbk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_86kdh"]
 texture = ExtResource("1_00b7e")
@@ -4340,6 +4340,20 @@ position = Vector2(1240, 880)
 position = Vector2(1240, 959)
 target_scene = "uid://ces3mgxiug1um"
 target_spawn = "from_rumah"
+required_objective_id = "periksa_setiap_ruangan_rumah"
+completes_objective_id = "pergi_keluar_rumah"
+
+[node name="dapur_trigger" parent="." unique_id=1967478376 instance=ExtResource("7_1tgbk")]
+position = Vector2(811, 1090)
+objective_id = "periksa_setiap_ruangan_rumah"
+
+[node name="kamar_trigger" parent="." unique_id=2133207716 instance=ExtResource("7_1tgbk")]
+position = Vector2(703, 128)
+objective_id = "periksa_setiap_ruangan_rumah"
+
+[node name="ruang_tengah_trigger" parent="." unique_id=211914284 instance=ExtResource("7_1tgbk")]
+position = Vector2(964, 615)
+objective_id = "periksa_setiap_ruangan_rumah"
 
 [node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("4_rpiws")]
 position = Vector2(375, 368)
@@ -4350,6 +4364,3 @@ scale = Vector2(0.5, 0.5)
 
 [node name="hud" parent="." unique_id=1422023191 instance=ExtResource("5_isweb")]
 unique_name_in_owner = true
-
-[node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("6_j2bik")]
-visible = false

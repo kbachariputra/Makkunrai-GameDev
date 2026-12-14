@@ -37,6 +37,7 @@ func _on_new_game_button_pressed() -> void:
 	PlayerLock.reset()
 	InventoryManager.reset()
 	WorldState.reset()
+	ObjectiveManager.start_objective("periksa_setiap_ruangan_rumah")
 	ScreenFader.changing_scenes(FIRST_STAGE)
 
 func _on_back_button_pressed() -> void:

@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_hl4bq")
+id = "ikatkan_tali_janji"
+title = "Ikatkan Tali Janji"
+description = "Ikatkan Tali Janji pada Pohon di Tepi Kolam"
+next_objective_id = "suap_bale_masapi"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"

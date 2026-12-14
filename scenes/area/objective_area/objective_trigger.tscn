@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://4wqh2vjxkw0c"]
+
+[ext_resource type="Script" uid="uid://dd71th4s00lwl" path="res://scenes/area/objective_area/objective_trigger.gd" id="1_77iol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_juam5"]
+
+[node name="ObjectiveTrigger" type="Area2D" unique_id=1967478376]
+script = ExtResource("1_77iol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1770082888]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_juam5")

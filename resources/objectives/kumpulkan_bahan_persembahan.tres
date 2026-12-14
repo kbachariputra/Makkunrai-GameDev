@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_rdvbu")
+id = "kumpulkan_bahan_persembahan"
+title = "Kumpulkan Bahan Persembahan"
+description = "Kumpulkan Ketiga Bahan untuk Persembahan (Tali Rafia, Telur Mentah, Potongan Daging Ayam Mentah)"
+target_amount = 3
+next_objective_id = "serahkan_bahan_persembahan"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"
