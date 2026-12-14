@@ -34,7 +34,7 @@ func changing_scenes(path: String) -> void:
 	tween.tween_property(fade_rect, "modulate:a", 0.0, FADE_TIME)
 	await tween.finished
 	
-	fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	PlayerLock.unlock()
 	is_changing = false
 	

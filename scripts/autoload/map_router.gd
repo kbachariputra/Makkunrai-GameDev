@@ -15,7 +15,6 @@ func take_spawn_position() -> Variant:
 	var id := next_spawn_id
 	next_spawn_id = ""
 	for marker in get_tree().get_nodes_in_group("spawn_points"):
-		print("  marker: ", marker.name)
 		if marker.name == id:
 			return marker.global_position
 	push_warning("MapRouter: spawn point not found: " + id)
