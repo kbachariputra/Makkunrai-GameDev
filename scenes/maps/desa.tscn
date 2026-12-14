@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dywepmxqu6tbh" path="res://assets/desa/Desa_Environment.png" id="1_ke0a7"]
 [ext_resource type="Texture2D" uid="uid://hm26rxyofmt8" path="res://assets/desa/Desa_Path.png" id="2_w168h"]
+[ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="3_65fvb"]
 [ext_resource type="Texture2D" uid="uid://6wmk8n7u1qas" path="res://assets/bangunan/Rumah NPC 1.png" id="3_cu4k2"]
 [ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/buildings/rumah.tscn" id="3_i64iw"]
 [ext_resource type="Texture2D" uid="uid://c8j7yihnbrx8i" path="res://assets/bangunan/Gudang Desa.png" id="4_w168h"]
@@ -119,9 +120,21 @@ texture = ExtResource("2_w168h")
 position = Vector2(-737, 189)
 
 [node name="from_mata_air" type="Marker2D" parent="spawn_points" unique_id=412888716 groups=["spawn_points"]]
-position = Vector2(510, -713)
+position = Vector2(1874, -150)
 
 [node name="default" type="Marker2D" parent="spawn_points" unique_id=1983631527 groups=["spawn_points"]]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1552809346]
+
+[node name="masuk_rumah" parent="Node2D" unique_id=1703170361 instance=ExtResource("3_65fvb")]
+position = Vector2(-737, 122)
+target_scene = "uid://x0mi418yvdi2"
+target_spawn = "from_desa"
+
+[node name="masuk_mata_air" parent="Node2D" unique_id=1729953154 instance=ExtResource("3_65fvb")]
+position = Vector2(2007, -145)
+target_scene = "uid://b8xtfhv1jt357"
+target_spawn = "from_desa"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=1653820320]
 y_sort_enabled = true

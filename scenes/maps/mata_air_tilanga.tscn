@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://oxc3clhoehmw" path="res://assets/mata_air_tilanga/Mata Air Tilanga (Base).png" id="1_a8l4s"]
 [ext_resource type="Texture2D" uid="uid://b8bbwwi8pktos" path="res://assets/mata_air_tilanga/Mata Air Tilanga.png" id="2_ygxmi"]
+[ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="3_bs6rg"]
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="3_ygxmi"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="4_t6dsp"]
 [ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="4_u11jo"]
@@ -19,11 +20,16 @@ texture = ExtResource("2_ygxmi")
 
 [node name="spawn_points" type="Node2D" parent="." unique_id=949915196]
 
-[node name="from_desa" type="Marker2D" parent="spawn_points" unique_id=1911883152]
+[node name="from_desa" type="Marker2D" parent="spawn_points" unique_id=1911883152 groups=["spawn_points"]]
 position = Vector2(-670, 410)
 
-[node name="default" type="Marker2D" parent="spawn_points" unique_id=1861983156]
+[node name="default" type="Marker2D" parent="spawn_points" unique_id=1861983156 groups=["spawn_points"]]
 position = Vector2(-670, 410)
+
+[node name="map_exit" parent="." unique_id=1703170361 instance=ExtResource("3_bs6rg")]
+position = Vector2(-800, 467)
+target_scene = "uid://ces3mgxiug1um"
+target_spawn = "from_mata_air"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=986001336]
 
