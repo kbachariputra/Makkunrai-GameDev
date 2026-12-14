@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b8xtfhv1jt357"]
+
+[ext_resource type="Texture2D" uid="uid://oxc3clhoehmw" path="res://assets/mata_air_tilanga/Mata Air Tilanga (Base).png" id="1_a8l4s"]
+[ext_resource type="Texture2D" uid="uid://b8bbwwi8pktos" path="res://assets/mata_air_tilanga/Mata Air Tilanga.png" id="2_ygxmi"]
+[ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="3_ygxmi"]
+[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="4_t6dsp"]
+[ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="4_u11jo"]
+[ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_k2rqd"]
+
+[node name="MataAirTilanga" type="Node2D" unique_id=496410919]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1977714247]
+scale = Vector2(2, 2)
+texture = ExtResource("1_a8l4s")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1417526252]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("2_ygxmi")
+
+[node name="WorldObject" type="Node2D" parent="." unique_id=986001336]
+
+[node name="RitualTree" parent="WorldObject" unique_id=759172908 instance=ExtResource("4_u11jo")]
+position = Vector2(0, 192)
+
+[node name="collision" type="Node2D" parent="WorldObject" unique_id=1815274412]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldObject/collision" unique_id=1293077047]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldObject/collision/StaticBody2D" unique_id=1414310431]
+polygon = PackedVector2Array(-831, 398, -754, 398, -689, 329, -689, 241, -720, 241, -720, -241, -447, -241, -447, -182, -480, -182, -480, -149, -512, -149, -512, -70, -505, -70, -505, 183, -472, 190, -472, 215, -441, 223, -441, 247, 314, 250, 314, 223, 346, 213, 346, 190, 380, 180, 379, 158, 412, 149, 412, -59, 423, -70, 422, -84, 407, -88, 407, -122, 376, -122, 376, -152, 345, -152, 345, -183, 313, -185, 313, -217, 237, -217, 237, -274, 339, -274, 339, -365, 383, -365, 388, -329, 422, -322, 457, -293, 471, -274, 484, -270, 522, -273, 552, -272, 596, -275, 623, -275, 623, 236, 429, 434, 146, 434, 146, 464, 48, 464, -16, 536, -16, 607, 771, 609, 770, -487, -842, -486)
+
+[node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("3_ygxmi")]
+position = Vector2(-665.99976, 453.99994)
+scale = Vector2(1.25, 1.25)
+
+[node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1036041368]
+scale = Vector2(0.5, 0.5)
+
+[node name="hud" parent="." unique_id=1422023191 instance=ExtResource("5_k2rqd")]
+unique_name_in_owner = true
+
+[node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("4_t6dsp")]
+visible = false

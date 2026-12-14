@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://2ent0bltjgfl"]
+
+[ext_resource type="Script" uid="uid://bg1scoy00he5i" path="res://resources/shops/shop_data.gd" id="1_rlh0b"]
+[ext_resource type="Script" uid="uid://cgkakn2rpqiy1" path="res://resources/item_data.gd" id="2_s4dr7"]
+[ext_resource type="Resource" uid="uid://ciyt0ky3f4mre" path="res://resources/items/toko_kelontong/obor.tres" id="3_qovrk"]
+[ext_resource type="Resource" uid="uid://dq2253yqrfnhn" path="res://resources/items/toko_kelontong/palu.tres" id="4_qfyoh"]
+[ext_resource type="Resource" uid="uid://c54ssmf6bjme2" path="res://resources/items/toko_kelontong/peta.tres" id="5_llp01"]
+[ext_resource type="Resource" uid="uid://peqj2f2ka8w3" path="res://resources/items/toko_kelontong/tali.tres" id="6_cxrsc"]
+[ext_resource type="Resource" uid="uid://cnm427a05lbsr" path="res://resources/items/toko_kelontong/ember.tres" id="7_3gvvi"]
+[ext_resource type="Resource" uid="uid://b6tqogm8u7x7f" path="res://resources/items/toko_kelontong/kunci.tres" id="8_8vmpx"]
+[ext_resource type="Resource" uid="uid://d335doyp5xt7d" path="res://resources/items/toko_kelontong/sekop.tres" id="9_f1h10"]
+[ext_resource type="Resource" uid="uid://dveyil8shxuhw" path="res://resources/items/toko_kelontong/kompas.tres" id="10_wy0td"]
+[ext_resource type="Resource" uid="uid://dux3jo45crfay" path="res://resources/items/toko_kelontong/gergaji.tres" id="11_xj2yx"]
+[ext_resource type="Resource" uid="uid://gxu8ux4t7rmk" path="res://resources/items/toko_kelontong/lentera.tres" id="12_jofrg"]
+[ext_resource type="Resource" uid="uid://cpnxmyohbnnbx" path="res://resources/items/toko_kelontong/pancingan.tres" id="13_63up8"]
+[ext_resource type="Resource" uid="uid://bd03tbwiuu06c" path="res://resources/items/toko_kelontong/kaca_pembesar.tres" id="14_ahtj4"]
+
+[resource]
+script = ExtResource("1_rlh0b")
+shop_name = "Toko Kelontong"
+shop_items = Array[ExtResource("2_s4dr7")]([ExtResource("3_qovrk"), ExtResource("4_qfyoh"), ExtResource("5_llp01"), ExtResource("6_cxrsc"), ExtResource("7_3gvvi"), ExtResource("8_8vmpx"), ExtResource("9_f1h10"), ExtResource("10_wy0td"), ExtResource("10_wy0td"), ExtResource("11_xj2yx"), ExtResource("12_jofrg"), ExtResource("13_63up8"), ExtResource("14_ahtj4")])
+metadata/_custom_type_script = "uid://bg1scoy00he5i"

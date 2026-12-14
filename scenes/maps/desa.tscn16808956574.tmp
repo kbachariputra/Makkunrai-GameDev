@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://ces3mgxiug1um"]
+
+[ext_resource type="Texture2D" uid="uid://dywepmxqu6tbh" path="res://assets/desa/Desa_Environment.png" id="1_ke0a7"]
+[ext_resource type="Texture2D" uid="uid://rnbkms3bkljy" path="res://assets/desa/Desa.png" id="2_i64iw"]
+[ext_resource type="Texture2D" uid="uid://6wmk8n7u1qas" path="res://assets/bangunan/Rumah NPC 1.png" id="3_cu4k2"]
+[ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/buildings/rumah.tscn" id="3_i64iw"]
+[ext_resource type="Resource" uid="uid://pdxxligxntrp" path="res://resources/buildings/toko_sayur.tres" id="4_dv4hp"]
+[ext_resource type="Texture2D" uid="uid://c8j7yihnbrx8i" path="res://assets/bangunan/Gudang Desa.png" id="4_w168h"]
+[ext_resource type="Texture2D" uid="uid://d7a18qhrh3ip" path="res://assets/bangunan/Rumah Padati.png" id="5_fwdve"]
+[ext_resource type="Resource" uid="uid://sldv4co5ef44" path="res://resources/buildings/toko_kelontong.tres" id="5_l88ix"]
+[ext_resource type="Resource" uid="uid://813qb7ir0jm4" path="res://resources/buildings/lapak_ikan.tres" id="6_0tmu1"]
+[ext_resource type="Texture2D" uid="uid://dqux6xti4m3h5" path="res://assets/bangunan/Rumah Pak RT.png" id="6_emvft"]
+[ext_resource type="Texture2D" uid="uid://vmnyua4cvb8h" path="res://assets/bangunan/Rumah yang punya Kandang Ayam.png" id="7_4qb6x"]
+[ext_resource type="Resource" uid="uid://gmqs5ruab0h1" path="res://resources/buildings/kandang_ayam.tres" id="7_vwaka"]
+[ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="8_l2s4h"]
+[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="9_l88ix"]
+[ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="15_w168h"]
+
+[node name="Desa" type="Node2D" unique_id=154898983]
+
+[node name="environment" type="Sprite2D" parent="." unique_id=1514038320]
+scale = Vector2(2, 2)
+texture = ExtResource("1_ke0a7")
+
+[node name="map_guide" type="Sprite2D" parent="." unique_id=501871321]
+modulate = Color(1, 1, 1, 0.6392157)
+scale = Vector2(2, 2)
+texture = ExtResource("2_i64iw")
+
+[node name="DecorativeBuildings" type="Node2D" parent="." unique_id=99831166]
+
+[node name="Sprite2D" type="Sprite2D" parent="DecorativeBuildings" unique_id=403479929]
+position = Vector2(-1441, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("3_cu4k2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="DecorativeBuildings" unique_id=1274385269]
+position = Vector2(-863, -382)
+scale = Vector2(2, 2)
+texture = ExtResource("3_cu4k2")
+
+[node name="Sprite2D3" type="Sprite2D" parent="DecorativeBuildings" unique_id=1474452766]
+position = Vector2(-1407, -387)
+scale = Vector2(2, 2)
+texture = ExtResource("4_w168h")
+
+[node name="Sprite2D4" type="Sprite2D" parent="DecorativeBuildings" unique_id=992605703]
+position = Vector2(960, -351)
+scale = Vector2(2, 2)
+texture = ExtResource("5_fwdve")
+
+[node name="Sprite2D8" type="Sprite2D" parent="DecorativeBuildings" unique_id=228035367]
+position = Vector2(-1471, 433)
+scale = Vector2(2, 2)
+texture = ExtResource("6_emvft")
+
+[node name="Sprite2D5" type="Sprite2D" parent="DecorativeBuildings" unique_id=2047894187]
+position = Vector2(-288, 402)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4qb6x")
+
+[node name="Sprite2D7" type="Sprite2D" parent="DecorativeBuildings" unique_id=513202814]
+position = Vector2(-735, 401)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4qb6x")
+
+[node name="Sprite2D6" type="Sprite2D" parent="DecorativeBuildings" unique_id=272062438]
+position = Vector2(97, 401)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4qb6x")
+flip_h = true
+
+[node name="InteractiveBuildings" type="Node2D" parent="." unique_id=1109343824]
+
+[node name="toko_sayur" parent="InteractiveBuildings" unique_id=386641937 instance=ExtResource("3_i64iw")]
+position = Vector2(131, -351)
+building_data = ExtResource("4_dv4hp")
+
+[node name="toko_kelontong" parent="InteractiveBuildings" unique_id=189768248 instance=ExtResource("3_i64iw")]
+position = Vector2(-304, -369)
+building_data = ExtResource("5_l88ix")
+
+[node name="lapak_ikan" parent="InteractiveBuildings" unique_id=1182960865 instance=ExtResource("3_i64iw")]
+position = Vector2(673, 129)
+building_data = ExtResource("6_0tmu1")
+
+[node name="kandang_ayam" parent="InteractiveBuildings" unique_id=1639868103 instance=ExtResource("3_i64iw")]
+position = Vector2(-914, 462)
+building_data = ExtResource("7_vwaka")
+
+[node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("8_l2s4h")]
+position = Vector2(375, 368)
+
+[node name="Camera2D" type="Camera2D" parent="sang_ibu" unique_id=1788390975]
+scale = Vector2(0.5, 0.5)
+
+[node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("9_l88ix")]
+visible = false
+
+[node name="hud" parent="." unique_id=1422023191 instance=ExtResource("15_w168h")]
+unique_name_in_owner = true

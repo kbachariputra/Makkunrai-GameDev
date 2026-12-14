@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://ces3mgxiug1um"]
+
+[ext_resource type="Texture2D" uid="uid://dywepmxqu6tbh" path="res://assets/desa/Desa_Environment.png" id="1_ke0a7"]
+[ext_resource type="Texture2D" uid="uid://hm26rxyofmt8" path="res://assets/desa/Desa_Path.png" id="2_w168h"]
+[ext_resource type="Texture2D" uid="uid://6wmk8n7u1qas" path="res://assets/bangunan/Rumah NPC 1.png" id="3_cu4k2"]
+[ext_resource type="PackedScene" uid="uid://t75ia4vpy6hk" path="res://scenes/buildings/rumah.tscn" id="3_i64iw"]
+[ext_resource type="Texture2D" uid="uid://c8j7yihnbrx8i" path="res://assets/bangunan/Gudang Desa.png" id="4_w168h"]
+[ext_resource type="Texture2D" uid="uid://d7a18qhrh3ip" path="res://assets/bangunan/Rumah Padati.png" id="5_fwdve"]
+[ext_resource type="Texture2D" uid="uid://dqux6xti4m3h5" path="res://assets/bangunan/Rumah Pak RT.png" id="6_emvft"]
+[ext_resource type="Texture2D" uid="uid://vmnyua4cvb8h" path="res://assets/bangunan/Rumah yang punya Kandang Ayam.png" id="7_4qb6x"]
+[ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="8_l2s4h"]
+[ext_resource type="Texture2D" uid="uid://gww4o0y1rxv0" path="res://assets/bangunan/Toko Sayur.png" id="9_4qb6x"]
+[ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="9_l88ix"]
+[ext_resource type="Texture2D" uid="uid://qjkggskoromq" path="res://assets/art/Etalase/Etalase Kios Sayur.png" id="10_648x7"]
+[ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="11_2tflj"]
+[ext_resource type="Resource" uid="uid://clalxm5v7k76q" path="res://resources/shops/toko_sayur.tres" id="12_n0nto"]
+[ext_resource type="Texture2D" uid="uid://dt7rkw0aa7115" path="res://assets/bangunan/Toko Kelontong.png" id="13_2tflj"]
+[ext_resource type="Texture2D" uid="uid://20fdsekfytth" path="res://assets/art/Etalase/Etalase Toko Kelontong.png" id="14_n0nto"]
+[ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="15_w168h"]
+[ext_resource type="Resource" uid="uid://2ent0bltjgfl" path="res://resources/shops/toko_kelontong.tres" id="15_xilbg"]
+[ext_resource type="Texture2D" uid="uid://bfoklt52jelt" path="res://assets/bangunan/Lapak Ikan.png" id="16_xilbg"]
+[ext_resource type="Texture2D" uid="uid://dhg8ttu2vd2dn" path="res://assets/art/Etalase/Etalase Lapak Ikan.png" id="17_iybsl"]
+[ext_resource type="Resource" uid="uid://5jfrf4p165bw" path="res://resources/shops/lapak_ikan.tres" id="18_e7wwq"]
+[ext_resource type="Texture2D" uid="uid://5wj3e4vhkn5m" path="res://assets/bangunan/Kandang Ayam.png" id="19_e7wwq"]
+[ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="20_65fvb"]
+[ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
+
+[sub_resource type="Resource" id="Resource_xilbg"]
+script = ExtResource("11_2tflj")
+building_id = "shop004"
+building_name = "Toko Sayur"
+building_texture = ExtResource("9_4qb6x")
+etalase_texture = ExtResource("10_648x7")
+shop_data = ExtResource("12_n0nto")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="Resource" id="Resource_iybsl"]
+script = ExtResource("11_2tflj")
+building_id = "shop003"
+building_name = "Toko Kelontong"
+building_texture = ExtResource("13_2tflj")
+etalase_texture = ExtResource("14_n0nto")
+shop_data = ExtResource("15_xilbg")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="Resource" id="Resource_65fvb"]
+script = ExtResource("11_2tflj")
+building_id = "shop002"
+building_name = "Lapak Ikan"
+building_texture = ExtResource("16_xilbg")
+etalase_texture = ExtResource("17_iybsl")
+shop_data = ExtResource("18_e7wwq")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="Resource" id="Resource_mf4ji"]
+script = ExtResource("11_2tflj")
+building_id = "shop001"
+building_name = "Kandang Ayam"
+building_texture = ExtResource("19_e7wwq")
+etalase_texture = ExtResource("20_65fvb")
+shop_data = ExtResource("21_6mr2m")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tg72y"]
+size = Vector2(350, 127)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vdnw"]
+size = Vector2(427, 97)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1o57"]
+size = Vector2(423.5, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcqih"]
+size = Vector2(290.5, 107)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7x4jq"]
+size = Vector2(295, 117)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4444u"]
+size = Vector2(300, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ju2xw"]
+size = Vector2(488, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v372c"]
+size = Vector2(2509, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ayyrt"]
+size = Vector2(296.5, 1472)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1p0m"]
+size = Vector2(2689.5, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8xf7"]
+size = Vector2(746.5, 843.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta7fy"]
+size = Vector2(308, 543.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5cfh"]
+size = Vector2(747, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5ull"]
+size = Vector2(505, 66)
+
+[node name="Desa" type="Node2D" unique_id=154898983]
+
+[node name="environment" type="Sprite2D" parent="." unique_id=1514038320]
+scale = Vector2(2, 2)
+texture = ExtResource("1_ke0a7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=633873525]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("2_w168h")
+
+[node name="WorldObject" type="Node2D" parent="." unique_id=1653820320]
+y_sort_enabled = true
+
+[node name="DecorativeBuildings" type="Node2D" parent="WorldObject" unique_id=99831166]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=439965149]
+y_sort_enabled = true
+position = Vector2(-1441, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("3_cu4k2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=1274385269]
+position = Vector2(-863, -382)
+scale = Vector2(2, 2)
+texture = ExtResource("3_cu4k2")
+
+[node name="Sprite2D3" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=1474452766]
+position = Vector2(-1407, -387)
+scale = Vector2(2, 2)
+texture = ExtResource("4_w168h")
+
+[node name="Sprite2D4" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=992605703]
+position = Vector2(960, -351)
+scale = Vector2(2, 2)
+texture = ExtResource("5_fwdve")
+
+[node name="Sprite2D8" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=228035367]
+position = Vector2(-1471, 433)
+scale = Vector2(2, 2)
+texture = ExtResource("6_emvft")
+
+[node name="Sprite2D5" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=2047894187]
+position = Vector2(-288, 402)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4qb6x")
+
+[node name="Sprite2D7" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=513202814]
+position = Vector2(-735, 401)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4qb6x")
+
+[node name="Sprite2D6" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=272062438]
+position = Vector2(97, 401)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4qb6x")
+flip_h = true
+
+[node name="InteractiveBuildings" type="Node2D" parent="WorldObject" unique_id=1109343824]
+y_sort_enabled = true
+
+[node name="toko_sayur" parent="WorldObject/InteractiveBuildings" unique_id=386641937 instance=ExtResource("3_i64iw")]
+position = Vector2(131, -355)
+building_data = SubResource("Resource_xilbg")
+
+[node name="toko_kelontong" parent="WorldObject/InteractiveBuildings" unique_id=189768248 instance=ExtResource("3_i64iw")]
+position = Vector2(-304, -369)
+building_data = SubResource("Resource_iybsl")
+
+[node name="lapak_ikan" parent="WorldObject/InteractiveBuildings" unique_id=1182960865 instance=ExtResource("3_i64iw")]
+position = Vector2(673, 129)
+building_data = SubResource("Resource_65fvb")
+
+[node name="kandang_ayam" parent="WorldObject/InteractiveBuildings" unique_id=1639868103 instance=ExtResource("3_i64iw")]
+position = Vector2(-914, 462)
+building_data = SubResource("Resource_mf4ji")
+
+[node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
+position = Vector2(1136, -177)
+scale = Vector2(1.25, 1.25)
+
+[node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1788390975]
+scale = Vector2(0.5, 0.5)
+
+[node name="hud" parent="WorldObject" unique_id=1422023191 instance=ExtResource("15_w168h")]
+unique_name_in_owner = true
+
+[node name="collision" type="Node2D" parent="." unique_id=2122643628]
+
+[node name="DecorativeCollision" type="Node2D" parent="collision" unique_id=22313366]
+
+[node name="collision_rumah_1" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=1047904379]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_1" unique_id=287706374]
+position = Vector2(-1407, -322.5)
+shape = SubResource("RectangleShape2D_tg72y")
+
+[node name="collision_rumah_2" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=456338420]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_2" unique_id=1332272463]
+position = Vector2(-868.5, -304.5)
+shape = SubResource("RectangleShape2D_5vdnw")
+
+[node name="collision_rumah_3" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=629382645]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_3" unique_id=1738849081]
+position = Vector2(-1445.75, 66)
+shape = SubResource("RectangleShape2D_t1o57")
+
+[node name="collision_rumah_4" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=961517811]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collision/DecorativeCollision/collision_rumah_4" unique_id=2058794914]
+polygon = PackedVector2Array(-1686, 573, -1365, 573, -1366, 554, -1226, 554, -1226, 409, -1717, 409, -1717, 510, -1686, 510)
+
+[node name="collision_rumah_5" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=829344774]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_5" unique_id=472500408]
+position = Vector2(-731.75, 450.5)
+shape = SubResource("RectangleShape2D_vcqih")
+
+[node name="collision_rumah_6" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=958405097]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_6" unique_id=2074448238]
+position = Vector2(-287.5, 449.5)
+shape = SubResource("RectangleShape2D_7x4jq")
+
+[node name="collision_rumah_7" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=1128296282]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_7" unique_id=712446171]
+position = Vector2(95, 445)
+shape = SubResource("RectangleShape2D_4444u")
+
+[node name="collision_rumah_8" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=123215676]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_8" unique_id=1703119727]
+position = Vector2(965, -316)
+shape = SubResource("RectangleShape2D_ju2xw")
+
+[node name="RiverCollision" type="StaticBody2D" parent="collision" unique_id=1713321662]
+
+[node name="upper" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=613149598]
+polygon = PackedVector2Array(1321, -265, 1303, -247, 1265, -247, 1255, -237, 1256, -188, 1690, -189, 1689, -221, 1698, -233, 1744, -232, 1753, -243, 1754, -782, 1321, -782)
+
+[node name="below" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=775875472]
+polygon = PackedVector2Array(1259, -119, 1690, -118, 1690, -53, 1677, -40, 1633, -40, 1624, -29, 1624, 207, 1613, 216, 1571, 216, 1561, 226, 1561, 397, 1551, 409, 1505, 409, 1497, 419, 1497, 461, 1487, 473, 1438, 473, 1433, 485, 1433, 526, 1422, 539, 1375, 539, 1369, 546, 1369, 718, 1357, 730, 1313, 730, 1306, 739, 1306, 802, 874, 802, 874, 710, 925, 710, 934, 702, 934, 531, 947, 520, 992, 520, 1000, 510, 1000, 463, 1010, 455, 1056, 455, 1064, 446, 1064, 403, 1077, 391, 1116, 391, 1126, 381, 1125, 208, 1138, 199, 1184, 199, 1191, 190, 1189, -43, 1203, -58, 1253, -58)
+
+[node name="MapBoundary" type="StaticBody2D" parent="collision" unique_id=1388375478]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=680514611]
+position = Vector2(-821.5, -702)
+shape = SubResource("RectangleShape2D_v372c")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=388027881]
+position = Vector2(-1927.75, 67)
+shape = SubResource("RectangleShape2D_ayyrt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=251944938]
+position = Vector2(-459.75, 736)
+shape = SubResource("RectangleShape2D_n1p0m")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=1369805553]
+position = Vector2(1681.75, 399.75)
+shape = SubResource("RectangleShape2D_j8xf7")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=1919175188]
+position = Vector2(1895, -497.25)
+shape = SubResource("RectangleShape2D_ta7fy")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=803370224]
+position = Vector2(959.5, -684.5)
+shape = SubResource("RectangleShape2D_f5cfh")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=1796886649]
+position = Vector2(578, -787)
+shape = SubResource("RectangleShape2D_m5ull")
+
+[node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("9_l88ix")]
+visible = false

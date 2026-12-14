@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://813qb7ir0jm4"]
+
+[ext_resource type="Texture2D" uid="uid://bfoklt52jelt" path="res://assets/bangunan/Lapak Ikan.png" id="1_aoq11"]
+[ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="1_ltmog"]
+[ext_resource type="Resource" uid="uid://5jfrf4p165bw" path="res://resources/shops/lapak_ikan.tres" id="3_rcom3"]
+
+[resource]
+script = ExtResource("1_ltmog")
+building_id = "shop002"
+building_name = "Lapak Ikan"
+building_texture = ExtResource("1_aoq11")
+shop_data = ExtResource("3_rcom3")
+metadata/_custom_type_script = "uid://dedfrwxsb8gr7"
