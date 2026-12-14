@@ -14,6 +14,7 @@ var selected_item: int = -1
 const COLUMNS: int = 5
 const TOTAL_ITEMS: int = 15
 
+var holds_locks := false
 
 func _ready() -> void:
 	visible = false
@@ -62,7 +63,7 @@ func open_shop(shop_data: ShopData, shop_stock: Array[bool], etalase_texture: Te
 			slot.clear_item()
 
 	selected_item = 0
-	visible = true
+	_set_open(true)
 
 	update_selection()
 
@@ -178,22 +179,33 @@ func take_item() -> void:
 		return
 
 	var leftover := InventoryManager.add_item(item.item_id, 1)
-	if leftover == 0:
-		current_shop_stock[selected_item] = true
-	else:
-		pass
-		
-	var slot = item_container.get_child(selected_item)
-	slot.clear_item()
-
+	if leftover > 0:
+		return
+	
+	current_shop_stock[selected_item] = true
+	item_container.get_child(selected_item).clear_item()
 	update_selection()
 
-
 func close_shop() -> void:
-	visible = false
+	_set_open(false)
 	selected_item = -1
 
 	clear_shop_display()
 
 	current_shop_items = []
 	current_shop_stock = []
+
+func _set_open(open: bool) -> void:
+	visible = open
+	if open and not holds_locks:
+		PlayerLock.lock()
+		holds_locks = true
+	elif not open and holds_locks:
+		PlayerLock.unlock()
+		holds_locks = true
+	print(PlayerLock.counter)
+
+func _exit_tree() -> void:
+	if holds_locks:
+		holds_locks = false
+		PlayerLock.unlock()
