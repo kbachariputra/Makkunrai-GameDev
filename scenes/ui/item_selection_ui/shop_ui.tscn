@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c6sot88ad5wk6" path="res://assets/art/sprite_contoh place0.png" id="2_k26b3"]
 [ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="3_abvpt"]
 
-[node name="ShopUI" type="CanvasLayer" unique_id=95028663]
+[node name="ShopUI" type="CanvasLayer" unique_id=95028663 groups=["shop_ui"]]
 script = ExtResource("1_aw4tu")
 
 [node name="ShopPanel" type="Control" parent="." unique_id=1125562188]

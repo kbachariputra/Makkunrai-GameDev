@@ -6,10 +6,18 @@ extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+@export var world_id := ""
+var world_key = ""
+
 var picked_up := false
 var player_in_range := false
 
 func _ready() -> void:
+	world_key = WorldState.id_for(self, world_id)
+	if WorldState.has_value(world_key):
+		queue_free()
+		return
+
 	if item == null:
 		push_warning("Pickup has no item assigned: " + name)
 		return
@@ -43,6 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				ObjectiveManager.add_progress(objective_id, collected)
 		
 		if leftover == 0:
+			WorldState.set_value(world_key)
 			picked_up = true
 			queue_free()
 		else:
