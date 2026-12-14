@@ -14,9 +14,16 @@ scale = Vector2(2, 2)
 texture = ExtResource("1_a8l4s")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1417526252]
-visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("2_ygxmi")
+
+[node name="spawn_points" type="Node2D" parent="." unique_id=949915196]
+
+[node name="from_desa" type="Marker2D" parent="spawn_points" unique_id=1911883152]
+position = Vector2(-670, 410)
+
+[node name="default" type="Marker2D" parent="spawn_points" unique_id=1861983156]
+position = Vector2(-670, 410)
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=986001336]
 
@@ -37,7 +44,7 @@ scale = Vector2(1.25, 1.25)
 [node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1036041368]
 scale = Vector2(0.5, 0.5)
 
-[node name="hud" parent="." unique_id=1422023191 instance=ExtResource("5_k2rqd")]
+[node name="hud" parent="WorldObject" unique_id=1422023191 instance=ExtResource("5_k2rqd")]
 unique_name_in_owner = true
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("4_t6dsp")]

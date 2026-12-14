@@ -110,9 +110,18 @@ scale = Vector2(2, 2)
 texture = ExtResource("1_ke0a7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=633873525]
-visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("2_w168h")
+
+[node name="spawn_points" type="Node2D" parent="." unique_id=1744240168]
+
+[node name="from_rumah" type="Marker2D" parent="spawn_points" unique_id=591446234 groups=["spawn_points"]]
+position = Vector2(-737, 189)
+
+[node name="from_mata_air" type="Marker2D" parent="spawn_points" unique_id=412888716 groups=["spawn_points"]]
+position = Vector2(510, -713)
+
+[node name="default" type="Marker2D" parent="spawn_points" unique_id=1983631527 groups=["spawn_points"]]
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=1653820320]
 y_sort_enabled = true

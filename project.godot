@@ -25,6 +25,7 @@ SanityManager="*uid://dvol3po0bayb6"
 CheckpointManager="*uid://bx2ooxab1vtqb"
 GameOver="*uid://b6x7dovwnmoka"
 WorldState="*uid://q5p6kgr4ynlv"
+MapRouter="*uid://0nkos1c0j3kg"
 
 [display]
 
@@ -35,6 +36,7 @@ window/stretch/aspect="expand"
 
 player=""
 shop_ui=""
+spawn_points=""
 
 [input]
 

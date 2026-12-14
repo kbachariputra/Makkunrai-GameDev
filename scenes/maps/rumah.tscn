@@ -2,16 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://cb24basf3ll80" path="res://assets/tileset/house interior/house collision.png" id="1_00b7e"]
 [ext_resource type="Texture2D" uid="uid://dgak6dgn3arry" path="res://assets/tileset/house interior/floor.png" id="2_fivxl"]
-[ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="2_j2bik"]
-[ext_resource type="PackedScene" uid="uid://t54vpgbhmu2l" path="res://scenes/ui/dialogues/dialogue_ui.tscn" id="3_g43sa"]
 [ext_resource type="Texture2D" uid="uid://dyjetg0d37pfl" path="res://assets/tileset/house interior/wall.png" id="3_gw6r4"]
 [ext_resource type="Texture2D" uid="uid://cqnitibjagil4" path="res://assets/tileset/house interior/house furniture.png" id="4_8s5qk"]
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="4_rpiws"]
 [ext_resource type="Texture2D" uid="uid://c7x0qu6meyo8t" path="res://assets/tileset/house interior/Messy_Furniture_16x16 1.png" id="5_bbr26"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_isweb"]
-[ext_resource type="PackedScene" uid="uid://bho1voduemcrj" path="res://scenes/entities/pickup.tscn" id="6_g43sa"]
+[ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="6_1tgbk"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="6_j2bik"]
-[ext_resource type="Resource" uid="uid://cgoqgeai4u1rw" path="res://resources/items/test_item.tres" id="7_rpiws"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_86kdh"]
 texture = ExtResource("1_00b7e")
@@ -4295,7 +4292,7 @@ texture = ExtResource("3_gw6r4")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_tyyn2")
 
-[node name="stage_1" type="Node2D" unique_id=1279148238]
+[node name="rumah" type="Node2D" unique_id=1279148238]
 
 [node name="floor_collision" type="TileMapLayer" parent="." unique_id=1003422303]
 scale = Vector2(3, 3)
@@ -4331,27 +4328,18 @@ scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAAaAP//AQAaAAMAAAAaAAAAAQAaAAQAAAAbAP//AQAbAAMAAAAbAAAAAQAbAAQAAAAcAP7/AQAcAAIAAAAcAP//AQAcAAMAAAAdAP7/AQAdAAIAAAAdAP//AQAdAAMAAAAbAAoAAQAbAA4AAAAcAAoAAQAcAA4AAAAPAAoAAQAPAA4AAAAQAAoAAQAQAA4AAAARAAoAAQARAA4AAAASAAoAAQASAA4AAAAEAAoAAQAEAA4AAAAFAAoAAQAFAA4AAAAGAAoAAQAGAA4AAAATABoAAQATAB4AAAACABgAAQACABwAAAACABkAAQACAB0AAAACABoAAQACAB4AAAADABgAAQADABwAAAADABkAAQADAB0AAAADABoAAQADAB4AAAASAAcAAQASAAsAAAASAAgAAQASAAwAAAATAAcAAQATAAsAAAATAAgAAQATAAwAAAACAAcAAQACAAsAAAADAAcAAQADAAsAAAAEAAcAAQAEAAsAAAAFAAcAAQAFAAsAAAACAAgAAQACAAwAAAADAAgAAQADAAwAAAAEAAgAAQAEAAwAAAAFAAgAAQAFAAwAAAAJABIAAQAJABYAAAAMABoAAQAMAB4AAAANABoAAQANAB4AAAAOABoAAQAOAB4AAAAPABoAAQAPAB4AAAAQABoAAQAQAB4AAAARABoAAQARAB4AAAASABoAAQASAB4AAAAEABoAAQAEAB4AAAAFABoAAQAFAB4AAAAGABoAAQAGAB4AAAAHABoAAQAHAB4AAAAIABoAAQAIAB4AAAAJABoAAQAJAB4AAAAKABIAAQAKABYAAAALABIAAQALABYAAAAMABIAAQAMABYAAAAMABsAAQAMAB8AAAANABsAAQANAB8AAAAOABsAAQAOAB8AAAAPABsAAQAPAB8AAAAQABsAAQAQAB8AAAARABsAAQARAB8AAAASABsAAQASAB8AAAAEABsAAQAEAB8AAAAFABsAAQAFAB8AAAAGABsAAQAGAB8AAAAHABsAAQAHAB8AAAAIABsAAQAIAB8AAAAJABsAAQAJAB8AAAAJABEAAgAQAAgAAAAKABEAAgADAAsAAAALABEAAgAEAAsAAAAMABEAAgAFAAsAAAAFAAMAAgAKAAsAAAAGAAMAAgALAAsAAAAFAAQAAgAKAAwAAAAGAAQAAgALAAwAAAA=")
 tile_set = SubResource("TileSet_6afpv")
 
-[node name="Pickup" parent="." unique_id=1555362779 instance=ExtResource("6_g43sa")]
-position = Vector2(300, 771)
-item = ExtResource("7_rpiws")
-item_count = 5
+[node name="spawn_points" type="Node2D" parent="." unique_id=779305877]
 
-[node name="Pickup2" parent="." unique_id=1806872700 instance=ExtResource("6_g43sa")]
-position = Vector2(558, 769)
-item = ExtResource("7_rpiws")
-item_count = 2
+[node name="default" type="Marker2D" parent="spawn_points" unique_id=44523309 groups=["spawn_points"]]
+position = Vector2(370, 315)
 
-[node name="npc_kucing" parent="." unique_id=915670387 instance=ExtResource("2_j2bik")]
-unique_name_in_owner = true
-position = Vector2(788, 775)
-scale = Vector2(2, 2)
-npc_name = "Kucing Hitam"
-objective_id = "talk_to_kucing_hitam"
-starts_minigame = true
-dialogue_lines = Array[String](["Kamu pasti baru pertama kali di sini ya?", "Pergilah cari anak tersayangmu itu..."])
+[node name="from_desa" type="Marker2D" parent="spawn_points" unique_id=1692331737 groups=["spawn_points"]]
+position = Vector2(1240, 880)
 
-[node name="npc_dialogue" parent="npc_kucing" unique_id=1782790949 instance=ExtResource("3_g43sa")]
-unique_name_in_owner = true
+[node name="map_exit" parent="." unique_id=1703170361 instance=ExtResource("6_1tgbk")]
+position = Vector2(1240, 959)
+target_scene = "uid://ces3mgxiug1um"
+target_spawn = "from_rumah"
 
 [node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("4_rpiws")]
 position = Vector2(375, 368)
