@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://ddbj40cqq6xgh"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_bjgxl"]
+
+[resource]
+script = ExtResource("1_bjgxl")
+id = "suap_bale_masapi"
+title = "Suap Bale Masapi"
+description = "Suap Bale Masapi secara Langsung menggunakan Bahan Persembahan"
+next_objective_id = "kembali_ke_desa"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://fgp316xgqyx4"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_q8xbf"]
+
+[resource]
+script = ExtResource("1_q8xbf")
+id = "temui_padati"
+title = "Temui Padati"
+description = "Temui Padati di Gubuk pada Hulu Air Mata Tilanga"
+next_objective_id = "kumpulkan_bahan_persembahan"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"

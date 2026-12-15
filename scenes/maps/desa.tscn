@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ces3mgxiug1um"]
 
+[ext_resource type="Script" uid="uid://dt30yjeferdwc" path="res://scenes/maps/desa.gd" id="1_6mr2m"]
 [ext_resource type="Texture2D" uid="uid://dywepmxqu6tbh" path="res://assets/desa/Desa_Environment.png" id="1_ke0a7"]
 [ext_resource type="Texture2D" uid="uid://hm26rxyofmt8" path="res://assets/desa/Desa_Path.png" id="2_w168h"]
 [ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="3_65fvb"]
@@ -25,6 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://5wj3e4vhkn5m" path="res://assets/bangunan/Kandang Ayam.png" id="19_e7wwq"]
 [ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="20_65fvb"]
 [ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
+[ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="24_m5aep"]
+[ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="24_mf4ji"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
 script = ExtResource("11_2tflj")
@@ -105,12 +108,14 @@ size = Vector2(747, 195)
 size = Vector2(505, 66)
 
 [node name="Desa" type="Node2D" unique_id=154898983]
+script = ExtResource("1_6mr2m")
 
 [node name="environment" type="Sprite2D" parent="." unique_id=1514038320]
 scale = Vector2(2, 2)
 texture = ExtResource("1_ke0a7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=633873525]
+visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("2_w168h")
 
@@ -124,17 +129,18 @@ position = Vector2(1874, -150)
 
 [node name="default" type="Marker2D" parent="spawn_points" unique_id=1983631527 groups=["spawn_points"]]
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1552809346]
+[node name="exit_points" type="Node2D" parent="." unique_id=1552809346]
 
-[node name="masuk_rumah" parent="Node2D" unique_id=1703170361 instance=ExtResource("3_65fvb")]
+[node name="masuk_rumah" parent="exit_points" unique_id=1703170361 instance=ExtResource("3_65fvb")]
 position = Vector2(-737, 122)
 target_scene = "uid://x0mi418yvdi2"
 target_spawn = "from_desa"
 
-[node name="masuk_mata_air" parent="Node2D" unique_id=1729953154 instance=ExtResource("3_65fvb")]
+[node name="masuk_mata_air" parent="exit_points" unique_id=1729953154 instance=ExtResource("3_65fvb")]
 position = Vector2(2007, -145)
 target_scene = "uid://b8xtfhv1jt357"
 target_spawn = "from_desa"
+completes_objective_id = "pergi_ke_mata_air"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=1653820320]
 y_sort_enabled = true
@@ -202,6 +208,19 @@ building_data = SubResource("Resource_65fvb")
 [node name="kandang_ayam" parent="WorldObject/InteractiveBuildings" unique_id=1639868103 instance=ExtResource("3_i64iw")]
 position = Vector2(-914, 462)
 building_data = SubResource("Resource_mf4ji")
+
+[node name="RitualTree" parent="WorldObject" unique_id=1760878935 instance=ExtResource("24_m5aep")]
+position = Vector2(1054, -114)
+
+[node name="padati" parent="WorldObject" unique_id=915670387 instance=ExtResource("24_mf4ji")]
+position = Vector2(1169, -206)
+npc_name = "Padati"
+objective_id = "temui_padati"
+dialogue_lines = Array[Dictionary]([{
+"Padati": "\"Matamu membawa duka yang teramat pekat, nak. Aku sudah mencium bau darah persalinan yang terputus sebelum kau menaiki tangga rumahku.\""
+}, {
+"Sang Ibu": "\"Puang, tolong saya. Warga bilang hanya Masapi di mata air yang bisa menolong saya menemukan anak saya.\""
+}])
 
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
 position = Vector2(1136, -177)

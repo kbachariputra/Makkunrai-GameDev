@@ -78,6 +78,8 @@ func _complete_objective(id: String) -> void:
 	active_objectives.erase(id)
 	completed_objectives[id] = objective
 	objective_completed.emit(objective)
+	if objective.next_objective_id != "":
+		start_objective(objective.next_objective_id)
 
 
 # --- Other scripts can call these to get info on objectives ---

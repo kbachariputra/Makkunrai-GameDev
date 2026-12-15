@@ -10,6 +10,7 @@ var current_shop_items: Array = []
 var current_shop_stock: Array[bool] = []
 
 var selected_item: int = -1
+var SHOP: ShopData
 
 const COLUMNS: int = 5
 const TOTAL_ITEMS: int = 15
@@ -44,6 +45,7 @@ func open_shop(shop_data: ShopData, shop_stock: Array[bool], etalase_texture: Te
 		push_warning("Jumlah status stok tidak sesuai dengan jumlah item ShopData.")
 		return
 
+	SHOP = shop_data
 	current_shop_items = shop_data.shop_items
 	current_shop_stock = shop_stock
 	
@@ -183,6 +185,9 @@ func take_item() -> void:
 	var leftover := InventoryManager.add_item(item.item_id, 1)
 	if leftover > 0:
 		return
+	
+	if SHOP.quest_objective_id and item.item_id == SHOP.quest_item_id:
+		ObjectiveManager.add_progress(SHOP.quest_objective_id)
 	
 	current_shop_stock[selected_item] = true
 	item_container.get_child(selected_item).clear_item()

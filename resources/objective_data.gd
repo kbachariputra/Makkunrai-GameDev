@@ -10,3 +10,4 @@ enum State {INACTIVE, ACTIVE, COMPLETED}
 @export var target_amount: int = 1
 @export var current_progress: int = 0
 @export var status: State = State.INACTIVE
+@export var next_objective_id := ""

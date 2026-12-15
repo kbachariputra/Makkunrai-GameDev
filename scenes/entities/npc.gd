@@ -10,10 +10,9 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 @export var zone_size_deg := 50.0
 @export var sanity_penalty_per_miss := 25.0
 @export var world_id = ""
-@export_multiline var dialogue_lines: Array[String] = []
-
+@export var dialogue_lines: Array[Dictionary] = []
+@onready var dialogue_box: CanvasLayer = get_tree().get_first_node_in_group("dialogue_ui")
 @onready var prompt_label: Label = $prompt_label
-@onready var dialogue_box: CanvasLayer = get_tree().current_scene.get_node("%npc_dialogue")
 
 var player_in_range: bool = false
 var minigame_running := false
@@ -30,10 +29,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if minigame_running or PlayerLock.is_locked(): return
 	
 	if player_in_range and event.is_action_pressed("interact"):
+		if ObjectiveManager.is_active("suap_bale_masapi") and InventoryManager.has_item("KA1") and InventoryManager.has_item("TS2"):
+			InventoryManager.remove_item("KA1", 1)
+			InventoryManager.remove_item("KTS2", 1)
+			
 #		starts dialogue
 		if not dialogue_box.is_active:
 			prompt_label.visible = false
-			dialogue_box.start_dialogue(dialogue_lines, npc_name)
+			dialogue_box.start_dialogue(dialogue_lines)
 		else:
 #			continues dialogue
 			dialogue_box.next_line()

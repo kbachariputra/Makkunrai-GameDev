@@ -8,3 +8,7 @@ script = ExtResource("1_nv804")
 
 [node name="objective_row" parent="." unique_id=1583288392 instance=ExtResource("2_qds3a")]
 layout_mode = 2
+
+[node name="description" type="Label" parent="." unique_id=244568911]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2

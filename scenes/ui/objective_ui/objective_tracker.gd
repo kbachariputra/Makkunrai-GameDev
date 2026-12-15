@@ -3,6 +3,7 @@ extends VBoxContainer
 const ROW_SCENE := preload("res://scenes/ui/objective_ui/objective_row.tscn")
 
 var rows: Dictionary = {}
+@onready var desc: Label = $description
 
 func _ready() -> void:
 	ObjectiveManager.objectives_loaded.connect(_rebuild)
@@ -20,6 +21,7 @@ func _add_row(objective: ObjectiveData) -> void:
 	add_child(row)
 	rows[objective.id] = row
 	row.setup(objective)
+	desc.text = objective.description
 
 func _rebuild() -> void:
 	for row in rows.values():

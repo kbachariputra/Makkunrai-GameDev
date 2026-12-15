@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://dijj2cv10y2hr"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_h3fdc"]
+
+[resource]
+script = ExtResource("1_h3fdc")
+id = "pergi_keluar_rumah"
+title = "Pergi Keluar Rumah"
+description = "Pergi menuju Pintu Utama untuk Meminta Bantuan Warga"
+next_objective_id = "temui_padati"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"

@@ -10,4 +10,6 @@
 script = ExtResource("1_duw6x")
 shop_name = "Kandang Ayam"
 shop_items = Array[ExtResource("2_hy8rt")]([ExtResource("3_ns1fw"), ExtResource("4_7ik50"), ExtResource("5_bd6ld")])
+quest_objective_id = "kumpulkan_bahan_persembahan"
+quest_item_id = "KA1"
 metadata/_custom_type_script = "uid://bg1scoy00he5i"

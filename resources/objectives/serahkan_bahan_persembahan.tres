@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://bmvuqo85ggqf7"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_4aatn"]
+
+[resource]
+script = ExtResource("1_4aatn")
+id = "serahkan_bahan_persembahan"
+title = "Serahkan Bahan Persembahan pada Padati"
+description = "Serahkan Ketiga Bahan Persembahan yang telah dikumpulkan kepada Padati"
+target_amount = 3
+next_objective_id = "pergi_ke_mata_air"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"

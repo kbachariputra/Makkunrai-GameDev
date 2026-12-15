@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ObjectiveData" format=3 uid="uid://bbd36mq5smkbn"]
+
+[ext_resource type="Script" uid="uid://cuwexolu6gfi2" path="res://resources/objective_data.gd" id="1_afajx"]
+
+[resource]
+script = ExtResource("1_afajx")
+id = "kembali_ke_desa"
+title = "Kembali ke Desa"
+description = "Dengan Bale Masapi sudah disuapi, kembali ke Desa"
+metadata/_custom_type_script = "uid://cuwexolu6gfi2"
