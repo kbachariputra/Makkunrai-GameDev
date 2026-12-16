@@ -127,13 +127,21 @@ func set_bus_effect_enabled(bus_name: String, effect_index: int, enabled: bool) 
 		AudioServer.set_bus_effect_enabled(idx, effect_index, enabled)
 
 
-# --- HANDLER SINYAL GLOBAL (Isi @export Resource atau preload saat file .wav/.ogg siap) ---
+# --- HANDLER SINYAL GLOBAL ---
+
+func _get_sfx(path: String) -> AudioStream:
+	if ResourceLoader.exists(path):
+		return load(path)
+	return null
+
 
 func _on_objective_completed(_objective: ObjectiveData) -> void:
-	pass # Contoh: play_sfx(SFX_QUEST_COMPLETE)
+	play_sfx(_get_sfx("res://assets/audio/sfx/ui/sfx_quest_complete.wav"))
+
 
 func _on_inventory_full(_item_id: String) -> void:
-	pass # Contoh: play_sfx(SFX_INVENTORY_FULL)
+	play_sfx(_get_sfx("res://assets/audio/sfx/ui/sfx_inventory_full.wav"))
+
 
 func _on_hotbar_selected(_index: int) -> void:
-	pass # Contoh: play_sfx(SFX_HOTBAR_TICK)
+	play_sfx(_get_sfx("res://assets/audio/sfx/ui/sfx_hotbar_tick.wav"), -6.0)
