@@ -225,11 +225,30 @@ building_data = SubResource("Resource_mf4ji")
 position = Vector2(1169, -206)
 npc_name = "Padati"
 objective_id = "temui_padati"
-dialogue_lines = Array[Dictionary]([{
-"Padati": "\"Matamu membawa duka yang teramat pekat, nak. Aku sudah mencium bau darah persalinan yang terputus sebelum kau menaiki tangga rumahku.\""
+dialogue_lines_before = Array[Dictionary]([{
+"speaker": "Padati",
+"text": "Matamu membawa duka yang teramat pekat, nak. Aku sudah mencium bau darah persalinan yang terputus sebelum kau menaiki tangga rumahku."
 }, {
-"Sang Ibu": "\"Puang, tolong saya. Warga bilang hanya Masapi di mata air yang bisa menolong saya menemukan anak saya.\""
+"speaker": "Sang Ibu",
+"text": "Puang, tolong saya. Warga bilang hanya Masapi di mata air yang bisa menolong saya menemukan anak saya."
+}, {
+"speaker": "Padati",
+"text": "Bale Masapi adalah penjaga yang adil, tetapi mereka tidak menerima tangan yang kosong. Jika ingin Masapi Bonga menampakkan diri dan mendengar pintamu, kita harus menyiapkan persembahan maccera."
+}, {
+"speaker": "Padati",
+"text": "Masuklah kembali ke desa, bawakan aku tiga barang: seutas tali rafia penanda janji, sebutir telur ayam mentah yang utuh, dan potongan daging ayam segar. Cepatlah, sebelum matahari tenggelam."
 }])
+dialogue_lines_after = Array[Dictionary]([{
+"speaker": "Padati",
+"text": "Bagus, semuanya masih segar dan utuh. Simpan kembali ketiga benda ini di dalam tasmu, nak. Dalam adat Tilanga, akulah yang akan merapal mantra pemanggil, tetapi pemohon hajat sendirilah yang wajib mengikat janji dan menyuapi Bale Masapi secara langsung dengan tangannya."
+}, {
+"speaker": "Sang Ibu",
+"text": "Saya mengerti, Puang. Ke mana kita harus pergi sekarang?"
+}, {
+"speaker": "Padati",
+"text": "Aku akan berjalan lebih dulu dan menunggumu di jembatan kayu dekat rumahku ini. Susul aku ke sana, kita akan menyeberang masuk ke dalam hutan menuju Mata Air Tilanga."
+}])
+can_receive_submission = true
 
 [node name="AmboSalle" parent="WorldObject" unique_id=1352311939 instance=ExtResource("25_y82qn")]
 position = Vector2(-1567, 121)

@@ -14,7 +14,9 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 @export var zone_size_deg := 50.0
 @export var sanity_penalty_per_miss := 25.0
 @export var world_id = ""
-@export var dialogue_lines: Array[Dictionary] = []
+@export var dialogue_lines_before: Array[Dictionary] = []
+@export var dialogue_lines_after: Array[Dictionary] = []
+@export var can_receive_submission := false
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dialogue_box: CanvasLayer = get_tree().get_first_node_in_group("dialogue_ui")
@@ -34,6 +36,12 @@ var materials_submitted: bool = false
 
 
 func _ready() -> void:
+	print("NPC: ", name)
+	print("Current scene: ", get_tree().current_scene.name)
+	print("Dialogue box: ", dialogue_box)
+	if dialogue_box == null:
+		push_error("Dialogue UI tidak ditemukan!")
+	
 	print(animated_sprite.sprite_frames.get_animation_names())
 	animated_sprite.play("default")
 	world_key = WorldState.id_for(self, world_id) + ":minigame_done"
@@ -50,19 +58,22 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if minigame_running or PlayerLock.is_locked():
 		return
-
+	
 	if player_in_range and event.is_action_pressed("interact"):
 
 		# Proses penyerahan bahan terlebih dahulu
-		if ObjectiveManager.is_active(submission_objective_id) and not materials_submitted:
+		if can_receive_submission and ObjectiveManager.is_active(submission_objective_id) and not materials_submitted:
 			_start_material_submission()
 			get_viewport().set_input_as_handled()
 			return
 
 		# Memulai dialogue
 		if not dialogue_box.is_active:
+			print("Starting dialogue...")
+			print("Dialogue lines: ", dialogue_lines_before)
+			
 			prompt_label.visible = false
-			dialogue_box.start_dialogue(dialogue_lines)
+			dialogue_box.start_dialogue(_get_current_dialogue())
 
 		else:
 			# Melanjutkan dialogue
@@ -109,6 +120,7 @@ func _on_item_submitted() -> void:
 		materials_submitted = true
 
 		print("Semua bahan berhasil diserahkan!")
+		dialogue_box.start_dialogue(dialogue_lines_after)
 
 
 # Jika pemain membatalkan submission
@@ -171,6 +183,11 @@ func _on_check_resolved(success: bool) -> void:
 	if not success:
 		SanityManager.reduce(sanity_penalty_per_miss)
 
+func _get_current_dialogue() -> Array[Dictionary]:
+	if materials_submitted:
+		return dialogue_lines_after
+	else:
+		return dialogue_lines_before
 
 func _on_minigame_finished(success: bool, check: Node) -> void:
 	check.queue_free()
