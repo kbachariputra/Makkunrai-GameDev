@@ -26,6 +26,7 @@ CheckpointManager="*uid://bx2ooxab1vtqb"
 GameOver="*uid://b6x7dovwnmoka"
 WorldState="*uid://q5p6kgr4ynlv"
 MapRouter="*uid://0nkos1c0j3kg"
+AudioManager="*uid://ca5oi0bow5k74"
 
 [display]
 

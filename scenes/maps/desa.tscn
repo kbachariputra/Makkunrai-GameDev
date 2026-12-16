@@ -28,6 +28,8 @@
 [ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
 [ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="24_m5aep"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="24_mf4ji"]
+[ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="29_yqm6b"]
+[ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
 script = ExtResource("11_2tflj")
@@ -323,3 +325,7 @@ shape = SubResource("RectangleShape2D_m5ull")
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("9_l88ix")]
 visible = false
+
+[node name="MapMusic" type="Node" parent="." unique_id=73940054]
+script = ExtResource("29_yqm6b")
+ambience_stream = ExtResource("30_juc7s")

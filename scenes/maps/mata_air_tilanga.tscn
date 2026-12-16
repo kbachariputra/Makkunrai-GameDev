@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="4_u11jo"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_k2rqd"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="5_lowsh"]
+[ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="9_j1j3f"]
+[ext_resource type="AudioStream" uid="uid://clednyr1vx6i0" path="res://assets/audio/ambience/amb_air_terjun_tilanga.ogg" id="10_katm1"]
 
 [node name="MataAirTilanga" type="Node2D" unique_id=496410919]
 
@@ -64,3 +66,7 @@ unique_name_in_owner = true
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("4_t6dsp")]
 visible = false
+
+[node name="MapMusic" type="Node" parent="." unique_id=440828950]
+script = ExtResource("9_j1j3f")
+ambience_stream = ExtResource("10_katm1")

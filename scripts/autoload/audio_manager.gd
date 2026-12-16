@@ -1,0 +1,139 @@
+extends Node
+
+const SFX_POOL_SIZE := 8
+const DEFAULT_FADE_SEC := 1.0
+
+var _music_a: AudioStreamPlayer
+var _music_b: AudioStreamPlayer
+var _active_music: AudioStreamPlayer
+var _ambience_player: AudioStreamPlayer
+var _sfx_pool: Array[AudioStreamPlayer] = []
+var _sfx_index := 0
+var _music_tween: Tween
+
+
+func _ready() -> void:
+	# Tetap berjalan saat game di-pause (misalnya saat Game Over / menu)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	_music_a = _create_player("Music")
+	_music_b = _create_player("Music")
+	_active_music = _music_a
+	_ambience_player = _create_player("Ambience")
+
+	for i in SFX_POOL_SIZE:
+		_sfx_pool.append(_create_player("SFX"))
+
+	# Hubungkan sinyal global yang aman (tidak terpanggil massal saat load_state)
+	if has_node("/root/ObjectiveManager"):
+		ObjectiveManager.objective_completed.connect(_on_objective_completed)
+	if has_node("/root/InventoryManager"):
+		InventoryManager.inventory_full.connect(_on_inventory_full)
+		InventoryManager.selected_changed.connect(_on_hotbar_selected)
+
+
+func _create_player(bus_name: String) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.bus = bus_name if AudioServer.get_bus_index(bus_name) != -1 else "Master"
+	add_child(player)
+	return player
+
+
+# --- MUSIK & AMBIENCE ---
+
+func play_music(stream: AudioStream, fade_duration: float = DEFAULT_FADE_SEC) -> void:
+	if stream == null:
+		stop_music(fade_duration)
+		return
+	if _active_music.playing and _active_music.stream == stream:
+		return
+
+	var next_player := _music_b if _active_music == _music_a else _music_a
+	var prev_player := _active_music
+	_active_music = next_player
+
+	next_player.stream = stream
+	next_player.volume_db = -40.0
+	next_player.play()
+
+	if _music_tween and _music_tween.is_valid():
+		_music_tween.kill()
+
+	_music_tween = create_tween().set_parallel(true)
+	_music_tween.tween_property(next_player, "volume_db", 0.0, fade_duration)
+	if prev_player.playing:
+		_music_tween.tween_property(prev_player, "volume_db", -40.0, fade_duration)
+		_music_tween.chain().tween_callback(prev_player.stop)
+
+
+func stop_music(fade_duration: float = DEFAULT_FADE_SEC) -> void:
+	if not _active_music.playing:
+		return
+	if _music_tween and _music_tween.is_valid():
+		_music_tween.kill()
+
+	_music_tween = create_tween()
+	_music_tween.tween_property(_active_music, "volume_db", -40.0, fade_duration)
+	_music_tween.tween_callback(_active_music.stop)
+
+
+func play_ambience(stream: AudioStream, volume_db: float = 0.0) -> void:
+	if stream == null:
+		_ambience_player.stop()
+		return
+	if _ambience_player.playing and _ambience_player.stream == stream:
+		_ambience_player.volume_db = volume_db
+		return
+	_ambience_player.stream = stream
+	_ambience_player.volume_db = volume_db
+	_ambience_player.play()
+
+
+func cut_all_for_horror_beat() -> void:
+	# Memotong musik & ambience seketika sebelum kemunculan Bombo
+	if _music_tween and _music_tween.is_valid():
+		_music_tween.kill()
+	_music_a.stop()
+	_music_b.stop()
+	_ambience_player.stop()
+
+
+# --- SFX ONE-SHOT ---
+
+func play_sfx(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0) -> void:
+	if stream == null:
+		return
+	var player := _sfx_pool[_sfx_index]
+	_sfx_index = (_sfx_index + 1) % SFX_POOL_SIZE
+	player.stream = stream
+	player.volume_db = volume_db
+	player.pitch_scale = pitch_scale
+	player.play()
+
+
+# --- PENGATURAN VOLUME & EFEK BUS ---
+
+func set_bus_volume_linear(bus_name: String, linear_value: float) -> void:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx == -1:
+		return
+	AudioServer.set_bus_volume_db(idx, linear_to_db(clampf(linear_value, 0.0001, 1.0)))
+	AudioServer.set_bus_mute(idx, linear_value <= 0.0001)
+
+
+func set_bus_effect_enabled(bus_name: String, effect_index: int, enabled: bool) -> void:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx != -1 and effect_index < AudioServer.get_bus_effect_count(idx):
+		AudioServer.set_bus_effect_enabled(idx, effect_index, enabled)
+
+
+# --- HANDLER SINYAL GLOBAL (Isi @export Resource atau preload saat file .wav/.ogg siap) ---
+
+func _on_objective_completed(_objective: ObjectiveData) -> void:
+	pass # Contoh: play_sfx(SFX_QUEST_COMPLETE)
+
+func _on_inventory_full(_item_id: String) -> void:
+	pass # Contoh: play_sfx(SFX_INVENTORY_FULL)
+
+func _on_hotbar_selected(_index: int) -> void:
+	pass # Contoh: play_sfx(SFX_HOTBAR_TICK)
