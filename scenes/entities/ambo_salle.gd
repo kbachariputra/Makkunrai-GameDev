@@ -13,8 +13,7 @@ var dialogue_started: bool = false
 
 
 func _ready() -> void:
-	_play_animation("idle")
-
+	_play_animation("ambo_salle_idle")
 
 # Dipanggil ketika progression Scene 2 memicu Ambo' Salle
 func start_approach() -> void:

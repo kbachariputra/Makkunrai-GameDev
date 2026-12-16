@@ -27,7 +27,11 @@
 [ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="20_65fvb"]
 [ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="24_mf4ji"]
+[ext_resource type="PackedScene" uid="uid://ck2ryrpqn8fkr" path="res://scenes/entities/ambo_salle.tscn" id="25_y82qn"]
+[ext_resource type="PackedScene" uid="uid://dt86uiuc7bgak" path="res://scenes/entities/ibu_ibu.tscn" id="27_5avt1"]
 [ext_resource type="Texture2D" uid="uid://demaev2vrmsjv" path="res://assets/desa/Desa_Collision_2.png" id="28_11ah2"]
+[ext_resource type="PackedScene" uid="uid://i6rkxxijo0pt" path="res://scenes/entities/anak_anak.tscn" id="28_y82qn"]
+[ext_resource type="PackedScene" uid="uid://ckvik8fctyfpb" path="res://scenes/entities/bapak_bapak.tscn" id="29_oj58q"]
 [ext_resource type="Texture2D" uid="uid://4bx320l282u6" path="res://assets/desa/Jembatan.png" id="30_yqm6b"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
@@ -117,7 +121,7 @@ size = Vector2(505, 66)
 [node name="Desa" type="Node2D" unique_id=154898983]
 script = ExtResource("1_6mr2m")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=633873525]
+[node name="environtment" type="Sprite2D" parent="." unique_id=633873525]
 scale = Vector2(2, 2)
 texture = ExtResource("2_w168h")
 
@@ -227,8 +231,12 @@ dialogue_lines = Array[Dictionary]([{
 "Sang Ibu": "\"Puang, tolong saya. Warga bilang hanya Masapi di mata air yang bisa menolong saya menemukan anak saya.\""
 }])
 
+[node name="AmboSalle" parent="WorldObject" unique_id=1352311939 instance=ExtResource("25_y82qn")]
+position = Vector2(-1567, 121)
+scale = Vector2(1.25, 1.25)
+
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
-position = Vector2(1136, -177)
+position = Vector2(348, -224)
 scale = Vector2(1.25, 1.25)
 
 [node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1788390975]
@@ -236,6 +244,33 @@ scale = Vector2(0.5, 0.5)
 
 [node name="hud" parent="WorldObject" unique_id=1422023191 instance=ExtResource("15_w168h")]
 unique_name_in_owner = true
+
+[node name="IbuIbu" parent="WorldObject" unique_id=772037841 instance=ExtResource("27_5avt1")]
+position = Vector2(-1244, 141)
+scale = Vector2(1.25, 1.25)
+
+[node name="IbuIbu2" parent="WorldObject" unique_id=1699381928 instance=ExtResource("27_5avt1")]
+position = Vector2(-1097, 141)
+scale = Vector2(1.25, 1.25)
+
+[node name="IbuIbu3" parent="WorldObject" unique_id=815954003 instance=ExtResource("27_5avt1")]
+position = Vector2(-202, -248)
+scale = Vector2(1.25, 1.25)
+
+[node name="IbuIbu4" parent="WorldObject" unique_id=1038821800 instance=ExtResource("27_5avt1")]
+position = Vector2(36.99997, -220.00002)
+scale = Vector2(1.25, 1.25)
+
+[node name="AnakAnak" parent="WorldObject" unique_id=1134278553 instance=ExtResource("28_y82qn")]
+position = Vector2(-1270, 148)
+scale = Vector2(1.25, 1.25)
+
+[node name="AnakAnak2" parent="WorldObject" unique_id=705634820 instance=ExtResource("28_y82qn")]
+position = Vector2(-226, -237)
+scale = Vector2(1.25, 1.25)
+
+[node name="BapakBapak" parent="WorldObject" unique_id=1678498648 instance=ExtResource("29_oj58q")]
+position = Vector2(-22, -224)
 
 [node name="collision" type="Node2D" parent="." unique_id=2122643628]
 

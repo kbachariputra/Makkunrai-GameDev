@@ -34,7 +34,8 @@ var materials_submitted: bool = false
 
 
 func _ready() -> void:
-	animated_sprite.play("padati_idle")
+	print(animated_sprite.sprite_frames.get_animation_names())
+	animated_sprite.play("default")
 	world_key = WorldState.id_for(self, world_id) + ":minigame_done"
 	minigame_done = WorldState.has_value(world_key)
 

@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c8dncqpmcrg11" path="res://assets/art/Anak-Anak/sprite_bocil09.png" id="10_ualhr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0npv1"]
-size = Vector2(6.25, 6)
+size = Vector2(3.5, 4)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tg72y"]
 animations = [{
@@ -62,12 +62,12 @@ color = Color(0, 0, 0, 0.60784316)
 polygon = PackedVector2Array(-16, 21.749998, -14.5, 20.874998, -12.477276, 20.333332, -9.795458, 20, -6.5, 20, -1.6878662, 20, 0.5, 20, 6.5, 19.999998, 9.5, 20.437498, 11.5, 21.312498, 12.5, 22.187498, 13, 23.062498, 13, 23.937498, 12.5, 25.249998, 11.829811, 25.835094, 10, 26.562498, 7.431656, 27, 0.5, 27, -1.4632568, 27.000002, -5.5, 27, -11.5, 27, -13.5, 26.562498, -15.5, 26, -16.5, 24.374998, -16.5, 23.062498)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=192388998]
-position = Vector2(0, 12)
+position = Vector2(0, 9)
 scale = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_0npv1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093801285]
-scale = Vector2(2, 2)
+scale = Vector2(1.25, 1.25)
 sprite_frames = SubResource("SpriteFrames_tg72y")
 animation = &"anak_anak_idle"
 autoplay = "anak_anak_idle"

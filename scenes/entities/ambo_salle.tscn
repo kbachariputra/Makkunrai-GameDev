@@ -4,9 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://bmq0c3fah06hd" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle0.png" id="24_3r2ss"]
 [ext_resource type="Texture2D" uid="uid://bixlxwfof0a6k" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle1.png" id="25_22qyo"]
 [ext_resource type="Texture2D" uid="uid://nq7wpkw1b05i" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle2.png" id="26_6k4ug"]
-[ext_resource type="Texture2D" uid="uid://bvkq2h8e6qh7x" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle3.png" id="27_x66jc"]
-[ext_resource type="Texture2D" uid="uid://d3ukp5ca5cglq" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle4.png" id="28_ctn07"]
-[ext_resource type="Texture2D" uid="uid://cnox2hk7mshde" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle5.png" id="29_yty16"]
 [ext_resource type="Texture2D" uid="uid://chm6n3yyekbgh" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo0.png" id="30_5rtoi"]
 [ext_resource type="Texture2D" uid="uid://cwugfgq87i28b" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo1.png" id="31_6qxnw"]
 [ext_resource type="Texture2D" uid="uid://dw7hgbkxl34fr" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo2.png" id="32_6o7is"]
@@ -40,15 +37,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("26_6k4ug")
-}, {
-"duration": 1.0,
-"texture": ExtResource("27_x66jc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("28_ctn07")
-}, {
-"duration": 1.0,
-"texture": ExtResource("29_yty16")
 }],
 "loop": 1,
 "name": &"ambo_salle_idle",
@@ -139,7 +127,9 @@ position = Vector2(0, 12)
 scale = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_dds0d")
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=838282170]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=838282170]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_tg72y")
-animation = &"ambo_salle_walk_sideway"
+animation = &"ambo_salle_idle"
+autoplay = "ambo_salle_idle"
+frame_progress = 0.53618276
