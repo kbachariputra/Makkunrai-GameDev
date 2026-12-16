@@ -32,7 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://demaev2vrmsjv" path="res://assets/desa/Desa_Collision_2.png" id="28_11ah2"]
 [ext_resource type="PackedScene" uid="uid://i6rkxxijo0pt" path="res://scenes/entities/anak_anak.tscn" id="28_y82qn"]
 [ext_resource type="PackedScene" uid="uid://ckvik8fctyfpb" path="res://scenes/entities/bapak_bapak.tscn" id="29_oj58q"]
-[ext_resource type="Texture2D" uid="uid://4bx320l282u6" path="res://assets/desa/Jembatan.png" id="30_yqm6b"]
+[ext_resource type="Texture2D" uid="uid://b356ojae17ijx" path="res://assets/desa/Jembatanpng.png" id="33_y82qn"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
 script = ExtResource("11_2tflj")
@@ -335,8 +335,7 @@ shape = SubResource("RectangleShape2D_ueywu")
 polygon = PackedVector2Array(1321, -265, 1303, -247, 1265, -247, 1255, -237, 1256, -188, 1690, -189, 1689, -221, 1698, -233, 1744, -232, 1753, -243, 1754, -782, 1321, -782)
 
 [node name="below" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=775875472]
-visible = false
-polygon = PackedVector2Array(1259, -119, 1690, -118, 1690, -53, 1677, -40, 1633, -40, 1624, -29, 1624, 207, 1613, 216, 1571, 216, 1561, 226, 1561, 397, 1551, 409, 1505, 409, 1497, 419, 1497, 461, 1487, 473, 1438, 473, 1433, 485, 1433, 526, 1422, 539, 1375, 539, 1369, 546, 1369, 718, 1357, 730, 1313, 730, 1306, 739, 1306, 802, 874, 802, 874, 710, 925, 710, 934, 702, 934, 531, 947, 520, 992, 520, 1000, 510, 1000, 463, 1010, 455, 1056, 455, 1064, 446, 1064, 403, 1077, 391, 1116, 391, 1126, 381, 1125, 208, 1138, 199, 1184, 199, 1191, 190, 1189, -43, 1203, -58, 1253, -58)
+polygon = PackedVector2Array(1258, -122, 1690, -122, 1690, -53, 1677, -40, 1633, -40, 1624, -29, 1624, 207, 1613, 216, 1571, 216, 1561, 226, 1561, 397, 1551, 409, 1505, 409, 1497, 419, 1497, 461, 1487, 473, 1438, 473, 1433, 485, 1433, 526, 1422, 539, 1375, 539, 1369, 546, 1369, 718, 1357, 730, 1313, 730, 1306, 739, 1306, 802, 874, 802, 874, 710, 925, 710, 934, 702, 934, 531, 947, 520, 992, 520, 1000, 510, 1000, 463, 1010, 455, 1056, 455, 1064, 446, 1064, 403, 1077, 391, 1116, 391, 1126, 381, 1125, 208, 1138, 199, 1184, 199, 1191, 190, 1189, -43, 1203, -58, 1253, -58)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="collision/RiverCollision" unique_id=944310732]
 position = Vector2(1247.125, -118)
@@ -385,7 +384,6 @@ visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("28_11ah2")
 
-[node name="Sprite2D" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=14595953]
-position = Vector2(1488, -162)
+[node name="Sprite2D" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=1236893764]
 scale = Vector2(2, 2)
-texture = ExtResource("30_yqm6b")
+texture = ExtResource("33_y82qn")
