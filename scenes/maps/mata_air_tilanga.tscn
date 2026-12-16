@@ -45,7 +45,20 @@ position = Vector2(-235, 272)
 npc_name = "Masapi"
 objective_id = "suap_bale_masapi"
 starts_minigame = true
-dialogue_lines = Array[Dictionary]([{}])
+dialogue_lines_before = Array[Dictionary]([{
+"speaker": "Padati",
+"text": "Sebelum aku membakar kemenyan dan melantunkan mantra pemanggilan, ikatkan terlebih dahulu tali rafia yang kau bawa pada dahan pohon besar di dekat tepi kolam itu. Ikatlah sambil menyematkan niat sucimu di dalam hati."
+}, {
+"speaker": "Padati",
+"text": "Eee... Masapi Bonga, to ma’pa’puanan ri Tilanga. Sun mako dio mai liku pesambanganmu. Rinding pala’ki’ uai malotong, ammu mai sarakki lino..."
+}])
+dialogue_lines_after = Array[Dictionary]([{
+"speaker": "Padati",
+"text": "Sebelum aku membakar kemenyan dan melantunkan mantra pemanggilan, ikatkan terlebih dahulu tali rafia yang kau bawa pada dahan pohon besar di dekat tepi kolam itu. Ikatlah sambil menyematkan niat sucimu di dalam hati."
+}, {
+"speaker": "Padati",
+"text": "Eee... Masapi Bonga, to ma’pa’puanan ri Tilanga. Sun mako dio mai liku pesambanganmu. Rinding pala’ki’ uai malotong, ammu mai sarakki lino..."
+}])
 
 [node name="collision" type="Node2D" parent="WorldObject" unique_id=1815274412]
 
