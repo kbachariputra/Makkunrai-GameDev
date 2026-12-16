@@ -13,6 +13,10 @@ signal finished(success: bool)
 @onready var ring: Node2D = $Control/dial/ring
 @onready var needle_pivot: Node2D = $Control/dial/needle_pivot
 
+@export var sfx_skill_success: AudioStream
+@export var sfx_skill_fail: AudioStream
+@export var sfx_masapi_open_it_mouth: AudioStream
+
 var hits := 0
 var misses := 0
 
@@ -58,8 +62,11 @@ func _check() -> void:
 	if not PlayerLock.hold_locks: return
 	
 	if success:
+		AudioManager.play_sfx(sfx_skill_success, -6.0)
+		AudioManager.play_sfx(sfx_masapi_open_it_mouth, 1.0)
 		hits += 1
 	else:
+		AudioManager.play_sfx(sfx_skill_fail, -4.0)
 		misses += 1
 	
 	if hits >= required_hits:

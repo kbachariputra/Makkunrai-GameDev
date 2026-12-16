@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bisms2dbvvk7g" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/ring.gd" id="1_vga8x"]
 [ext_resource type="Script" uid="uid://bp6xk72j4nrab" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/skill_check_ui.gd" id="1_vp72a"]
+[ext_resource type="AudioStream" uid="uid://dpuiu2in103px" path="res://assets/audio/sfx/ritual/sfx_skill_check_bener.wav" id="2_gxc8a"]
+[ext_resource type="AudioStream" uid="uid://dmqgguqy16cs5" path="res://assets/audio/sfx/ritual/sfx_skill_check_salah.wav" id="3_uxay1"]
+[ext_resource type="AudioStream" uid="uid://c7ewr40gk6f6b" path="res://assets/audio/sfx/ritual/sfx_masapi_buka_mulut.wav" id="4_uxay1"]
 
 [node name="skill_check_ui" type="CanvasLayer" unique_id=1062001965]
 layer = 20
 script = ExtResource("1_vp72a")
 max_misses = 4
 required_hits = 2
+sfx_skill_success = ExtResource("2_gxc8a")
+sfx_skill_fail = ExtResource("3_uxay1")
+sfx_masapi_open_it_mouth = ExtResource("4_uxay1")
 
 [node name="Control" type="Control" parent="." unique_id=2100904045]
 layout_mode = 3
