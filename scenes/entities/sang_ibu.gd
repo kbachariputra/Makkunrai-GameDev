@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 # movement speed constant
-const SPEED = 200
+const SPEED = 500
 
 func _ready() -> void:
 	var respawn = CheckpointManager.take_respawn_position()

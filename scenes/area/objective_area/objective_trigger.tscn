@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dd71th4s00lwl" path="res://scenes/area/objective_area/objective_trigger.gd" id="1_77iol"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_juam5"]
+size = Vector2(55.333336, 52)
 
 [node name="ObjectiveTrigger" type="Area2D" unique_id=1967478376]
 script = ExtResource("1_77iol")

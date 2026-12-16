@@ -7,6 +7,6 @@ script = ExtResource("1_4aatn")
 id = "serahkan_bahan_persembahan"
 title = "Serahkan Bahan Persembahan pada Padati"
 description = "Serahkan Ketiga Bahan Persembahan yang telah dikumpulkan kepada Padati"
-target_amount = 3
+target_amount = 2
 next_objective_id = "pergi_ke_mata_air"
 metadata/_custom_type_script = "uid://cuwexolu6gfi2"

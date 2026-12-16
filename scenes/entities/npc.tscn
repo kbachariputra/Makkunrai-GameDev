@@ -2,6 +2,34 @@
 
 [ext_resource type="Script" uid="uid://e06d2p1ixbi7" path="res://scenes/entities/npc.gd" id="1_4kvco"]
 [ext_resource type="Texture2D" uid="uid://co7pn8narnevm" path="res://assets/art/IdleCatt 2.png" id="1_iify0"]
+[ext_resource type="Texture2D" uid="uid://clt0d5yr2slvh" path="res://assets/art/Padati/Padati Idle/sprite_paradi idle0.png" id="3_vek3n"]
+[ext_resource type="Texture2D" uid="uid://cfj7lxv2ylfn8" path="res://assets/art/Padati/Padati Idle/sprite_paradi idle1.png" id="4_s6ema"]
+[ext_resource type="Texture2D" uid="uid://b40tqujnomx4a" path="res://assets/art/Padati/Padati Idle/sprite_paradi idle2.png" id="5_ke3bf"]
+[ext_resource type="Texture2D" uid="uid://boqf67ekmwao1" path="res://assets/art/Padati/Padati Idle/sprite_paradi idle3.png" id="6_71lpd"]
+[ext_resource type="Texture2D" uid="uid://b2n4c3iqf32km" path="res://assets/art/Padati/Padati Idle/sprite_paradi idle4.png" id="7_bt25x"]
+[ext_resource type="Texture2D" uid="uid://cug80dqua7mit" path="res://assets/art/Padati/Padati Idle/sprite_paradi idle5.png" id="8_luduj"]
+[ext_resource type="Texture2D" uid="uid://bk1mrwf0gawmp" path="res://assets/art/Padati/Padati Walk/sprite_paradi depan0.png" id="9_gkfte"]
+[ext_resource type="Texture2D" uid="uid://bd1x0f8cexn4b" path="res://assets/art/Padati/Padati Walk/sprite_paradi depan1.png" id="10_o5gtx"]
+[ext_resource type="Texture2D" uid="uid://beqcqtl208wv7" path="res://assets/art/Padati/Padati Walk/sprite_paradi depan2.png" id="11_n1gfk"]
+[ext_resource type="Texture2D" uid="uid://ddoqt2tpgowpx" path="res://assets/art/Padati/Padati Walk/sprite_paradi depan3.png" id="12_qykb0"]
+[ext_resource type="Texture2D" uid="uid://c0gfsenljddvc" path="res://assets/art/Padati/Padati Walk/sprite_paradi depan4.png" id="13_2dsvd"]
+[ext_resource type="Texture2D" uid="uid://bacefnibq0ljg" path="res://assets/art/Padati/Padati Walk/sprite_paradi depan5.png" id="14_f2hn8"]
+[ext_resource type="Texture2D" uid="uid://b0q4amcjdqffj" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri00.png" id="15_guynb"]
+[ext_resource type="Texture2D" uid="uid://84gsjujx5887" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri01.png" id="16_8ljgm"]
+[ext_resource type="Texture2D" uid="uid://cd7m87jht0chq" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri02.png" id="17_kuxg2"]
+[ext_resource type="Texture2D" uid="uid://ouh40eggvfb3" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri03.png" id="18_xgrau"]
+[ext_resource type="Texture2D" uid="uid://nj4nj438slog" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri04.png" id="19_ksntx"]
+[ext_resource type="Texture2D" uid="uid://dgv0r8ikr4uu8" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri05.png" id="20_twbxt"]
+[ext_resource type="Texture2D" uid="uid://cpvhy6wx840ws" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri06.png" id="21_kbool"]
+[ext_resource type="Texture2D" uid="uid://csivanp0adrcc" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri07.png" id="22_6b0f3"]
+[ext_resource type="Texture2D" uid="uid://ch3sa4lmku0eb" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri08.png" id="23_jrgkb"]
+[ext_resource type="Texture2D" uid="uid://b02l3bl5dq4k2" path="res://assets/art/Padati/Padati Walk/sprite_paradi kanan kiri09.png" id="24_vpnng"]
+[ext_resource type="Texture2D" uid="uid://bi2lm0t2irny7" path="res://assets/art/Padati/Padati Walk/sprite_paradi jalan ke atas0.png" id="25_yq0g4"]
+[ext_resource type="Texture2D" uid="uid://bq54r3tf28bq4" path="res://assets/art/Padati/Padati Walk/sprite_paradi jalan ke atas1.png" id="26_diyym"]
+[ext_resource type="Texture2D" uid="uid://nlta1cl6jies" path="res://assets/art/Padati/Padati Walk/sprite_paradi jalan ke atas2.png" id="27_mplhc"]
+[ext_resource type="Texture2D" uid="uid://cvu5qneu3k6pd" path="res://assets/art/Padati/Padati Walk/sprite_paradi jalan ke atas3.png" id="28_eix3d"]
+[ext_resource type="Texture2D" uid="uid://bspgb7y2ephxq" path="res://assets/art/Padati/Padati Walk/sprite_paradi jalan ke atas4.png" id="29_m7y70"]
+[ext_resource type="Texture2D" uid="uid://ccfq5xavq7y4l" path="res://assets/art/Padati/Padati Walk/sprite_paradi jalan ke atas5.png" id="30_ux5s5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_juam5"]
 radius = 11.0
@@ -67,6 +95,113 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_juam5"]
 radius = 39.051247
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_tg72y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vek3n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s6ema")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ke3bf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_71lpd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bt25x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_luduj")
+}],
+"loop": 1,
+"name": &"padati_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_gkfte")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_o5gtx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n1gfk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qykb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2dsvd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_f2hn8")
+}],
+"loop": 1,
+"name": &"padati_walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_guynb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_8ljgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_kuxg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_xgrau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_ksntx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_twbxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_kbool")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_6b0f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_jrgkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_vpnng")
+}],
+"loop": 1,
+"name": &"padati_walk_sideway",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_yq0g4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_diyym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_mplhc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_eix3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_m7y70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_ux5s5")
+}],
+"loop": 1,
+"name": &"padati_walk_up",
+"speed": 5.0
+}]
+
 [node name="Npc" type="StaticBody2D" unique_id=915670387]
 script = ExtResource("1_4kvco")
 
@@ -75,6 +210,7 @@ position = Vector2(0, 2.465)
 shape = SubResource("CapsuleShape2D_juam5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1833809247]
+visible = false
 sprite_frames = SubResource("SpriteFrames_juam5")
 
 [node name="interaction_area" type="Area2D" parent="." unique_id=364056586]
@@ -86,14 +222,21 @@ shape = SubResource("CircleShape2D_juam5")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -28.0
-offset_top = -25.0
-offset_right = 84.0
-offset_bottom = -2.0
+offset_left = -35.0
+offset_top = -53.0
+offset_right = 105.0
+offset_bottom = -25.0
 grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 20
 text = "[ Spasi ] Bicara"
 horizontal_alignment = 1
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=550622719]
+scale = Vector2(2.2, 2.2)
+sprite_frames = SubResource("SpriteFrames_tg72y")
+animation = &"padati_idle"
+autoplay = "padati_idle"
 
 [connection signal="body_entered" from="interaction_area" to="." method="_on_interaction_area_body_entered"]
 [connection signal="body_exited" from="interaction_area" to="." method="_on_interaction_area_body_exited"]
