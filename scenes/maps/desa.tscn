@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ces3mgxiug1um"]
 
 [ext_resource type="Script" uid="uid://dt30yjeferdwc" path="res://scenes/maps/desa.gd" id="1_6mr2m"]
-[ext_resource type="Texture2D" uid="uid://dywepmxqu6tbh" path="res://assets/desa/Desa_Environment.png" id="1_ke0a7"]
 [ext_resource type="Texture2D" uid="uid://hm26rxyofmt8" path="res://assets/desa/Desa_Path.png" id="2_w168h"]
 [ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="3_65fvb"]
 [ext_resource type="Texture2D" uid="uid://6wmk8n7u1qas" path="res://assets/bangunan/Rumah NPC 1.png" id="3_cu4k2"]
@@ -13,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="8_l2s4h"]
 [ext_resource type="Texture2D" uid="uid://gww4o0y1rxv0" path="res://assets/bangunan/Toko Sayur.png" id="9_4qb6x"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="9_l88ix"]
+[ext_resource type="Texture2D" uid="uid://bgfmkae8qoiax" path="res://assets/bangunan/Rumah Utama.png" id="10_11ah2"]
 [ext_resource type="Texture2D" uid="uid://qjkggskoromq" path="res://assets/art/Etalase/Etalase Kios Sayur.png" id="10_648x7"]
 [ext_resource type="Script" uid="uid://dedfrwxsb8gr7" path="res://scripts/BuildingData.gd" id="11_2tflj"]
 [ext_resource type="Resource" uid="uid://clalxm5v7k76q" path="res://resources/shops/toko_sayur.tres" id="12_n0nto"]
@@ -26,8 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://5wj3e4vhkn5m" path="res://assets/bangunan/Kandang Ayam.png" id="19_e7wwq"]
 [ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="20_65fvb"]
 [ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
-[ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="24_m5aep"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="24_mf4ji"]
+[ext_resource type="Texture2D" uid="uid://demaev2vrmsjv" path="res://assets/desa/Desa_Collision_2.png" id="28_11ah2"]
+[ext_resource type="Texture2D" uid="uid://4bx320l282u6" path="res://assets/desa/Jembatan.png" id="30_yqm6b"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
 script = ExtResource("11_2tflj")
@@ -86,6 +87,12 @@ size = Vector2(300, 116)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ju2xw"]
 size = Vector2(488, 150)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ueywu"]
+size = Vector2(428.5, 101)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jadf7"]
+size = Vector2(60.125, 4)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v372c"]
 size = Vector2(2509, 220)
 
@@ -110,12 +117,7 @@ size = Vector2(505, 66)
 [node name="Desa" type="Node2D" unique_id=154898983]
 script = ExtResource("1_6mr2m")
 
-[node name="environment" type="Sprite2D" parent="." unique_id=1514038320]
-scale = Vector2(2, 2)
-texture = ExtResource("1_ke0a7")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=633873525]
-visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("2_w168h")
 
@@ -190,6 +192,12 @@ scale = Vector2(2, 2)
 texture = ExtResource("7_4qb6x")
 flip_h = true
 
+[node name="Sprite2D9" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=229966970]
+y_sort_enabled = true
+position = Vector2(-863, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("10_11ah2")
+
 [node name="InteractiveBuildings" type="Node2D" parent="WorldObject" unique_id=1109343824]
 y_sort_enabled = true
 
@@ -208,9 +216,6 @@ building_data = SubResource("Resource_65fvb")
 [node name="kandang_ayam" parent="WorldObject/InteractiveBuildings" unique_id=1639868103 instance=ExtResource("3_i64iw")]
 position = Vector2(-914, 462)
 building_data = SubResource("Resource_mf4ji")
-
-[node name="RitualTree" parent="WorldObject" unique_id=1760878935 instance=ExtResource("24_m5aep")]
-position = Vector2(1054, -114)
 
 [node name="padati" parent="WorldObject" unique_id=915670387 instance=ExtResource("24_mf4ji")]
 position = Vector2(1169, -206)
@@ -283,13 +288,28 @@ shape = SubResource("RectangleShape2D_4444u")
 position = Vector2(965, -316)
 shape = SubResource("RectangleShape2D_ju2xw")
 
+[node name="collision_rumah_9" type="StaticBody2D" parent="collision/DecorativeCollision" unique_id=1279488908]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/DecorativeCollision/collision_rumah_9" unique_id=1455989521]
+position = Vector2(-859.25, 68.5)
+shape = SubResource("RectangleShape2D_ueywu")
+
 [node name="RiverCollision" type="StaticBody2D" parent="collision" unique_id=1713321662]
 
 [node name="upper" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=613149598]
 polygon = PackedVector2Array(1321, -265, 1303, -247, 1265, -247, 1255, -237, 1256, -188, 1690, -189, 1689, -221, 1698, -233, 1744, -232, 1753, -243, 1754, -782, 1321, -782)
 
 [node name="below" type="CollisionPolygon2D" parent="collision/RiverCollision" unique_id=775875472]
+visible = false
 polygon = PackedVector2Array(1259, -119, 1690, -118, 1690, -53, 1677, -40, 1633, -40, 1624, -29, 1624, 207, 1613, 216, 1571, 216, 1561, 226, 1561, 397, 1551, 409, 1505, 409, 1497, 419, 1497, 461, 1487, 473, 1438, 473, 1433, 485, 1433, 526, 1422, 539, 1375, 539, 1369, 546, 1369, 718, 1357, 730, 1313, 730, 1306, 739, 1306, 802, 874, 802, 874, 710, 925, 710, 934, 702, 934, 531, 947, 520, 992, 520, 1000, 510, 1000, 463, 1010, 455, 1056, 455, 1064, 446, 1064, 403, 1077, 391, 1116, 391, 1126, 381, 1125, 208, 1138, 199, 1184, 199, 1191, 190, 1189, -43, 1203, -58, 1253, -58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision/RiverCollision" unique_id=944310732]
+position = Vector2(1247.125, -118)
+shape = SubResource("RectangleShape2D_jadf7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collision/RiverCollision" unique_id=479016944]
+position = Vector2(1718.9375, -118)
+shape = SubResource("RectangleShape2D_jadf7")
 
 [node name="MapBoundary" type="StaticBody2D" parent="collision" unique_id=1388375478]
 
@@ -323,3 +343,14 @@ shape = SubResource("RectangleShape2D_m5ull")
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("9_l88ix")]
 visible = false
+
+[node name="jembatan_dan_pohon" type="Node2D" parent="." unique_id=1351099340]
+
+[node name="pohon" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=2000273018]
+scale = Vector2(2, 2)
+texture = ExtResource("28_11ah2")
+
+[node name="Sprite2D" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=14595953]
+position = Vector2(1488, -162)
+scale = Vector2(2, 2)
+texture = ExtResource("30_yqm6b")
