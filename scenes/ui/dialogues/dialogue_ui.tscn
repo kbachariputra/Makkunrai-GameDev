@@ -30,5 +30,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="dialogue_label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2021434599]
+custom_maximum_size = Vector2(1050, 100)
 layout_mode = 2
 size_flags_vertical = 0
+autowrap_mode = 3
