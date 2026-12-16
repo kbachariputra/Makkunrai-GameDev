@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://i6rkxxijo0pt"]
+
+[ext_resource type="Texture2D" uid="uid://iqh1fcf5ybhv" path="res://assets/art/Anak-Anak/sprite_bocil00.png" id="1_qpfhd"]
+[ext_resource type="Texture2D" uid="uid://bvwa0qb48ycys" path="res://assets/art/Anak-Anak/sprite_bocil01.png" id="2_axc2d"]
+[ext_resource type="Texture2D" uid="uid://bqj428jlx0s68" path="res://assets/art/Anak-Anak/sprite_bocil02.png" id="3_376r8"]
+[ext_resource type="Texture2D" uid="uid://cu08uulka01dn" path="res://assets/art/Anak-Anak/sprite_bocil03.png" id="4_rplty"]
+[ext_resource type="Texture2D" uid="uid://fx0hms0118i" path="res://assets/art/Anak-Anak/sprite_bocil04.png" id="5_bwxdp"]
+[ext_resource type="Texture2D" uid="uid://0c1ha08wij7u" path="res://assets/art/Anak-Anak/sprite_bocil05.png" id="6_u11vk"]
+[ext_resource type="Texture2D" uid="uid://dh2thfe35tt1r" path="res://assets/art/Anak-Anak/sprite_bocil06.png" id="7_aqg4a"]
+[ext_resource type="Texture2D" uid="uid://c5toaepxgu4fj" path="res://assets/art/Anak-Anak/sprite_bocil07.png" id="8_7iq3g"]
+[ext_resource type="Texture2D" uid="uid://jr4g1uyxq1i5" path="res://assets/art/Anak-Anak/sprite_bocil08.png" id="9_5iev1"]
+[ext_resource type="Texture2D" uid="uid://c8dncqpmcrg11" path="res://assets/art/Anak-Anak/sprite_bocil09.png" id="10_ualhr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0npv1"]
+size = Vector2(6.25, 6)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tg72y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qpfhd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_axc2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_376r8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rplty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bwxdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_u11vk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_aqg4a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7iq3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5iev1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ualhr")
+}],
+"loop": 1,
+"name": &"anak_anak_idle",
+"speed": 5.0
+}]
+
+[node name="AnakAnak" type="CharacterBody2D" unique_id=1134278553]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1484709627]
+visible = false
+position = Vector2(1.6355965, -18.142832)
+scale = Vector2(1.2203388, 1.8571419)
+color = Color(0, 0, 0, 0.60784316)
+polygon = PackedVector2Array(-16, 21.749998, -14.5, 20.874998, -12.477276, 20.333332, -9.795458, 20, -6.5, 20, -1.6878662, 20, 0.5, 20, 6.5, 19.999998, 9.5, 20.437498, 11.5, 21.312498, 12.5, 22.187498, 13, 23.062498, 13, 23.937498, 12.5, 25.249998, 11.829811, 25.835094, 10, 26.562498, 7.431656, 27, 0.5, 27, -1.4632568, 27.000002, -5.5, 27, -11.5, 27, -13.5, 26.562498, -15.5, 26, -16.5, 24.374998, -16.5, 23.062498)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=192388998]
+position = Vector2(0, 12)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_0npv1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093801285]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_tg72y")
+animation = &"anak_anak_idle"
+autoplay = "anak_anak_idle"

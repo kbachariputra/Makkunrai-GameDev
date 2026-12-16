@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://ck2ryrpqn8fkr"]
+
+[ext_resource type="Script" uid="uid://dlngghevc4lw2" path="res://scenes/entities/ambo_salle.gd" id="1_7g6w6"]
+[ext_resource type="Texture2D" uid="uid://bmq0c3fah06hd" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle0.png" id="24_3r2ss"]
+[ext_resource type="Texture2D" uid="uid://bixlxwfof0a6k" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle1.png" id="25_22qyo"]
+[ext_resource type="Texture2D" uid="uid://nq7wpkw1b05i" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle2.png" id="26_6k4ug"]
+[ext_resource type="Texture2D" uid="uid://bvkq2h8e6qh7x" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle3.png" id="27_x66jc"]
+[ext_resource type="Texture2D" uid="uid://d3ukp5ca5cglq" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle4.png" id="28_ctn07"]
+[ext_resource type="Texture2D" uid="uid://cnox2hk7mshde" path="res://assets/art/Ambo Salle/Ambo Salle idle/sprite_mbok ambo idle5.png" id="29_yty16"]
+[ext_resource type="Texture2D" uid="uid://chm6n3yyekbgh" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo0.png" id="30_5rtoi"]
+[ext_resource type="Texture2D" uid="uid://cwugfgq87i28b" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo1.png" id="31_6qxnw"]
+[ext_resource type="Texture2D" uid="uid://dw7hgbkxl34fr" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo2.png" id="32_6o7is"]
+[ext_resource type="Texture2D" uid="uid://dvanyp8g3g4q7" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo3.png" id="33_lmr7b"]
+[ext_resource type="Texture2D" uid="uid://dibasrp36mgcl" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo4.png" id="34_wde8u"]
+[ext_resource type="Texture2D" uid="uid://ck4svdlvdohwe" path="res://assets/art/Ambo Salle/Ambo Salle Depan/sprite_mbok ambo5.png" id="35_xhfwl"]
+[ext_resource type="Texture2D" uid="uid://noictht3duob" path="res://assets/art/Ambo Salle/Ambo Salle Sideways/sprite_mbok jalan kanan kiri0.png" id="36_hdbkp"]
+[ext_resource type="Texture2D" uid="uid://bynvll50kmxps" path="res://assets/art/Ambo Salle/Ambo Salle Sideways/sprite_mbok jalan kanan kiri1.png" id="37_akdto"]
+[ext_resource type="Texture2D" uid="uid://4pq76mlloeil" path="res://assets/art/Ambo Salle/Ambo Salle Sideways/sprite_mbok jalan kanan kiri2.png" id="38_kq12r"]
+[ext_resource type="Texture2D" uid="uid://b6c5juetrsda5" path="res://assets/art/Ambo Salle/Ambo Salle Sideways/sprite_mbok jalan kanan kiri3.png" id="39_2t6p5"]
+[ext_resource type="Texture2D" uid="uid://dwccufcjny273" path="res://assets/art/Ambo Salle/Ambo Salle Sideways/sprite_mbok jalan kanan kiri4.png" id="40_h6t4u"]
+[ext_resource type="Texture2D" uid="uid://qtntndckjjlr" path="res://assets/art/Ambo Salle/Ambo Salle Sideways/sprite_mbok jalan kanan kiri5.png" id="41_ddqrk"]
+[ext_resource type="Texture2D" uid="uid://bf33xbddaw64u" path="res://assets/art/Ambo Salle/Ambo Salle Atas/sprite_mbok jalan atas0.png" id="42_6ijjb"]
+[ext_resource type="Texture2D" uid="uid://bvorya1xtohoj" path="res://assets/art/Ambo Salle/Ambo Salle Atas/sprite_mbok jalan atas1.png" id="43_kxpi7"]
+[ext_resource type="Texture2D" uid="uid://bof35kxeiqyr0" path="res://assets/art/Ambo Salle/Ambo Salle Atas/sprite_mbok jalan atas2.png" id="44_fsi6g"]
+[ext_resource type="Texture2D" uid="uid://byycicav0vgwl" path="res://assets/art/Ambo Salle/Ambo Salle Atas/sprite_mbok jalan atas3.png" id="45_sktpu"]
+[ext_resource type="Texture2D" uid="uid://wksplmmlq74l" path="res://assets/art/Ambo Salle/Ambo Salle Atas/sprite_mbok jalan atas4.png" id="46_xgsro"]
+[ext_resource type="Texture2D" uid="uid://dr5v8j5m3buic" path="res://assets/art/Ambo Salle/Ambo Salle Atas/sprite_mbok jalan atas5.png" id="47_0lwsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dds0d"]
+size = Vector2(6.25, 6)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tg72y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_3r2ss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_22qyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_6k4ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_x66jc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ctn07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_yty16")
+}],
+"loop": 1,
+"name": &"ambo_salle_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_5rtoi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_6qxnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_6o7is")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_lmr7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_wde8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_xhfwl")
+}],
+"loop": 1,
+"name": &"ambo_salle_walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_hdbkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_akdto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_kq12r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_2t6p5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_h6t4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_ddqrk")
+}],
+"loop": 1,
+"name": &"ambo_salle_walk_sideway",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_6ijjb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_kxpi7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_fsi6g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_sktpu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_xgsro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_0lwsm")
+}],
+"loop": 1,
+"name": &"ambo_salle_walk_up",
+"speed": 5.0
+}]
+
+[node name="AmboSalle" type="CharacterBody2D" unique_id=1352311939]
+script = ExtResource("1_7g6w6")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1930290945]
+visible = false
+position = Vector2(1.6355965, -18.142832)
+scale = Vector2(1.2203388, 1.8571419)
+color = Color(0, 0, 0, 0.60784316)
+polygon = PackedVector2Array(-16, 21.749998, -14.5, 20.874998, -12.477276, 20.333332, -9.795458, 20, -6.5, 20, -1.6878662, 20, 0.5, 20, 6.5, 19.999998, 9.5, 20.437498, 11.5, 21.312498, 12.5, 22.187498, 13, 23.062498, 13, 23.937498, 12.5, 25.249998, 11.829811, 25.835094, 10, 26.562498, 7.431656, 27, 0.5, 27, -1.4632568, 27.000002, -5.5, 27, -11.5, 27, -13.5, 26.562498, -15.5, 26, -16.5, 24.374998, -16.5, 23.062498)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1882100875]
+position = Vector2(0, 12)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_dds0d")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=838282170]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_tg72y")
+animation = &"ambo_salle_walk_sideway"

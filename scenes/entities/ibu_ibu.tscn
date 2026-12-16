@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dt86uiuc7bgak"]
+
+[ext_resource type="Texture2D" uid="uid://d0ihmrx1g2ylu" path="res://assets/art/Ibu Ibu/sprite_ibu npc0.png" id="24_8yaod"]
+[ext_resource type="Texture2D" uid="uid://xrcrvo2bwel5" path="res://assets/art/Ibu Ibu/sprite_ibu npc1.png" id="25_h7vw3"]
+[ext_resource type="Texture2D" uid="uid://byp6fkm4x83j8" path="res://assets/art/Ibu Ibu/sprite_ibu npc2.png" id="26_pnr2q"]
+[ext_resource type="Texture2D" uid="uid://bvw2ol3g01pjr" path="res://assets/art/Ibu Ibu/sprite_ibu npc3.png" id="27_1f1qh"]
+[ext_resource type="Texture2D" uid="uid://c8wbf2r0jjwu6" path="res://assets/art/Ibu Ibu/sprite_ibu npc4.png" id="28_p3t7k"]
+[ext_resource type="Texture2D" uid="uid://dlq4jxmnmobq7" path="res://assets/art/Ibu Ibu/sprite_ibu npc5.png" id="29_h5wkx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyek3"]
+size = Vector2(6.25, 6)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tg72y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_8yaod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_h7vw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_pnr2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_1f1qh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_p3t7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_h5wkx")
+}],
+"loop": 1,
+"name": &"ibu_ibu_idle",
+"speed": 5.0
+}]
+
+[node name="IbuIbu" type="CharacterBody2D" unique_id=772037841]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=785775575]
+visible = false
+position = Vector2(1.6355965, -18.142832)
+scale = Vector2(1.2203388, 1.8571419)
+color = Color(0, 0, 0, 0.60784316)
+polygon = PackedVector2Array(-16, 21.749998, -14.5, 20.874998, -12.477276, 20.333332, -9.795458, 20, -6.5, 20, -1.6878662, 20, 0.5, 20, 6.5, 19.999998, 9.5, 20.437498, 11.5, 21.312498, 12.5, 22.187498, 13, 23.062498, 13, 23.937498, 12.5, 25.249998, 11.829811, 25.835094, 10, 26.562498, 7.431656, 27, 0.5, 27, -1.4632568, 27.000002, -5.5, 27, -11.5, 27, -13.5, 26.562498, -15.5, 26, -16.5, 24.374998, -16.5, 23.062498)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=178964]
+position = Vector2(0, 12)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_iyek3")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=543180683]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_tg72y")
+animation = &"ibu_ibu_idle"
+autoplay = "ibu_ibu_idle"
