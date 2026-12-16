@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="6_1tgbk"]
 [ext_resource type="PackedScene" uid="uid://4wqh2vjxkw0c" path="res://scenes/area/objective_area/objective_trigger.tscn" id="7_1tgbk"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="10_0a1l8"]
-[ext_resource type="AudioStream" uid="uid://dqpswcfwos8ha" path="res://assets/audio/ambience/amb_rumah.ogg" id="11_10qy6"]
+[ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="11_0a1l8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_86kdh"]
 texture = ExtResource("1_00b7e")
@@ -4360,6 +4360,7 @@ objective_id = "periksa_setiap_ruangan_rumah"
 [node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("4_rpiws")]
 position = Vector2(375, 368)
 scale = Vector2(1.7, 1.7)
+default_surface = "kayu"
 
 [node name="Camera2D" type="Camera2D" parent="sang_ibu" unique_id=87677364]
 scale = Vector2(0.5, 0.5)
@@ -4369,4 +4370,4 @@ unique_name_in_owner = true
 
 [node name="MapMusic" type="Node" parent="." unique_id=843241015]
 script = ExtResource("10_0a1l8")
-ambience_stream = ExtResource("11_10qy6")
+ambience_stream = ExtResource("11_0a1l8")

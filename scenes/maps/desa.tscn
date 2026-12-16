@@ -27,13 +27,13 @@
 [ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="20_65fvb"]
 [ext_resource type="Resource" uid="uid://d38jojys1dux8" path="res://resources/shops/kandang_ayam.tres" id="21_6mr2m"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="24_mf4ji"]
-[ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="29_yqm6b"]
-[ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
 [ext_resource type="PackedScene" uid="uid://ck2ryrpqn8fkr" path="res://scenes/entities/ambo_salle.tscn" id="25_y82qn"]
 [ext_resource type="PackedScene" uid="uid://dt86uiuc7bgak" path="res://scenes/entities/ibu_ibu.tscn" id="27_5avt1"]
 [ext_resource type="Texture2D" uid="uid://demaev2vrmsjv" path="res://assets/desa/Desa_Collision_2.png" id="28_11ah2"]
 [ext_resource type="PackedScene" uid="uid://i6rkxxijo0pt" path="res://scenes/entities/anak_anak.tscn" id="28_y82qn"]
 [ext_resource type="PackedScene" uid="uid://ckvik8fctyfpb" path="res://scenes/entities/bapak_bapak.tscn" id="29_oj58q"]
+[ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="29_yqm6b"]
+[ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
 [ext_resource type="Texture2D" uid="uid://b356ojae17ijx" path="res://assets/desa/Jembatanpng.png" id="33_y82qn"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
@@ -259,6 +259,7 @@ scale = Vector2(1.25, 1.25)
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
 position = Vector2(348, -224)
 scale = Vector2(1.25, 1.25)
+default_surface = "rumput"
 
 [node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1788390975]
 scale = Vector2(0.5, 0.5)
@@ -402,6 +403,8 @@ visible = false
 [node name="MapMusic" type="Node" parent="." unique_id=73940054]
 script = ExtResource("29_yqm6b")
 ambience_stream = ExtResource("30_juc7s")
+ambience_volume_db = 1.0
+
 [node name="jembatan_dan_pohon" type="Node2D" parent="." unique_id=1351099340]
 
 [node name="pohon" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=2000273018]
