@@ -6,6 +6,8 @@
 [node name="dialogue_ui" type="CanvasLayer" unique_id=1782790949]
 script = ExtResource("1_71dov")
 sfx_dialogue_next = ExtResource("2_8rtog")
+sfx_dialogue_word = ExtResource("2_8rtog")
+word_interval = 0.1
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1408222748]
 custom_minimum_size = Vector2(0, 120)
