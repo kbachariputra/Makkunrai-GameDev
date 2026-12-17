@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://gaejrfaa30e3" path="res://assets/audio/sfx/ritual/sfx_jampe_jampe.wav" id="6_katm1"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="9_j1j3f"]
 [ext_resource type="AudioStream" uid="uid://clednyr1vx6i0" path="res://assets/audio/ambience/amb_air_terjun_tilanga.ogg" id="10_katm1"]
+[ext_resource type="AudioStream" uid="uid://be2sku4stbtw3" path="res://assets/audio/music/bgm_hutan.ogg" id="11_xsd8s"]
 
 [node name="MataAirTilanga" type="Node2D" unique_id=496410919]
 
@@ -85,4 +86,5 @@ visible = false
 
 [node name="MapMusic" type="Node" parent="." unique_id=440828950]
 script = ExtResource("9_j1j3f")
+bgm_stream = ExtResource("11_xsd8s")
 ambience_stream = ExtResource("10_katm1")

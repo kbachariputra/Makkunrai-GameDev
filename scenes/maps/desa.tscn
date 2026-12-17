@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://ckvik8fctyfpb" path="res://scenes/entities/bapak_bapak.tscn" id="29_oj58q"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="29_yqm6b"]
 [ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
+[ext_resource type="AudioStream" uid="uid://cm6jbgh1scrvi" path="res://assets/audio/music/bgm_desa.ogg" id="33_4q3vn"]
 [ext_resource type="Texture2D" uid="uid://b356ojae17ijx" path="res://assets/desa/Jembatanpng.png" id="33_y82qn"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
@@ -402,6 +403,7 @@ visible = false
 
 [node name="MapMusic" type="Node" parent="." unique_id=73940054]
 script = ExtResource("29_yqm6b")
+bgm_stream = ExtResource("33_4q3vn")
 ambience_stream = ExtResource("30_juc7s")
 ambience_volume_db = 1.0
 

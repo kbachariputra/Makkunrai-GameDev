@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqwa3yfm6nvs1" path="res://scenes/ui/menu_ui/main_menu.gd" id="1_yo0lp"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="2_swfu8"]
 [ext_resource type="AudioStream" uid="uid://5c6a6ej6ol55" path="res://assets/audio/sfx/ui/sfx_menu_select.wav" id="2_wji4h"]
-[ext_resource type="AudioStream" uid="uid://dyphvt8vn54cj" path="res://assets/audio/music/bgm_main_menu.ogg" id="4_i1jyg"]
+[ext_resource type="AudioStream" uid="uid://bh3etkm037ebv" path="res://assets/audio/music/main_menu.ogg" id="4_i1jyg"]
 
 [sub_resource type="GDScript" id="GDScript_62e2m"]
 script/source = "extends Button
