@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="4_u11jo"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_k2rqd"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="5_lowsh"]
+[ext_resource type="AudioStream" uid="uid://gaejrfaa30e3" path="res://assets/audio/sfx/ritual/sfx_jampe_jampe.wav" id="6_katm1"]
+[ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="9_j1j3f"]
+[ext_resource type="AudioStream" uid="uid://clednyr1vx6i0" path="res://assets/audio/ambience/amb_air_terjun_tilanga.ogg" id="10_katm1"]
+[ext_resource type="AudioStream" uid="uid://be2sku4stbtw3" path="res://assets/audio/music/bgm_hutan.ogg" id="11_xsd8s"]
 
 [node name="MataAirTilanga" type="Node2D" unique_id=496410919]
 
@@ -47,6 +51,8 @@ dialogue_lines_before = Array[Dictionary]([{
 "speaker": "Padati",
 "text": "Sebelum aku membakar kemenyan dan melantunkan mantra pemanggilan, ikatkan terlebih dahulu tali rafia yang kau bawa pada dahan pohon besar di dekat tepi kolam itu. Ikatlah sambil menyematkan niat sucimu di dalam hati."
 }, {
+"audio": ExtResource("6_katm1"),
+"audio_volume_db": -3.0,
 "speaker": "Padati",
 "text": "Eee... Masapi Bonga, to ma’pa’puanan ri Tilanga. Sun mako dio mai liku pesambanganmu. Rinding pala’ki’ uai malotong, ammu mai sarakki lino..."
 }])
@@ -77,3 +83,8 @@ unique_name_in_owner = true
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("4_t6dsp")]
 visible = false
+
+[node name="MapMusic" type="Node" parent="." unique_id=440828950]
+script = ExtResource("9_j1j3f")
+bgm_stream = ExtResource("11_xsd8s")
+ambience_stream = ExtResource("10_katm1")

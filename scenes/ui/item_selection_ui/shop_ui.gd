@@ -5,6 +5,10 @@ extends CanvasLayer
 @onready var detail_description = $ShopPanel/MainContainer/DetailPanel/DetailMargin/DetailInfo/DetailDescription
 @onready var shop_title = $ShopPanel/MainContainer/ShopTitle
 @onready var background_etalase: TextureRect = $ShopPanel/Background2
+@export_group("Shop Audio")
+@export var sfx_shop_open: AudioStream
+@export var sfx_shop_close: AudioStream
+@export var sfx_buy_success: AudioStream
 
 var current_shop_items: Array = []
 var current_shop_stock: Array[bool] = []
@@ -34,6 +38,8 @@ func clear_shop_display() -> void:
 
 
 func open_shop(shop_data: ShopData, shop_stock: Array[bool], etalase_texture: Texture2D = null) -> void:
+	AudioManager.play_sfx(sfx_shop_open)
+	
 	if visible or PlayerLock.is_locked():
 		return
 	if etalase_texture != null:
@@ -173,7 +179,8 @@ func take_item() -> void:
 
 	if selected_item >= current_shop_stock.size():
 		return
-
+	
+	AudioManager.play_sfx(sfx_buy_success)
 	var item: ItemData = get_selected_item()
 
 	if item == null:
@@ -194,6 +201,8 @@ func take_item() -> void:
 	update_selection()
 
 func close_shop() -> void:
+	AudioManager.play_sfx(sfx_shop_close)
+	
 	_set_open(false)
 	selected_item = -1
 

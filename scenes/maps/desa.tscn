@@ -32,6 +32,9 @@
 [ext_resource type="Texture2D" uid="uid://demaev2vrmsjv" path="res://assets/desa/Desa_Collision_2.png" id="28_11ah2"]
 [ext_resource type="PackedScene" uid="uid://i6rkxxijo0pt" path="res://scenes/entities/anak_anak.tscn" id="28_y82qn"]
 [ext_resource type="PackedScene" uid="uid://ckvik8fctyfpb" path="res://scenes/entities/bapak_bapak.tscn" id="29_oj58q"]
+[ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="29_yqm6b"]
+[ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
+[ext_resource type="AudioStream" uid="uid://cm6jbgh1scrvi" path="res://assets/audio/music/bgm_desa.ogg" id="33_4q3vn"]
 [ext_resource type="Texture2D" uid="uid://b356ojae17ijx" path="res://assets/desa/Jembatanpng.png" id="33_y82qn"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
@@ -257,6 +260,7 @@ scale = Vector2(1.25, 1.25)
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
 position = Vector2(348, -224)
 scale = Vector2(1.25, 1.25)
+default_surface = "rumput"
 
 [node name="Camera2D" type="Camera2D" parent="WorldObject/sang_ibu" unique_id=1788390975]
 scale = Vector2(0.5, 0.5)
@@ -396,6 +400,12 @@ shape = SubResource("RectangleShape2D_m5ull")
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("9_l88ix")]
 visible = false
+
+[node name="MapMusic" type="Node" parent="." unique_id=73940054]
+script = ExtResource("29_yqm6b")
+bgm_stream = ExtResource("33_4q3vn")
+ambience_stream = ExtResource("30_juc7s")
+ambience_volume_db = 1.0
 
 [node name="jembatan_dan_pohon" type="Node2D" parent="." unique_id=1351099340]
 

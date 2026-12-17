@@ -2,12 +2,236 @@
 
 [ext_resource type="Script" uid="uid://bisms2dbvvk7g" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/ring.gd" id="1_vga8x"]
 [ext_resource type="Script" uid="uid://bp6xk72j4nrab" path="res://scenes/ui/minigame_ui/masapi_skill_check_ui/skill_check_ui.gd" id="1_vp72a"]
+[ext_resource type="AudioStream" uid="uid://dpuiu2in103px" path="res://assets/audio/sfx/ritual/sfx_skill_check_bener.wav" id="2_gxc8a"]
+[ext_resource type="AudioStream" uid="uid://dmqgguqy16cs5" path="res://assets/audio/sfx/ritual/sfx_skill_check_salah.wav" id="3_uxay1"]
+[ext_resource type="AudioStream" uid="uid://c7ewr40gk6f6b" path="res://assets/audio/sfx/ritual/sfx_masapi_buka_mulut.wav" id="4_uxay1"]
+[ext_resource type="Texture2D" uid="uid://dtc1gwgn7o0ae" path="res://assets/art/Pinggir Danau/Pinggir Danau Frame 1.png" id="5_c8n1n"]
+[ext_resource type="Texture2D" uid="uid://skf6nf8opccy" path="res://assets/art/Pinggir Danau/Pinggir Danau Frame 2.png" id="6_jtat5"]
+[ext_resource type="Texture2D" uid="uid://dj0vgn54qx6gr" path="res://assets/art/Pinggir Danau/Pinggir Danau Frame 3.png" id="7_s1kkq"]
+[ext_resource type="Texture2D" uid="uid://pi5mkrxpvwpa" path="res://assets/art/Pinggir Danau/Pinggir Danau Frame 4.png" id="8_bkyxy"]
+[ext_resource type="Texture2D" uid="uid://dxelojjx38odr" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_00.png" id="9_4evbr"]
+[ext_resource type="Texture2D" uid="uid://jjqlq0mbdhhi" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_01.png" id="10_iso4n"]
+[ext_resource type="Texture2D" uid="uid://bo32rok0mixj6" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_02.png" id="11_uet3c"]
+[ext_resource type="Texture2D" uid="uid://ghvku6d12mi5" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_03.png" id="12_llb15"]
+[ext_resource type="Texture2D" uid="uid://yhs1bhoodoc5" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_04.png" id="13_l6pv4"]
+[ext_resource type="Texture2D" uid="uid://c5mma5hb2y1p1" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_05.png" id="14_6d5w7"]
+[ext_resource type="Texture2D" uid="uid://c8nn5678mc3jn" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_06.png" id="15_1i2t0"]
+[ext_resource type="Texture2D" uid="uid://bam32qse3y6vj" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_07.png" id="16_y73qq"]
+[ext_resource type="Texture2D" uid="uid://c1ncgiujk6hub" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_08.png" id="17_mmkox"]
+[ext_resource type="Texture2D" uid="uid://co152l0l5wwdo" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_09.png" id="18_w7sa5"]
+[ext_resource type="Texture2D" uid="uid://domv1l3vtktbr" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_10.png" id="19_iqbnr"]
+[ext_resource type="Texture2D" uid="uid://1aviok5utadw" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_11.png" id="20_d0qfh"]
+[ext_resource type="Texture2D" uid="uid://b4ro764jd82ot" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_12.png" id="21_6qvgk"]
+[ext_resource type="Texture2D" uid="uid://jsoqx4o256mr" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_13.png" id="22_5fspu"]
+[ext_resource type="Texture2D" uid="uid://dhb46y4inu4r8" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_14.png" id="23_0k5ym"]
+[ext_resource type="Texture2D" uid="uid://vv6trsdp4bif" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_15.png" id="24_nfxkm"]
+[ext_resource type="Texture2D" uid="uid://dmvtchhha820q" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_16.png" id="25_03b1t"]
+[ext_resource type="Texture2D" uid="uid://c3yrggaa608ff" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_17.png" id="26_yfnfk"]
+[ext_resource type="Texture2D" uid="uid://ua2a73qq6c57" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_18.png" id="27_s5gjk"]
+[ext_resource type="Texture2D" uid="uid://cfxjlhfb3e2v" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_19.png" id="28_ws1o2"]
+[ext_resource type="Texture2D" uid="uid://bttddl46x82h7" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_20.png" id="29_nxugc"]
+[ext_resource type="Texture2D" uid="uid://gvyd0lnsco7i" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_21.png" id="30_30r15"]
+[ext_resource type="Texture2D" uid="uid://coaf6heljlqbm" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_22.png" id="31_vo3fg"]
+[ext_resource type="Texture2D" uid="uid://l6ckgrjj2hp5" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_23.png" id="32_juh8l"]
+[ext_resource type="Texture2D" uid="uid://xc0jeoi2bhss" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_24.png" id="33_nfid0"]
+[ext_resource type="Texture2D" uid="uid://dr3iyiwb1am1a" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_25.png" id="34_75s2b"]
+[ext_resource type="Texture2D" uid="uid://tjhar80ldysv" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_26.png" id="35_iov42"]
+[ext_resource type="Texture2D" uid="uid://di3pstbq1efb8" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_27.png" id="36_d2ui5"]
+[ext_resource type="Texture2D" uid="uid://g2wvx620il1i" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_28.png" id="37_qmdf3"]
+[ext_resource type="Texture2D" uid="uid://poxv1fc5bf1b" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_29.png" id="38_e2i2u"]
+[ext_resource type="Texture2D" uid="uid://txjni6rknecn" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_30.png" id="39_wyc00"]
+[ext_resource type="Texture2D" uid="uid://codjx6gq7ncu7" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_31.png" id="40_8evxj"]
+[ext_resource type="Texture2D" uid="uid://dhbe0yjdo2iue" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_32.png" id="41_333pm"]
+[ext_resource type="Texture2D" uid="uid://8q4wt3qkw3hq" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_33.png" id="42_egxgo"]
+[ext_resource type="Texture2D" uid="uid://biik5x1pju05r" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_34.png" id="43_yf0bm"]
+[ext_resource type="Texture2D" uid="uid://bbytxef0isq6k" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_35.png" id="44_fdhvv"]
+[ext_resource type="Texture2D" uid="uid://bfhkugq8gnsyc" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_36.png" id="45_d43xy"]
+[ext_resource type="Texture2D" uid="uid://cxd3nm3qj1bqs" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_37.png" id="46_l2v8v"]
+[ext_resource type="Texture2D" uid="uid://cufgahuduujj7" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_38.png" id="47_qfye1"]
+[ext_resource type="Texture2D" uid="uid://bwobxfqt1k3kf" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_39.png" id="48_dhktt"]
+[ext_resource type="Texture2D" uid="uid://d2la4pvtaagc2" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_40.png" id="49_41t3v"]
+[ext_resource type="Texture2D" uid="uid://dsiolyl81qr0r" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_41.png" id="50_80ere"]
+[ext_resource type="Texture2D" uid="uid://e4bobdif86u0" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_42.png" id="51_ig8l0"]
+[ext_resource type="Texture2D" uid="uid://w8qya6edu6bm" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_43.png" id="52_agxkp"]
+[ext_resource type="Texture2D" uid="uid://c8j2xwmdyljha" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_44.png" id="53_rsecj"]
+[ext_resource type="Texture2D" uid="uid://brgrgt6pqrftr" path="res://assets/art/Masapi Kecil/MasapiKecil16x16sprite_45.png" id="54_lb4tv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mn8ll"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_c8n1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jtat5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_s1kkq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bkyxy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vbmls"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_4evbr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_iso4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_uet3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_llb15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_l6pv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6d5w7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_1i2t0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_y73qq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_mmkox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_w7sa5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_iqbnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_d0qfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_6qvgk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_5fspu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0k5ym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_nfxkm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_03b1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_yfnfk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_s5gjk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ws1o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_nxugc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_30r15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_vo3fg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_juh8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_nfid0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_75s2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_iov42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_d2ui5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_qmdf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_e2i2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_wyc00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_8evxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_333pm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_egxgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_yf0bm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_fdhvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_d43xy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_l2v8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_qfye1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_dhktt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_41t3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_80ere")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_ig8l0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_agxkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_rsecj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_lb4tv")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="skill_check_ui" type="CanvasLayer" unique_id=1062001965]
-layer = 20
+layer = 9
 script = ExtResource("1_vp72a")
 max_misses = 4
 required_hits = 2
+sfx_skill_success = ExtResource("2_gxc8a")
+sfx_skill_fail = ExtResource("3_uxay1")
+sfx_masapi_open_it_mouth = ExtResource("4_uxay1")
+open_mouth_frame = 16
+submerge_frame = 36
 
 [node name="Control" type="Control" parent="." unique_id=2100904045]
 layout_mode = 3
@@ -17,6 +241,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BackgroundAnim" type="AnimatedSprite2D" parent="Control" unique_id=565973546]
+position = Vector2(576.4915, 322.61194)
+scale = Vector2(1.9013816, 1.5678439)
+sprite_frames = SubResource("SpriteFrames_mn8ll")
+autoplay = "default"
+frame_progress = 0.3096707
+
 [node name="dim" type="ColorRect" parent="Control" unique_id=1991059729]
 layout_mode = 1
 anchors_preset = 15
@@ -25,6 +256,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.47058824)
+
+[node name="MasapiAnim" type="AnimatedSprite2D" parent="Control" unique_id=576105919]
+position = Vector2(418.99997, 161)
+scale = Vector2(20, 20)
+sprite_frames = SubResource("SpriteFrames_vbmls")
+speed_scale = 5.0
+centered = false
 
 [node name="dial" type="Node2D" parent="Control" unique_id=1221120768]
 position = Vector2(576, 324)

@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://c4clhp3lilnr7"]
 
 [ext_resource type="Script" uid="uid://y1xiuojt3k30" path="res://scenes/ui/item_selection_ui/shop_ui.gd" id="1_aw4tu"]
+[ext_resource type="AudioStream" uid="uid://dx7satul40q50" path="res://assets/audio/sfx/ui/sfx_toko_masuk.wav" id="2_adi4q"]
 [ext_resource type="PackedScene" uid="uid://kkj78b84idrg" path="res://scenes/ui/item_selection_ui/shop_item.tscn" id="2_aw4tu"]
 [ext_resource type="Texture2D" uid="uid://c6sot88ad5wk6" path="res://assets/art/sprite_contoh place0.png" id="2_k26b3"]
 [ext_resource type="Texture2D" uid="uid://c65f271nsknym" path="res://assets/art/Etalase/Etalase Kandang Ayam.png" id="3_abvpt"]
+[ext_resource type="AudioStream" uid="uid://c3owtx7nsilq1" path="res://assets/audio/sfx/ui/sfx_etalase_pilih.wav" id="3_vx4a3"]
 
 [node name="ShopUI" type="CanvasLayer" unique_id=95028663 groups=["shop_ui"]]
 script = ExtResource("1_aw4tu")
+sfx_shop_open = ExtResource("2_adi4q")
+sfx_shop_close = ExtResource("3_vx4a3")
+sfx_buy_success = ExtResource("3_vx4a3")
 
 [node name="ShopPanel" type="Control" parent="." unique_id=1125562188]
 layout_mode = 3
