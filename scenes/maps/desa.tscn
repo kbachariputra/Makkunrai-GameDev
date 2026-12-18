@@ -121,6 +121,9 @@ size = Vector2(747, 195)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5ull"]
 size = Vector2(505, 66)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctscf"]
+size = Vector2(600, 473.5)
+
 [node name="Desa" type="Node2D" unique_id=154898983]
 script = ExtResource("1_6mr2m")
 
@@ -416,3 +419,36 @@ texture = ExtResource("28_11ah2")
 [node name="Sprite2D" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=1236893764]
 scale = Vector2(2, 2)
 texture = ExtResource("33_y82qn")
+
+[node name="CutsceneMarkers" type="Node2D" parent="." unique_id=1149475346]
+
+[node name="IbuStartSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=1901043614]
+position = Vector2(-737, 189)
+
+[node name="AmboSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=1106292776]
+position = Vector2(-857, 212)
+
+[node name="Warga1Spot" type="Marker2D" parent="CutsceneMarkers" unique_id=1151113313]
+position = Vector2(-776, 254)
+
+[node name="Warga2Spot" type="Marker2D" parent="CutsceneMarkers" unique_id=527547959]
+position = Vector2(-667, 231)
+
+[node name="WargaExit1" type="Marker2D" parent="CutsceneMarkers" unique_id=1904488361]
+position = Vector2(-1477, 184)
+
+[node name="WargaExit2" type="Marker2D" parent="CutsceneMarkers" unique_id=579071134]
+position = Vector2(-83, 299)
+
+[node name="PadatiMeetSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=1244144479]
+position = Vector2(1151, -155)
+
+[node name="PadatiBridgeSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=932570453]
+position = Vector2(1840, -159)
+
+[node name="PadatiTrigger" type="Area2D" parent="CutsceneMarkers" unique_id=1583133842]
+position = Vector2(1043, -133)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneMarkers/PadatiTrigger" unique_id=806991603]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_ctscf")

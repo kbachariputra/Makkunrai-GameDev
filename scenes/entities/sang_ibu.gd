@@ -14,6 +14,7 @@ const SPEED = 500
 var _active_surfaces: Array[String] = []
 var _step_timer: float = 0.0
 const STEP_INTERVAL := 0.36 # Sesuaikan dengan kecepatan jalan karakter
+var is_cutscene_controlled: bool = false
 
 func _ready() -> void:
 	var load_pos = SaveManager.take_load_position()
@@ -33,6 +34,10 @@ func _ready() -> void:
 		global_position = spawn
 
 func _physics_process(delta: float) -> void:
+	if is_cutscene_controlled:
+		velocity = Vector2.ZERO
+		return
+	
 	if PlayerLock.is_locked():
 		velocity = Vector2.ZERO
 		move_and_slide()

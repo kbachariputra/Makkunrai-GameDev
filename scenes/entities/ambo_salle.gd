@@ -10,6 +10,7 @@ extends CharacterBody2D
 
 var is_approaching: bool = false
 var dialogue_started: bool = false
+var is_cutscene_controlled: bool = false
 
 
 func _ready() -> void:
@@ -28,6 +29,10 @@ func start_approach() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if is_cutscene_controlled:
+		velocity = Vector2.ZERO
+		return
+	
 	if not is_approaching:
 		return
 
@@ -48,7 +53,14 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * move_speed
 	move_and_slide()
 
-	_play_animation("walk")
+	#_play_animation("walk")
+	if absf(direction.x) > absf(direction.y):
+		animated_sprite.flip_h = direction.x < 0.0
+		_play_animation("ambo_salle_walk_sideway")
+	elif direction.y < 0.0:
+		_play_animation("ambo_salle_walk_up")
+	else:
+		_play_animation("ambo_salle_walk_down")
 
 
 func _start_dialogue() -> void:
@@ -56,7 +68,8 @@ func _start_dialogue() -> void:
 		return
 
 	dialogue_started = true
-	_play_animation("idle")
+	#_play_animation("idle")
+	_play_animation("ambo_salle_idle")
 
 	if dialogue_box == null:
 		push_warning("Dialogue UI tidak ditemukan!")
