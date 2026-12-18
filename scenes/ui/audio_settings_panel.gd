@@ -77,3 +77,7 @@ func _on_visibility_changed() -> void:
 func _update_value_label(bus_name: String, linear_value: float) -> void:
 	var value_label: Label = _controls[bus_name]["label"]
 	value_label.text = "%d%%" % roundi(linear_value * 100.0)
+
+
+func _exit_tree() -> void:
+	AudioManager.save_audio_settings()
