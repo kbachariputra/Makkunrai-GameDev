@@ -39,10 +39,11 @@ completes_objective_id = "kembali_ke_desa"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=986001336]
 
-[node name="RitualTree" parent="WorldObject" unique_id=759172908 instance=ExtResource("4_u11jo")]
+[node name="RitualTree" parent="WorldObject" unique_id=759172908 node_paths=PackedStringArray("checkpoint_respawn_marker") instance=ExtResource("4_u11jo")]
 position = Vector2(0, 192)
+checkpoint_respawn_marker = NodePath("../TreeCheckpointMarker")
 
-[node name="Npc" parent="WorldObject" unique_id=915670387 instance=ExtResource("5_lowsh")]
+[node name="Npc" parent="WorldObject" unique_id=915670387 node_paths=PackedStringArray("checkpoint_respawn_marker") instance=ExtResource("5_lowsh")]
 position = Vector2(-235, 272)
 npc_name = "Masapi"
 objective_id = "suap_bale_masapi"
@@ -63,6 +64,9 @@ dialogue_lines_after = Array[Dictionary]([{
 "speaker": "Padati",
 "text": "Eee... Masapi Bonga, to ma’pa’puanan ri Tilanga. Sun mako dio mai liku pesambanganmu. Rinding pala’ki’ uai malotong, ammu mai sarakki lino..."
 }])
+sets_checkpoint_on_dialogue = true
+checkpoint_order = 2
+checkpoint_respawn_marker = NodePath("../TreeCheckpointMarker")
 
 [node name="collision" type="Node2D" parent="WorldObject" unique_id=1815274412]
 
@@ -80,6 +84,9 @@ scale = Vector2(0.5, 0.5)
 
 [node name="hud" parent="WorldObject" unique_id=1422023191 instance=ExtResource("5_k2rqd")]
 unique_name_in_owner = true
+
+[node name="TreeCheckpointMarker" type="Marker2D" parent="WorldObject" unique_id=850062407]
+position = Vector2(-121, 292)
 
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("4_t6dsp")]
 visible = false

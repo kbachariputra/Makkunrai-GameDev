@@ -1,4 +1,3 @@
-
 extends StaticBody2D
 
 const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_check_ui/skill_check_ui.tscn")
@@ -18,21 +17,28 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 @export var dialogue_lines_after: Array[Dictionary] = []
 @export var can_receive_submission := false
 
+@export_group("Checkpoint")
+@export var sets_checkpoint_on_dialogue := false
+@export var checkpoint_order: int = 1
+@export var checkpoint_respawn_marker: Marker2D = null
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dialogue_box: CanvasLayer = get_tree().get_first_node_in_group("dialogue_ui")
 @onready var prompt_label: Label = $prompt_label
-@onready var inventory_ui = get_node("../hud/InventoryUi")
+@onready var inventory_ui = get_node_or_null("../hud/InventoryUi")
 
 var player_in_range: bool = false
 var minigame_running := false
 var minigame_done := false
 var world_key := ""
+var submission_step_key := ""
 
 # 0 = belum mulai
 # 1 = meminta KA1
 # 2 = meminta TS2
 var submission_step: int = 0
 var materials_submitted: bool = false
+var _awaiting_submission: bool = false
 
 
 func _ready() -> void:
@@ -44,22 +50,31 @@ func _ready() -> void:
 	
 	print(animated_sprite.sprite_frames.get_animation_names())
 	animated_sprite.play("default")
+	
+	var base_world_key := WorldState.id_for(self, world_id)
 	world_key = WorldState.id_for(self, world_id) + ":minigame_done"
+	submission_step_key = base_world_key + ":submission_step"
+	
 	minigame_done = WorldState.has_value(world_key)
-
+	materials_submitted = ObjectiveManager.is_completed(submission_objective_id)
+	if materials_submitted:
+		submission_step = 0
+	else:
+		submission_step = clampi(int(WorldState.get_value(submission_step_key, 0)), 0, 2)
+		
 	prompt_label.visible = false
 	
-	inventory_ui.item_submitted.connect(_on_item_submitted)
-	inventory_ui.submission_cancelled.connect(_on_submission_cancelled)
-
-	materials_submitted = ObjectiveManager.is_completed(submission_objective_id)
-
+	if inventory_ui != null:
+		inventory_ui.item_submitted.connect(_on_item_submitted)
+		inventory_ui.submission_cancelled.connect(_on_submission_cancelled)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if minigame_running or PlayerLock.is_locked():
+	if not is_visible_in_tree() or minigame_running or PlayerLock.is_locked():
 		return
-	
+
 	if player_in_range and event.is_action_pressed("interact"):
+		if dialogue_box == null:
+			return
 
 		# Proses penyerahan bahan terlebih dahulu
 		if can_receive_submission and ObjectiveManager.is_active(submission_objective_id) and not materials_submitted:
@@ -71,10 +86,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if not dialogue_box.is_active:
 			print("Starting dialogue...")
 			print("Dialogue lines: ", dialogue_lines_before)
-			
+
 			prompt_label.visible = false
 			dialogue_box.start_dialogue(_get_current_dialogue())
-
 		else:
 			# Melanjutkan dialogue
 			dialogue_box.next_line()
@@ -85,46 +99,57 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 		get_viewport().set_input_as_handled()
 
-
 # Memulai submission sesuai urutan item
 func _start_material_submission() -> void:
+	if inventory_ui == null:
+		push_warning("NPC (%s): InventoryUi tidak ditemukan untuk submission." % name)
+		return
+
 	if submission_step == 0:
 		submission_step = 1
+		WorldState.set_value(submission_step_key, submission_step)
 
+	_awaiting_submission = true
 	if submission_step == 1:
 		inventory_ui.open_for_submission("KA1")
-
 	elif submission_step == 2:
 		inventory_ui.open_for_submission("TS2")
 
 
 # Dipanggil ketika item berhasil diserahkan
 func _on_item_submitted() -> void:
+	if not _awaiting_submission:
+		return
 
 	if submission_step == 1:
 		print("KA1 berhasil diserahkan")
-
 		ObjectiveManager.add_progress(submission_objective_id, 1)
 
 		# Lanjut meminta TS2
 		submission_step = 2
+		WorldState.set_value(submission_step_key, submission_step)
 		inventory_ui.open_for_submission("TS2")
 
 	elif submission_step == 2:
 		print("TS2 berhasil diserahkan")
-
 		ObjectiveManager.add_progress(submission_objective_id, 1)
 
 		# Semua bahan sudah diserahkan
 		submission_step = 0
+		_awaiting_submission = false
 		materials_submitted = true
+		WorldState.set_value(submission_step_key, submission_step)
 
 		print("Semua bahan berhasil diserahkan!")
-		dialogue_box.start_dialogue(dialogue_lines_after)
-
+		if dialogue_box != null:
+			dialogue_box.start_dialogue(dialogue_lines_after)
 
 # Jika pemain membatalkan submission
 func _on_submission_cancelled() -> void:
+	if not _awaiting_submission:
+		return
+	_awaiting_submission = false
+	WorldState.set_value(submission_step_key, submission_step)
 	# Progress yang sudah berhasil tidak diulang.
 	# Submission berikutnya akan tetap meminta item yang belum diserahkan.
 	print("Submission dibatalkan")
@@ -143,7 +168,7 @@ func _on_interaction_area_body_exited(body: Node2D) -> void:
 		player_in_range = false
 		prompt_label.visible = false
 
-		if dialogue_box.is_active:
+		if dialogue_box != null and dialogue_box.is_active:
 			dialogue_box.end_dialogue()
 
 
@@ -162,6 +187,7 @@ func _on_dialogue_finished() -> void:
 		_start_minigame()
 	else:
 		_report_progress()
+		_try_save_checkpoint()
 
 
 func _start_minigame() -> void:
@@ -198,3 +224,20 @@ func _on_minigame_finished(success: bool, check: Node) -> void:
 		minigame_done = true
 		WorldState.set_value(world_key)
 		_report_progress()
+		_try_save_checkpoint()
+
+func _try_save_checkpoint() -> void:
+	if not sets_checkpoint_on_dialogue:
+		return
+	if checkpoint_order <= CheckpointManager.current_order():
+		return
+
+	var respawn_pos := global_position
+	if checkpoint_respawn_marker != null:
+		respawn_pos = checkpoint_respawn_marker.global_position
+	else:
+		var player := get_tree().get_first_node_in_group("player") as Node2D
+		if player != null:
+			respawn_pos = player.global_position
+
+	CheckpointManager.save_checkpoint(checkpoint_order, respawn_pos)
