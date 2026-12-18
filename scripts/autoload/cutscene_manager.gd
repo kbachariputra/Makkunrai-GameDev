@@ -20,15 +20,17 @@ var _cam_panned: bool = false
 var _cam_orig_top_level: bool = false
 var _cam_orig_global_pos: Vector2 = Vector2.ZERO
 var _cam_orig_offset: Vector2 = Vector2.ZERO
+var _owner_node: Node = null
+var _owner_exit_callable: Callable = Callable()
 
-
-func begin_cutscene(cutscene_id: String = "") -> int:
+func begin_cutscene(cutscene_id: String = "", owner_node: Node = null) -> int:
 	if is_playing:
 		cancel()
 
 	_run_id += 1
 	is_playing = true
 	current_cutscene_id = cutscene_id
+	_track_owner(owner_node, _run_id)
 
 	if not _locked_by_cutscene:
 		PlayerLock.lock()
@@ -57,6 +59,7 @@ func is_token_active(token: int) -> bool:
 
 func _release_cutscene_state(force_stop_dialogue: bool) -> void:
 	var finished_id := current_cutscene_id
+	_untrack_owner()
 	is_playing = false
 	current_cutscene_id = ""
 
@@ -65,9 +68,9 @@ func _release_cutscene_state(force_stop_dialogue: bool) -> void:
 			actor.set("is_cutscene_controlled", false)
 	_controlled_actors.clear()
 
-	if force_stop_dialogue:
+	if force_stop_dialogue and get_tree() != null:
 		var dialogue_box := get_tree().get_first_node_in_group("dialogue_ui")
-		if dialogue_box != null and dialogue_box.is_active:
+		if is_instance_valid(dialogue_box) and "is_active" in dialogue_box and dialogue_box.get("is_active") and dialogue_box.has_method("end_dialogue"):
 			dialogue_box.end_dialogue()
 
 	_restore_camera_immediate()
@@ -391,3 +394,26 @@ func _play_safe(sprite: AnimatedSprite2D, anim_name: String) -> void:
 	if sprite.sprite_frames.has_animation(anim_name):
 		if sprite.animation != anim_name or not sprite.is_playing():
 			sprite.play(anim_name)
+
+func _track_owner(owner_node: Node, token: int) -> void:
+	_untrack_owner()
+	var target: Node = owner_node if is_instance_valid(owner_node) else (get_tree().current_scene if get_tree() != null else null)
+	if not is_instance_valid(target):
+		return
+	_owner_node = target
+	_owner_exit_callable = _on_owner_tree_exiting.bind(target, token)
+	if not _owner_node.tree_exiting.is_connected(_owner_exit_callable):
+		_owner_node.tree_exiting.connect(_owner_exit_callable)
+
+
+func _untrack_owner() -> void:
+	if is_instance_valid(_owner_node) and _owner_exit_callable.is_valid():
+		if _owner_node.tree_exiting.is_connected(_owner_exit_callable):
+			_owner_node.tree_exiting.disconnect(_owner_exit_callable)
+	_owner_node = null
+	_owner_exit_callable = Callable()
+
+
+func _on_owner_tree_exiting(owner: Node, token: int) -> void:
+	if _owner_node == owner and token == _run_id and is_playing:
+		cancel() 

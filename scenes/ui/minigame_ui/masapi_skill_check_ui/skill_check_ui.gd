@@ -38,6 +38,8 @@ var hits := 0
 var misses := 0
 var _run_id := 0
 var active := false
+var _owns_lock := false
+var _owns_hold_lock := false
 
 func _ready() -> void:
 	visible = false
@@ -55,8 +57,11 @@ func start() -> void:
 	hits = 0
 	misses = 0
 	_reset_masapi()
+	_owns_hold_lock = not PlayerLock.hold_locks
 	PlayerLock.lock()
-	PlayerLock.hold_locks = true
+	_owns_lock = true
+	if _owns_hold_lock:
+		PlayerLock.hold_locks = true
 	if not SanityManager.sanity_depleted.is_connected(_on_sanity_depleted):
 		SanityManager.sanity_depleted.connect(_on_sanity_depleted)
 	ring.zone_size_deg = zone_size_deg
@@ -86,7 +91,8 @@ func _check() -> void:
 	var offset := fposmod(needle_angle - ring.zone_start_deg, 360.0)
 	var success := offset <= zone_size_deg
 	check_resolved.emit(success)
-	if not PlayerLock.hold_locks: return
+	if not _owns_lock or run_id != _run_id:
+		return
 	
 	var wait_time := pause_between_checks
 	if success:
@@ -100,7 +106,7 @@ func _check() -> void:
 		misses += 1
 	
 	await get_tree().create_timer(wait_time).timeout
-	if not is_inside_tree() or run_id != _run_id or not PlayerLock.hold_locks:
+	if not is_inside_tree() or run_id != _run_id or not _owns_lock:
 		return
 	
 	if hits >= required_hits:
@@ -111,21 +117,28 @@ func _check() -> void:
 		_begin_check()
 
 func _end(success: bool) -> void:
-	if not PlayerLock.hold_locks:
+	if not _owns_lock:
 		return
 	_run_id += 1
-	PlayerLock.hold_locks = false
 	active = false
 	visible = false
 	_reset_masapi()
-	PlayerLock.unlock()
 	if SanityManager.sanity_depleted.is_connected(_on_sanity_depleted):
 		SanityManager.sanity_depleted.disconnect(_on_sanity_depleted)
+	_release_lock()
 	finished.emit(success)
 
 func _exit_tree() -> void:
-	if PlayerLock.hold_locks:
+	if SanityManager.sanity_depleted.is_connected(_on_sanity_depleted):
+		SanityManager.sanity_depleted.disconnect(_on_sanity_depleted)
+	_release_lock()
+
+func _release_lock() -> void:
+	if _owns_hold_lock:
 		PlayerLock.hold_locks = false
+		_owns_hold_lock = false
+	if _owns_lock:
+		_owns_lock = false
 		PlayerLock.unlock()
 
 func _on_sanity_depleted() -> void:

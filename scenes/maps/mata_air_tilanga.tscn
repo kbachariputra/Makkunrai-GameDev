@@ -177,6 +177,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_vbmls"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctscf"]
 size = Vector2(347, 283)
 
@@ -277,7 +279,6 @@ frame_progress = 0.32362685
 
 [node name="JumpscareLayer" type="CanvasLayer" parent="." unique_id=873704362]
 layer = 50
-visible = false
 
 [node name="BlackoutRect" type="ColorRect" parent="JumpscareLayer" unique_id=1325924114]
 anchors_preset = 15
@@ -296,6 +297,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.47843137, 0.043137256, 0.043137256, 1)
+
+[node name="BomboJumpscare" type="AnimatedSprite2D" parent="JumpscareLayer" unique_id=501128917]
+position = Vector2(583, 309)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_vbmls")
 
 [node name="StageEndLabel" type="Label" parent="JumpscareLayer" unique_id=415683756]
 anchors_preset = 12

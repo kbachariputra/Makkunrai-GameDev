@@ -41,7 +41,10 @@ func _ready() -> void:
 		push_warning("[PrologCutscene] Stream video prolog belum diisi di Inspector VideoPlayer!")
 		_go_to_next_scene()
 		return
-
+	
+	if has_node("/root/AudioManager"):
+		AudioManager.fade_out_music_and_ambience(0.4)
+	
 	video_player.play()
 	_fade_in()
 

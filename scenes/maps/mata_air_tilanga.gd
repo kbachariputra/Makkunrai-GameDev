@@ -34,13 +34,18 @@ const CUTSCENE_BOMBO_KEY := "cutscene:tilanga_bombo_jumpscare"
 @export var night_transition_duration: float = 1.8
 @export var jumpscare_start_scale: Vector2 = Vector2(2.0, 2.0)
 @export var jumpscare_end_scale: Vector2 = Vector2(9.0, 9.0)
-@export var jumpscare_duration: float = 0.55
+@export var jumpscare_duration: float = 2.0
 @export var stage_end_text: String = ""
 @export_file("*.tscn") var next_scene_path: String = ""
 @export var back_button_text: String = "Kembali"
 @export var back_button_delay: float = 1.2
 ## Scene tujuan tombol Back (misalnya scene main_menu). Jika kosong, memakai next_scene_path.
 @export_file("*.tscn") var back_scene_path: String = ""
+## True = setelah jumpscare, layar kembali ke map dengan map_exit aktif (lanjut menuju Desa).
+## False = berhenti di layar hitam + BackButton (jika back_scene_path / next_scene_path diisi).
+@export var resume_to_exit_after_bombo: bool = false
+## Opsional (hanya untuk mode BackButton jika target langsung ke desa.tscn tanpa lewat map_exit).
+@export var return_to_desa_objective_id: String = ""
 
 @export_group("Cutscene 6 - Audio Bombo")
 @export var sfx_ibu_shiver: AudioStream
@@ -120,6 +125,8 @@ func _ready() -> void:
 
 	if not WorldState.has_value(CUTSCENE_ARRIVAL_KEY):
 		_start_cutscene_kedatangan()
+	elif _should_resume_masapi_cutscene():
+		_resume_masapi_cutscene()
 
 
 func _exit_tree() -> void:
@@ -130,6 +137,7 @@ func _exit_tree() -> void:
 	if ObjectiveManager.objectives_loaded.is_connected(_refresh_padati_interact_state):
 		ObjectiveManager.objectives_loaded.disconnect(_refresh_padati_interact_state)
 	_stop_shiver_audio()
+	_bombo_cutscene_token = -1
 
 
 # =========================================================
@@ -361,7 +369,7 @@ func _on_bombo_trigger_body_entered(body: Node2D) -> void:
 
 
 func _play_cutscene_bombo() -> void:
-	var token: int = CutsceneManager.begin_cutscene(CUTSCENE_BOMBO_KEY)
+	var token: int = CutsceneManager.begin_cutscene(CUTSCENE_BOMBO_KEY, self)
 	_bombo_cutscene_token = token
 	if map_exit != null and "monitoring" in map_exit:
 		map_exit.set_deferred("monitoring", false)
@@ -413,7 +421,54 @@ func _play_cutscene_bombo() -> void:
 		if b_anim != &"":
 			bombo_world_sprite.play(b_anim)
 		create_tween().tween_property(bombo_world_sprite, "modulate:a", 1.0, 0.65)
+	
+	_stop_shiver_audio()
+	if has_node("/root/AudioManager"):
+		AudioManager.cut_all_for_horror_beat()
 
+	var ending_path: String = _resolve_ending_scene_path()
+	var should_resume_exit: bool = resume_to_exit_after_bombo or ending_path == ""
+	if not resume_to_exit_after_bombo and ending_path == "":
+		push_warning("[Cutscene 6] back_scene_path dan next_scene_path kosong; setelah jumpscare pemain dikembalikan ke jalur exit menuju Desa agar tidak terkunci di layar hitam.")
+
+	await CutsceneManager.wait(0.35)
+	if not CutsceneManager.is_token_active(token):
+		return
+
+	await _run_bombo_jumpscare(token)
+	if not CutsceneManager.is_token_active(token):
+		return
+
+	WorldState.set_value(CUTSCENE_BOMBO_KEY, true)
+
+	if should_resume_exit:
+		await CutsceneManager.wait(0.8)
+		if not CutsceneManager.is_token_active(token):
+			return
+		_finish_bombo_to_exit(token, cam, original_zoom)
+		return
+
+	if stage_end_label != null and stage_end_text != "":
+		stage_end_label.text = stage_end_text
+		create_tween().tween_property(stage_end_label, "modulate:a", 1.0, 0.9)
+
+	await CutsceneManager.wait(back_button_delay)
+	if not CutsceneManager.is_token_active(token):
+		return
+
+	if cam != null:
+		cam.zoom = original_zoom
+
+	if back_button != null:
+		_show_back_button()
+		return
+
+	# Fallback tanpa BackButton memakai resolver tujuan yang sama
+	_restore_world_exit()
+	_bombo_cutscene_token = -1
+	CutsceneManager.end_cutscene(token)
+	get_tree().change_scene_to_file(ending_path)
+	
 	await CutsceneManager.pan_camera(spawn_pos, 0.9)
 	if not CutsceneManager.is_token_active(token):
 		_stop_shiver_audio()
@@ -432,7 +487,19 @@ func _play_cutscene_bombo() -> void:
 	await CutsceneManager.wait(0.35)
 	if not CutsceneManager.is_token_active(token):
 		return
-
+	
+	if _resolve_ending_scene_path() == "":
+		push_warning("[Cutscene 6] back_scene_path dan next_scene_path belum diisi; membatalkan blackout agar pemain tidak terkunci.")
+		if cam != null:
+			cam.zoom = original_zoom
+		if map_exit != null and "monitoring" in map_exit:
+			map_exit.set_deferred("monitoring", true)
+		if padati_npc != null and padati_npc.has_method("set_interact_enabled"):
+			padati_npc.set_interact_enabled(true)
+		_bombo_cutscene_token = -1
+		CutsceneManager.end_cutscene(token)
+		return
+		
 	await _run_bombo_jumpscare(token)
 	if not CutsceneManager.is_token_active(token):
 		return
@@ -454,10 +521,13 @@ func _play_cutscene_bombo() -> void:
 		return
 
 	# Fallback otomatis hanya jika node BackButton belum ditambahkan
-	if next_scene_path != "":
-		_bombo_cutscene_token = -1
-		CutsceneManager.end_cutscene(token)
-		get_tree().change_scene_to_file(next_scene_path)
+	var target_path: String = _resolve_ending_scene_path()
+	_bombo_cutscene_token = -1
+	CutsceneManager.end_cutscene(token)
+	if target_path != "":
+		get_tree().change_scene_to_file(target_path)
+	elif jumpscare_layer != null:
+		jumpscare_layer.visible = false
 
 
 func _run_bombo_jumpscare(token: int) -> void:
@@ -507,10 +577,34 @@ func _show_back_button() -> void:
 	create_tween().tween_property(back_button, "modulate:a", 1.0, 0.45)
 
 
+func _resolve_ending_scene_path() -> String:
+	return back_scene_path if back_scene_path != "" else next_scene_path
+
+
+func _restore_world_exit() -> void:
+	if map_exit != null and "monitoring" in map_exit:
+		map_exit.set_deferred("monitoring", true)
+	_refresh_padati_interact_state()
+
+
+func _finish_bombo_to_exit(token: int, cam: Camera2D, original_zoom: Vector2) -> void:
+	if blackout_rect != null:
+		blackout_rect.color.a = 0.0
+	if flash_rect != null:
+		flash_rect.color.a = 0.0
+	if jumpscare_layer != null:
+		jumpscare_layer.visible = false
+	if cam != null:
+		cam.zoom = original_zoom
+	_restore_world_exit()
+	_bombo_cutscene_token = -1
+	CutsceneManager.end_cutscene(token)
+
+
 func _on_back_button_pressed() -> void:
 	if _leaving_scene:
 		return
-	var target_path: String = back_scene_path if back_scene_path != "" else next_scene_path
+	var target_path: String = _resolve_ending_scene_path()
 	if target_path == "":
 		push_warning("[Cutscene 6] back_scene_path dan next_scene_path belum diisi di Inspector MataAirTilanga!")
 		return
@@ -519,13 +613,17 @@ func _on_back_button_pressed() -> void:
 	if back_button != null:
 		back_button.disabled = true
 
+	_restore_world_exit()
+	if return_to_desa_objective_id != "" and target_path.get_file() == "desa.tscn" and ObjectiveManager.is_active(return_to_desa_objective_id):
+		ObjectiveManager.add_progress(return_to_desa_objective_id)
+
 	var token_to_end: int = _bombo_cutscene_token
 	_bombo_cutscene_token = -1
 	if token_to_end != -1:
 		CutsceneManager.end_cutscene(token_to_end)
 
 	get_tree().change_scene_to_file(target_path)
-
+	
 # =========================================================
 # Helper Umum, Audio & Animasi
 # =========================================================
@@ -568,29 +666,23 @@ func _shake_node_2d(target: Node2D, base_pos: Vector2, intensity: float, duratio
 
 
 func _fade_out_map_music(duration: float) -> void:
-	if map_music == null:
-		return
-	for child in map_music.get_children():
-		if child is AudioStreamPlayer and child.playing:
-			var player: AudioStreamPlayer = child
-			var orig_vol: float = player.volume_db
-			var tween: Tween = create_tween()
-			tween.tween_property(player, "volume_db", -40.0, maxf(duration, 0.05))
-			tween.tween_callback(func() -> void:
-				if is_instance_valid(player):
-					player.stop()
-					player.volume_db = orig_vol
-			)
+	if has_node("/root/AudioManager"):
+		AudioManager.fade_out_music_and_ambience(duration)
 
 
 func _start_shiver_audio(stream: AudioStream, volume_db: float) -> void:
 	_stop_shiver_audio()
-	_shiver_player = AudioStreamPlayer.new()
-	_shiver_player.stream = stream
-	_shiver_player.volume_db = volume_db
-	add_child(_shiver_player)
-	_shiver_player.play()
-
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	player.bus = &"SFX" if AudioServer.get_bus_index("SFX") != -1 else &"Master"
+	player.finished.connect(func() -> void:
+		if is_instance_valid(player) and player == _shiver_player:
+			player.play()
+	)
+	_shiver_player = player
+	add_child(player)
+	player.play()
 
 func _stop_shiver_audio() -> void:
 	if _shiver_player != null and is_instance_valid(_shiver_player):
@@ -640,3 +732,29 @@ func _resolve_sprite_anim(sprite: AnimatedSprite2D, preferred: StringName) -> St
 		return &"default"
 	var names: PackedStringArray = sprite.sprite_frames.get_animation_names()
 	return StringName(names[0]) if names.size() > 0 else &""
+
+func _should_resume_masapi_cutscene() -> bool:
+	if WorldState.has_value(CUTSCENE_MASAPI_KEY):
+		return false
+	if padati_npc == null:
+		return false
+	if "minigame_done" in padati_npc and bool(padati_npc.get("minigame_done")):
+		return true
+	if "objective_id" in padati_npc:
+		var padati_obj_id: String = str(padati_npc.get("objective_id"))
+		if padati_obj_id != "":
+			return ObjectiveManager.is_completed(padati_obj_id)
+	return false
+
+
+func _resume_masapi_cutscene() -> void:
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	while ScreenFader.is_changing:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if WorldState.has_value(CUTSCENE_MASAPI_KEY) or CutsceneManager.is_playing:
+		return
+	_play_cutscene_masapi_muncul() 

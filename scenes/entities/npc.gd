@@ -33,6 +33,7 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 
 var player_in_range: bool = false
 var minigame_running := false
+var _active_skill_check: Node = null
 var minigame_done := false
 var world_key := ""
 var submission_step_key := ""
@@ -217,6 +218,7 @@ func _start_minigame() -> void:
 	var check = SKILL_CHECK_SCENE.instantiate()
 	check.needle_speed_deg = needle_speed_deg
 	check.zone_size_deg = zone_size_deg
+	_active_skill_check = check
 
 	get_tree().current_scene.add_child(check)
 
@@ -243,8 +245,16 @@ func start_minigame_from_cutscene() -> void:
 	_start_minigame()
 
 func _on_minigame_finished(success: bool, check: Node) -> void:
-	check.queue_free()
+	if check != _active_skill_check:
+		if is_instance_valid(check):
+			check.queue_free()
+		return
+
+	_active_skill_check = null
+	if is_instance_valid(check):
+		check.queue_free()
 	minigame_running = false
+
 	var has_listener := not minigame_completed.get_connections().is_empty()
 	prompt_label.visible = player_in_range and not (success and has_listener)
 
@@ -253,7 +263,7 @@ func _on_minigame_finished(success: bool, check: Node) -> void:
 		WorldState.set_value(world_key)
 		_report_progress()
 		_try_save_checkpoint()
-	
+
 	if has_listener:
 		minigame_completed.emit(success)
 
