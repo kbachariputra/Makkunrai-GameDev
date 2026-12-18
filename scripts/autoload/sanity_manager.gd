@@ -24,3 +24,11 @@ func set_sanity(value: float) -> void:
 	sanity_changed.emit(sanity, MAX_SANITY)
 	if sanity == 0.0:
 		sanity_depleted.emit()
+
+func get_state() -> float:
+	return sanity
+
+func load_state(value: float) -> void:
+	# Dibatasi minimal 1.0 agar load save manual tidak langsung memicu Game Over
+	sanity = clampf(value, 1.0, MAX_SANITY)
+	sanity_changed.emit(sanity, MAX_SANITY)

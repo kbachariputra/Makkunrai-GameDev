@@ -16,11 +16,18 @@ var _step_timer: float = 0.0
 const STEP_INTERVAL := 0.36 # Sesuaikan dengan kecepatan jalan karakter
 
 func _ready() -> void:
+	var load_pos = SaveManager.take_load_position()
+	if load_pos != null:
+		MapRouter.next_spawn_id = ""
+		global_position = load_pos
+		return
+
 	var respawn = CheckpointManager.take_respawn_position()
 	if respawn != null:
 		MapRouter.next_spawn_id = ""
 		global_position = respawn
-	
+		return
+
 	var spawn = MapRouter.take_spawn_position()
 	if spawn != null:
 		global_position = spawn

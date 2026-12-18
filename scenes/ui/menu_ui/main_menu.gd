@@ -2,9 +2,13 @@ extends Control
 
 const FIRST_STAGE := "res://scenes/maps/rumah.tscn"
 
+@onready var title_label: Label = $title_label
 @onready var main_panel: VBoxContainer = $MarginContainer/main_panel
 @onready var settings_panel: VBoxContainer = $MarginContainer/settings_panel
 @onready var start_panel: VBoxContainer = $MarginContainer/start_panel
+@onready var save_panel: VBoxContainer = $MarginContainer/save_panel
+@onready var save_slot_ui = $MarginContainer/save_panel/SaveSlotUI
+@onready var load_game_button: Button = $MarginContainer/start_panel/load_game_button
 
 @export_group("Menu Audio")
 @export var sfx_ui_hover: AudioStream
@@ -18,6 +22,12 @@ var _is_starting := false
 func _ready() -> void:
 	start_panel.visible = false
 	settings_panel.visible = false
+	save_panel.visible = false
+	if save_slot_ui.sfx_ui_click == null:
+		save_slot_ui.sfx_ui_click = sfx_ui_click
+	save_slot_ui.closed.connect(_on_save_slot_ui_closed)
+	SaveManager.saves_changed.connect(_update_load_button_state)
+	_update_load_button_state()
 	show_panel(main_panel)
 	_connect_menu_button_audio()
 
@@ -45,15 +55,30 @@ func show_panel(panel: VBoxContainer) -> void:
 	main_panel.visible = false
 	settings_panel.visible = false
 	start_panel.visible = false
+	save_panel.visible = false
 	
 	if panel == null:
 		push_warning("Not any of the known panels (main, start, settings)")
 		return
 	
-	panel.visible = true
+	title_label.visible = (panel != save_panel)
+	panel.visible = true	
+
+func _update_load_button_state() -> void:
+	load_game_button.disabled = not SaveManager.has_any_save()
 
 func _on_start_game_button_pressed() -> void:
 	_play_ui_click()
+	_update_load_button_state()
+	show_panel(start_panel)
+
+func _on_load_game_button_pressed() -> void:
+	_play_ui_click()
+	save_slot_ui.open_load()
+	show_panel(save_panel)
+
+func _on_save_slot_ui_closed() -> void:
+	_update_load_button_state()
 	show_panel(start_panel)
 
 func _on_exit_button_pressed() -> void:

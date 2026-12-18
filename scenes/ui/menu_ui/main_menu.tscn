@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://5c6a6ej6ol55" path="res://assets/audio/sfx/ui/sfx_menu_select.wav" id="2_wji4h"]
 [ext_resource type="PackedScene" uid="uid://b7swnm5vqp08m" path="res://scenes/ui/audio_settings_panel.tscn" id="3_elynj"]
 [ext_resource type="AudioStream" uid="uid://bh3etkm037ebv" path="res://assets/audio/music/main_menu.ogg" id="4_i1jyg"]
+[ext_resource type="PackedScene" uid="uid://cge1w3lurkx1d" path="res://scenes/ui/save_slot_ui.tscn" id="4_qq6te"]
 
 [sub_resource type="GDScript" id="GDScript_62e2m"]
 script/source = "extends Button
@@ -56,7 +57,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="main_panel" type="VBoxContainer" parent="MarginContainer" unique_id=385807742]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -75,7 +75,6 @@ layout_mode = 2
 text = "Quit Game"
 
 [node name="start_panel" type="VBoxContainer" parent="MarginContainer" unique_id=2128627141]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -86,7 +85,6 @@ text = "New Game"
 
 [node name="load_game_button" type="Button" parent="MarginContainer/start_panel" unique_id=1106106420]
 layout_mode = 2
-disabled = true
 text = "Load Game"
 
 [node name="back_button" type="Button" parent="MarginContainer/start_panel" unique_id=83505949]
@@ -105,6 +103,14 @@ layout_mode = 2
 layout_mode = 2
 text = "Back"
 
+[node name="save_panel" type="VBoxContainer" parent="MarginContainer" unique_id=1752248100]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SaveSlotUI" parent="MarginContainer/save_panel" unique_id=478697416 instance=ExtResource("4_qq6te")]
+layout_mode = 2
+
 [node name="MapMusic" type="Node" parent="." unique_id=1288237403]
 script = ExtResource("2_swfu8")
 bgm_stream = ExtResource("4_i1jyg")
@@ -113,5 +119,6 @@ bgm_stream = ExtResource("4_i1jyg")
 [connection signal="pressed" from="MarginContainer/main_panel/settings_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="MarginContainer/main_panel/exit_button" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="MarginContainer/start_panel/new_game_button" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/start_panel/load_game_button" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="MarginContainer/start_panel/back_button" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="MarginContainer/settings_panel/AudioSettingsPanel/back_button" to="." method="_on_back_button_pressed"]

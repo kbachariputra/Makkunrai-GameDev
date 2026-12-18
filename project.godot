@@ -15,6 +15,10 @@ run/main_scene="uid://kxqwntuxkorx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://uk7mr87k7plt"
+
 [autoload]
 
 ObjectiveManager="*uid://dq3joee1wp1bb"
@@ -27,6 +31,7 @@ GameOver="*uid://b6x7dovwnmoka"
 WorldState="*uid://q5p6kgr4ynlv"
 MapRouter="*uid://0nkos1c0j3kg"
 AudioManager="*uid://ca5oi0bow5k74"
+SaveManager="*uid://jwsx2irs0xi6"
 
 [display]
 
