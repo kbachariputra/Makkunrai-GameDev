@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://drt1focgyj40w"]
+
+[ext_resource type="Script" uid="uid://b0kva2b5hox3s" path="res://scenes/ui/in_game_settings.gd" id="1_h80le"]
+[ext_resource type="PackedScene" uid="uid://b7swnm5vqp08m" path="res://scenes/ui/audio_settings_panel.tscn" id="2_h80le"]
+[ext_resource type="AudioStream" uid="uid://5c6a6ej6ol55" path="res://assets/audio/sfx/ui/sfx_menu_select.wav" id="2_w7gvd"]
+
+[node name="InGameSettings" type="CanvasLayer" unique_id=1616740819]
+process_mode = 3
+layer = 50
+script = ExtResource("1_h80le")
+main_menu_scene = "uid://kxqwntuxkorx"
+sfx_ui_click = ExtResource("2_w7gvd")
+
+[node name="SettingsButton" type="Button" parent="." unique_id=2135560816]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -63.0
+offset_bottom = 31.0
+grow_horizontal = 0
+pivot_offset = Vector2(-116, 0)
+text = "Setting"
+
+[node name="Overlay" type="Control" parent="." unique_id=1251586812]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Overlay" unique_id=1330786500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0.45882353, 0.45882353, 0.7647059)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=134087396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=183832103]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/CenterContainer/PanelContainer" unique_id=1864089840]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer" unique_id=671688781]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1065210519]
+layout_mode = 2
+text = "Pengaturan"
+horizontal_alignment = 1
+
+[node name="AudioSettingsPanel" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1263215135 instance=ExtResource("2_h80le")]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1767558639]
+layout_mode = 2
+text = "Lanjutkan"
+
+[node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1597707336]
+layout_mode = 2
+text = "Kembali Ke Main Menu"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqwa3yfm6nvs1" path="res://scenes/ui/menu_ui/main_menu.gd" id="1_yo0lp"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="2_swfu8"]
 [ext_resource type="AudioStream" uid="uid://5c6a6ej6ol55" path="res://assets/audio/sfx/ui/sfx_menu_select.wav" id="2_wji4h"]
+[ext_resource type="PackedScene" uid="uid://b7swnm5vqp08m" path="res://scenes/ui/audio_settings_panel.tscn" id="3_elynj"]
 [ext_resource type="AudioStream" uid="uid://bh3etkm037ebv" path="res://assets/audio/music/main_menu.ogg" id="4_i1jyg"]
 
 [sub_resource type="GDScript" id="GDScript_62e2m"]
@@ -55,6 +56,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="main_panel" type="VBoxContainer" parent="MarginContainer" unique_id=385807742]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -66,7 +68,6 @@ script = SubResource("GDScript_62e2m")
 
 [node name="settings_button" type="Button" parent="MarginContainer/main_panel" unique_id=522516719]
 layout_mode = 2
-disabled = true
 text = "Settings"
 
 [node name="exit_button" type="Button" parent="MarginContainer/main_panel" unique_id=1049611096]
@@ -74,6 +75,7 @@ layout_mode = 2
 text = "Quit Game"
 
 [node name="start_panel" type="VBoxContainer" parent="MarginContainer" unique_id=2128627141]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -92,7 +94,16 @@ layout_mode = 2
 text = "Back"
 
 [node name="settings_panel" type="VBoxContainer" parent="MarginContainer" unique_id=668348941]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="AudioSettingsPanel" parent="MarginContainer/settings_panel" unique_id=1263215135 instance=ExtResource("3_elynj")]
+layout_mode = 2
+
+[node name="back_button" type="Button" parent="MarginContainer/settings_panel/AudioSettingsPanel" unique_id=630129138]
+layout_mode = 2
+text = "Back"
 
 [node name="MapMusic" type="Node" parent="." unique_id=1288237403]
 script = ExtResource("2_swfu8")
@@ -103,3 +114,4 @@ bgm_stream = ExtResource("4_i1jyg")
 [connection signal="pressed" from="MarginContainer/main_panel/exit_button" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="MarginContainer/start_panel/new_game_button" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="MarginContainer/start_panel/back_button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/settings_panel/AudioSettingsPanel/back_button" to="." method="_on_back_button_pressed"]

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://t54vpgbhmu2l" path="res://scenes/ui/dialogues/dialogue_ui.tscn" id="3_136eg"]
 [ext_resource type="PackedScene" uid="uid://cjrpr2vso0xrt" path="res://scenes/ui/inventory_ui/inventory_ui.tscn" id="3_bo48s"]
 [ext_resource type="PackedScene" uid="uid://c1cu7cmgo416e" path="res://scenes/ui/inventory_ui/hotbar.tscn" id="4_8qguk"]
+[ext_resource type="PackedScene" uid="uid://drt1focgyj40w" path="res://scenes/ui/in_game_settings.tscn" id="6_oj5la"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqnrr"]
 bg_color = Color(0.6, 0.85882354, 0.6, 1)
@@ -46,3 +47,5 @@ layout_mode = 2
 [node name="Hotbar" parent="." unique_id=1686859074 instance=ExtResource("4_8qguk")]
 scale = Vector2(1, 1)
 size_flags_vertical = 8
+
+[node name="InGameSettings" parent="." unique_id=1616740819 instance=ExtResource("6_oj5la")]
