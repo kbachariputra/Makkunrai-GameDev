@@ -78,7 +78,6 @@ func _on_load_game_button_pressed() -> void:
 	show_panel(save_panel)
 
 func _on_save_slot_ui_closed() -> void:
-	_play_ui_click()
 	_update_load_button_state()
 	show_panel(start_panel)
 

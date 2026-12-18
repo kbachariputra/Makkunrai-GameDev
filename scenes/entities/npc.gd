@@ -229,6 +229,8 @@ func _on_minigame_finished(success: bool, check: Node) -> void:
 func _try_save_checkpoint() -> void:
 	if not sets_checkpoint_on_dialogue:
 		return
+	if objective_id != "" and not ObjectiveManager.is_completed(objective_id):
+		return
 	if checkpoint_order <= CheckpointManager.current_order():
 		return
 

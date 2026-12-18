@@ -15,25 +15,20 @@ const STAGE_LABELS: Dictionary = {
 var active_slot: int = 0
 var _pending_load_pos: Variant = null
 
-
 func is_valid_slot(slot: int) -> bool:
 	return slot >= 1 and slot <= MAX_SLOTS
-
 
 func slot_path(slot: int) -> String:
 	return SAVE_DIR.path_join("slot_%d.json" % slot)
 
-
 func has_save(slot: int) -> bool:
 	return is_valid_slot(slot) and FileAccess.file_exists(slot_path(slot))
-
 
 func has_any_save() -> bool:
 	for slot in range(1, MAX_SLOTS + 1):
 		if has_save(slot):
 			return true
 	return false
-
 
 func can_save_now() -> bool:
 	var scene := get_tree().current_scene
@@ -152,8 +147,10 @@ func load_slot(slot: int) -> bool:
 	var saved_sanity := float(data.get("sanity", SanityManager.MAX_SANITY))
 	var saved_inv: Dictionary = data.get("inventory", {}) if data.get("inventory") is Dictionary else {}
 	var saved_obj: Dictionary = data.get("objective", {}) if data.get("objective") is Dictionary else {}
-	var saved_world: Dictionary = data.get("world", {}) if data.get("world") is Dictionary else {}
-	var saved_cp: Dictionary = data.get("checkpoint", {}) if data.get("checkpoint") is Dictionary else {}
+	var raw_world: Variant = data.get("world", {})
+	var saved_world: Dictionary = _normalize_world_state(raw_world) if raw_world is Dictionary else {}
+	var raw_cp: Variant = data.get("checkpoint", {})
+	var saved_cp: Dictionary = _normalize_checkpoint_state(raw_cp) if raw_cp is Dictionary else {}
 
 	ScreenFader.changing_scenes(stage_path, func() -> void:
 		get_tree().paused = false
@@ -169,7 +166,6 @@ func load_slot(slot: int) -> bool:
 	)
 	return true
 
-
 func delete_slot(slot: int) -> bool:
 	if not has_save(slot):
 		return false
@@ -181,7 +177,6 @@ func delete_slot(slot: int) -> bool:
 		active_slot = 0
 	saves_changed.emit()
 	return true
-
 
 func take_load_position() -> Variant:
 	if _pending_load_pos == null:
@@ -208,11 +203,63 @@ func _get_active_objective_title() -> String:
 		return "-"
 	return str(actives[0].title)
 
+func _normalize_world_state(raw_world: Dictionary) -> Dictionary:
+	var normalized := raw_world.duplicate(true)
+	for key in normalized.keys():
+		var key_str := str(key)
+		var value: Variant = normalized[key]
+		if key_str.ends_with(":stock") and value is Array:
+			var typed_stock: Array[bool] = []
+			for entry in value:
+				typed_stock.append(bool(entry))
+			normalized[key] = typed_stock
+	return normalized
+
+func _normalize_checkpoint_state(raw_cp: Dictionary) -> Dictionary:
+	var normalized := raw_cp.duplicate(true)
+	var cp_world: Variant = normalized.get("world", null)
+	if cp_world is Dictionary:
+		normalized["world"] = _normalize_world_state(cp_world)
+	var cp_snapshot: Variant = normalized.get("snapshot", null)
+	if cp_snapshot is Dictionary:
+		var snapshot_dict: Dictionary = cp_snapshot
+		var snap_world: Variant = snapshot_dict.get("world", null)
+		if snap_world is Dictionary:
+			snapshot_dict["world"] = _normalize_world_state(snap_world)
+			normalized["snapshot"] = snapshot_dict
+	return normalized
+
+func _validate_json_file(path: String, expected_payload: String) -> bool:
+	var verify_file := FileAccess.open(path, FileAccess.READ)
+	if verify_file == null:
+		return false
+	var content := verify_file.get_as_text()
+	var read_err := verify_file.get_error()
+	verify_file.close()
+
+	if read_err != OK and read_err != ERR_FILE_EOF:
+		return false
+	if content != expected_payload:
+		return false
+
+	var json := JSON.new()
+	return json.parse(content) == OK and json.data is Dictionary
+
+func _remove_file_if_exists(file_path: String) -> void:
+	if FileAccess.file_exists(file_path):
+		var err := DirAccess.remove_absolute(file_path)
+		if err != OK:
+			push_warning("SaveManager: gagal menghapus file sementara %s: %s" % [file_path, error_string(err)])
 
 func _write_json_atomic(path: String, data: Dictionary) -> bool:
 	var dir_err := DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	if dir_err != OK and dir_err != ERR_ALREADY_EXISTS:
 		push_warning("SaveManager: gagal membuat folder save: %s" % error_string(dir_err))
+		return false
+
+	var payload := JSON.stringify(data, "\t")
+	if payload.is_empty():
+		push_warning("SaveManager: hasil serialisasi JSON kosong.")
 		return false
 
 	var tmp_path := path + ".tmp"
@@ -222,18 +269,33 @@ func _write_json_atomic(path: String, data: Dictionary) -> bool:
 		push_warning("SaveManager: gagal membuka file tmp: %s" % error_string(FileAccess.get_open_error()))
 		return false
 
-	file.store_string(JSON.stringify(data, "\t"))
+	var stored_ok := file.store_string(payload)
 	file.flush()
+	var write_err := file.get_error()
 	file.close()
+
+	if not stored_ok or write_err != OK:
+		push_warning("SaveManager: gagal menulis file tmp (stored=%s, err=%s)" % [str(stored_ok), error_string(write_err)])
+		_remove_file_if_exists(tmp_path)
+		return false
+
+	if not _validate_json_file(tmp_path, payload):
+		push_warning("SaveManager: validasi isi file tmp gagal.")
+		_remove_file_if_exists(tmp_path)
+		return false
 
 	var has_existing := FileAccess.file_exists(path)
 	if has_existing:
 		if FileAccess.file_exists(bak_path):
-			DirAccess.remove_absolute(bak_path)
+			var del_bak_err := DirAccess.remove_absolute(bak_path)
+			if del_bak_err != OK:
+				push_warning("SaveManager: gagal menghapus backup lama: %s" % error_string(del_bak_err))
+				_remove_file_if_exists(tmp_path)
+				return false
 		var bak_err := DirAccess.rename_absolute(path, bak_path)
 		if bak_err != OK:
 			push_warning("SaveManager: gagal membuat backup sementara: %s" % error_string(bak_err))
-			DirAccess.remove_absolute(tmp_path)
+			_remove_file_if_exists(tmp_path)
 			return false
 
 	var rename_err := DirAccess.rename_absolute(tmp_path, path)
@@ -241,7 +303,7 @@ func _write_json_atomic(path: String, data: Dictionary) -> bool:
 		push_warning("SaveManager: gagal menyimpan file final: %s" % error_string(rename_err))
 		if has_existing and FileAccess.file_exists(bak_path):
 			DirAccess.rename_absolute(bak_path, path)
-		DirAccess.remove_absolute(tmp_path)
+		_remove_file_if_exists(tmp_path)
 		return false
 
 	if has_existing and FileAccess.file_exists(bak_path):

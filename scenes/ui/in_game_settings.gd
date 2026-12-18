@@ -82,6 +82,9 @@ func _on_resume_button_pressed() -> void:
 func _on_main_menu_button_pressed() -> void:
 	if _is_leaving or ScreenFader.is_changing:
 		return
+	if main_menu_scene.is_empty() or not ResourceLoader.exists(main_menu_scene):
+		push_warning("InGameSettings: main_menu_scene tidak valid (%s)." % main_menu_scene)
+		return
 	_is_leaving = true
 	AudioManager.play_sfx(sfx_ui_click, ui_volume_db)
 	AudioManager.save_audio_settings()
