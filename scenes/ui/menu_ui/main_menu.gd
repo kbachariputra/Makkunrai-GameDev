@@ -18,6 +18,7 @@ var _is_starting := false
 func _ready() -> void:
 	start_panel.visible = false
 	settings_panel.visible = false
+	show_panel(main_panel)
 	_connect_menu_button_audio()
 
 func _connect_menu_button_audio() -> void:

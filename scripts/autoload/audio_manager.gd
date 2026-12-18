@@ -3,6 +3,11 @@ extends Node
 const SFX_POOL_SIZE := 8
 const DEFAULT_FADE_SEC := 1.0
 
+const SETTINGS_PATH := "user://audio_settings.cfg"
+const AUDIO_BUSES: Array[String] = ["Master", "Music", "SFX", "Ambience"]
+
+var _default_bus_volumes: Dictionary = {}
+
 var _music_a: AudioStreamPlayer
 var _music_b: AudioStreamPlayer
 var _active_music: AudioStreamPlayer
@@ -23,6 +28,10 @@ func _ready() -> void:
 
 	for i in SFX_POOL_SIZE:
 		_sfx_pool.append(_create_player("SFX"))
+	
+	for bus_name in AUDIO_BUSES:
+		_default_bus_volumes[bus_name] = get_bus_volume_linear(bus_name)
+	load_audio_settings()
 
 	# Hubungkan sinyal global yang aman (tidak terpanggil massal saat load_state)
 	if has_node("/root/ObjectiveManager"):
@@ -31,6 +40,38 @@ func _ready() -> void:
 		InventoryManager.inventory_full.connect(_on_inventory_full)
 		InventoryManager.selected_changed.connect(_on_hotbar_selected)
 
+# --- PENGATURAN VOLUME & EFEK BUS ---
+func get_bus_volume_linear(bus_name: String) -> float:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx == -1 or AudioServer.is_bus_mute(idx):
+		return 0.0
+	return clampf(db_to_linear(AudioServer.get_bus_volume_db(idx)), 0.0, 1.0)
+
+
+func save_audio_settings() -> void:
+	var config := ConfigFile.new()
+	for bus_name in AUDIO_BUSES:
+		config.set_value("audio", bus_name, get_bus_volume_linear(bus_name))
+	var err := config.save(SETTINGS_PATH)
+	if err != OK:
+		push_warning("Gagal menyimpan pengaturan audio: %s" % error_string(err))
+
+
+func load_audio_settings() -> void:
+	var config := ConfigFile.new()
+	if config.load(SETTINGS_PATH) != OK:
+		return
+	for bus_name in AUDIO_BUSES:
+		var fallback: float = float(_default_bus_volumes.get(bus_name, 1.0))
+		var value: float = float(config.get_value("audio", bus_name, fallback))
+		set_bus_volume_linear(bus_name, value)
+
+
+func reset_audio_settings() -> void:
+	for bus_name in AUDIO_BUSES:
+		var default_val: float = float(_default_bus_volumes.get(bus_name, 1.0))
+		set_bus_volume_linear(bus_name, default_val)
+	save_audio_settings()
 
 func _create_player(bus_name: String) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()

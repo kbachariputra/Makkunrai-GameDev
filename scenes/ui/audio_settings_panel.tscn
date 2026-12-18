@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b7swnm5vqp08m"]
+
+[ext_resource type="Script" uid="uid://cv18on3jqu1o4" path="res://scenes/ui/audio_settings_panel.gd" id="1_45q57"]
+[ext_resource type="AudioStream" uid="uid://5c6a6ej6ol55" path="res://assets/audio/sfx/ui/sfx_menu_select.wav" id="2_w6ibx"]
+
+[node name="AudioSettingsPanel" type="VBoxContainer" unique_id=1751447493]
+offset_right = 109.0
+offset_bottom = 47.0
+script = ExtResource("1_45q57")
+sfx_preview = ExtResource("2_w6ibx")
+
+[node name="MasterRow" type="HBoxContainer" parent="." unique_id=413548842]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MasterRow" unique_id=2028817645]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Master"
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="MasterRow" unique_id=617414440]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="MasterRow" unique_id=2012341316]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="." unique_id=1785079893]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MusicRow" unique_id=1266667413]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Music"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="MusicRow" unique_id=1787784008]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="MusicRow" unique_id=1402468417]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="." unique_id=20805288]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="SfxRow" unique_id=1914699159]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "SFX"
+vertical_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="SfxRow" unique_id=517279785]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="SfxRow" unique_id=835948794]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="AmbienceRow" type="HBoxContainer" parent="." unique_id=501314045]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="AmbienceRow" unique_id=590658895]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Ambience"
+vertical_alignment = 1
+
+[node name="AmbienceSlider" type="HSlider" parent="AmbienceRow" unique_id=2098540842]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="AmbienceRow" unique_id=1900140328]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="ResetButton" type="Button" parent="." unique_id=2003684534]
+layout_mode = 2
+text = "Reset Button"
