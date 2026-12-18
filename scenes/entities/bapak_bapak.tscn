@@ -54,3 +54,4 @@ shape = SubResource("RectangleShape2D_nnt3d")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_tg72y")
 animation = &"bapak_bapak_idle"
+autoplay = "bapak_bapak_idle"

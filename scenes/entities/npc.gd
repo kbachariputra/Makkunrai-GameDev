@@ -1,4 +1,7 @@
 extends StaticBody2D
+signal submission_completed()
+signal minigame_dialogue_requested()
+signal minigame_completed(success: bool)
 
 const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_check_ui/skill_check_ui.tscn")
 
@@ -22,13 +25,15 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 @export var checkpoint_order: int = 1
 @export var checkpoint_respawn_marker: Marker2D = null
 
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+#@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_sprite: AnimatedSprite2D = _resolve_sprite()
 @onready var dialogue_box: CanvasLayer = get_tree().get_first_node_in_group("dialogue_ui")
 @onready var prompt_label: Label = $prompt_label
 @onready var inventory_ui = get_node_or_null("../hud/InventoryUi")
 
 var player_in_range: bool = false
 var minigame_running := false
+var _active_skill_check: Node = null
 var minigame_done := false
 var world_key := ""
 var submission_step_key := ""
@@ -39,6 +44,8 @@ var submission_step_key := ""
 var submission_step: int = 0
 var materials_submitted: bool = false
 var _awaiting_submission: bool = false
+var interact_enabled: bool = true
+var _custom_dialogue: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -48,8 +55,11 @@ func _ready() -> void:
 	if dialogue_box == null:
 		push_error("Dialogue UI tidak ditemukan!")
 	
-	print(animated_sprite.sprite_frames.get_animation_names())
-	animated_sprite.play("default")
+	#print(animated_sprite.sprite_frames.get_animation_names())
+	#animated_sprite.play("default")
+	if animated_sprite != null and animated_sprite.sprite_frames != null:
+		print(animated_sprite.sprite_frames.get_animation_names())
+		_play_idle_animation()
 	
 	var base_world_key := WorldState.id_for(self, world_id)
 	world_key = WorldState.id_for(self, world_id) + ":minigame_done"
@@ -69,7 +79,7 @@ func _ready() -> void:
 		inventory_ui.submission_cancelled.connect(_on_submission_cancelled)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or minigame_running or PlayerLock.is_locked():
+	if not is_visible_in_tree() or not interact_enabled or minigame_running or PlayerLock.is_locked():
 		return
 
 	if player_in_range and event.is_action_pressed("interact"):
@@ -81,7 +91,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_start_material_submission()
 			get_viewport().set_input_as_handled()
 			return
-
+		
+		# Jika cutscene mantra & transisi minigame dikendalikan oleh script map
+		if starts_minigame and not minigame_done and not minigame_dialogue_requested.get_connections().is_empty():
+			prompt_label.visible = false
+			minigame_dialogue_requested.emit()
+			get_viewport().set_input_as_handled()
+			return
+	
 		# Memulai dialogue
 		if not dialogue_box.is_active:
 			print("Starting dialogue...")
@@ -141,8 +158,11 @@ func _on_item_submitted() -> void:
 		WorldState.set_value(submission_step_key, submission_step)
 
 		print("Semua bahan berhasil diserahkan!")
-		if dialogue_box != null:
-			dialogue_box.start_dialogue(dialogue_lines_after)
+		if submission_completed.get_connections().is_empty():
+			if dialogue_box != null:
+				dialogue_box.start_dialogue(dialogue_lines_after)
+		else:
+			submission_completed.emit()
 
 # Jika pemain membatalkan submission
 func _on_submission_cancelled() -> void:
@@ -159,7 +179,7 @@ func _on_submission_cancelled() -> void:
 func _on_interaction_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = true
-		prompt_label.visible = true
+		prompt_label.visible = interact_enabled
 
 
 # Signal ketika pemain meninggalkan jangkauan NPC
@@ -167,9 +187,10 @@ func _on_interaction_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = false
 		prompt_label.visible = false
+		if CutsceneManager.is_playing: return
 
 		if dialogue_box != null and dialogue_box.is_active:
-			dialogue_box.end_dialogue()
+			dialogue_box.end_dialogue() 
 
 
 func _report_progress() -> void:
@@ -197,6 +218,7 @@ func _start_minigame() -> void:
 	var check = SKILL_CHECK_SCENE.instantiate()
 	check.needle_speed_deg = needle_speed_deg
 	check.zone_size_deg = zone_size_deg
+	_active_skill_check = check
 
 	get_tree().current_scene.add_child(check)
 
@@ -210,21 +232,40 @@ func _on_check_resolved(success: bool) -> void:
 		SanityManager.reduce(sanity_penalty_per_miss)
 
 func _get_current_dialogue() -> Array[Dictionary]:
+	if not _custom_dialogue.is_empty():
+		return _custom_dialogue
 	if materials_submitted:
 		return dialogue_lines_after
 	else:
 		return dialogue_lines_before
 
+func start_minigame_from_cutscene() -> void:
+	if minigame_running or minigame_done:
+		return
+	_start_minigame()
+
 func _on_minigame_finished(success: bool, check: Node) -> void:
-	check.queue_free()
+	if check != _active_skill_check:
+		if is_instance_valid(check):
+			check.queue_free()
+		return
+
+	_active_skill_check = null
+	if is_instance_valid(check):
+		check.queue_free()
 	minigame_running = false
-	prompt_label.visible = player_in_range
+
+	var has_listener := not minigame_completed.get_connections().is_empty()
+	prompt_label.visible = player_in_range and not (success and has_listener)
 
 	if success:
 		minigame_done = true
 		WorldState.set_value(world_key)
 		_report_progress()
 		_try_save_checkpoint()
+
+	if has_listener:
+		minigame_completed.emit(success)
 
 func _try_save_checkpoint() -> void:
 	if not sets_checkpoint_on_dialogue:
@@ -243,3 +284,37 @@ func _try_save_checkpoint() -> void:
 			respawn_pos = player.global_position
 
 	CheckpointManager.save_checkpoint(checkpoint_order, respawn_pos)
+
+func _resolve_sprite() -> AnimatedSprite2D:
+	var spr2 := get_node_or_null("AnimatedSprite2D2") as AnimatedSprite2D
+	if spr2 != null and spr2.visible:
+		return spr2
+	var spr1 := get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if spr1 != null:
+		return spr1
+	return spr2
+
+func get_cutscene_sprite() -> AnimatedSprite2D:
+	return animated_sprite
+
+func _play_idle_animation() -> void:
+	if animated_sprite == null or animated_sprite.sprite_frames == null:
+		return
+	for raw in animated_sprite.sprite_frames.get_animation_names():
+		var n := str(raw)
+		if n.ends_with("_idle") or n == "idle":
+			animated_sprite.play(n)
+			return
+	if animated_sprite.sprite_frames.has_animation("default"):
+		animated_sprite.play("default")
+
+func set_custom_dialogue(lines: Array[Dictionary]) -> void:
+	_custom_dialogue = lines
+
+func clear_custom_dialogue() -> void:
+	_custom_dialogue.clear()
+
+func set_interact_enabled(enabled: bool) -> void:
+	interact_enabled = enabled
+	if prompt_label != null:
+		prompt_label.visible = enabled and player_in_range

@@ -1,6 +1,6 @@
 extends Control
 
-const FIRST_STAGE := "res://scenes/maps/rumah.tscn"
+const FIRST_STAGE := "res://scenes/cutscenes/prolog_cutscene.tscn"
 
 @onready var title_label: Label = $title_label
 @onready var main_panel: VBoxContainer = $MarginContainer/main_panel

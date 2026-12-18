@@ -1,27 +1,202 @@
 [gd_scene format=3 uid="uid://b8xtfhv1jt357"]
 
 [ext_resource type="Texture2D" uid="uid://oxc3clhoehmw" path="res://assets/mata_air_tilanga/Mata Air Tilanga (Base).png" id="1_a8l4s"]
-[ext_resource type="Texture2D" uid="uid://b8bbwwi8pktos" path="res://assets/mata_air_tilanga/Mata Air Tilanga.png" id="2_ygxmi"]
+[ext_resource type="Script" uid="uid://ddr13une1jkus" path="res://scenes/maps/mata_air_tilanga.gd" id="1_kfqnq"]
+[ext_resource type="AudioStream" uid="uid://b0m1gm61poxfb" path="res://assets/audio/sfx/ritual/sfx_masapi_ngeraung.wav" id="2_xa166"]
+[ext_resource type="AudioStream" uid="uid://dbr0kf1532dq" path="res://assets/audio/sfx/ritual/sfx_ibu_shiver.ogg" id="3_8pnak"]
 [ext_resource type="PackedScene" uid="uid://u13wlfv7yfnf" path="res://scenes/maps/map_exit.tscn" id="3_bs6rg"]
 [ext_resource type="PackedScene" uid="uid://k6wnrmndhun3" path="res://scenes/entities/sang_ibu.tscn" id="3_ygxmi"]
+[ext_resource type="AudioStream" uid="uid://x4yycsbsypm2" path="res://assets/audio/sfx/ritual/sfx_bombo_giggle.wav" id="4_2r6uy"]
 [ext_resource type="PackedScene" uid="uid://c4clhp3lilnr7" path="res://scenes/ui/item_selection_ui/shop_ui.tscn" id="4_t6dsp"]
 [ext_resource type="PackedScene" uid="uid://el3dkuf11eik" path="res://scenes/entities/pohon.tscn" id="4_u11jo"]
+[ext_resource type="AudioStream" uid="uid://cwghg2p5363o8" path="res://assets/audio/sfx/ritual/sfx_bombo_jumpscare.wav" id="5_7a37d"]
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_k2rqd"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="5_lowsh"]
 [ext_resource type="AudioStream" uid="uid://gaejrfaa30e3" path="res://assets/audio/sfx/ritual/sfx_jampe_jampe.wav" id="6_katm1"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="9_j1j3f"]
 [ext_resource type="AudioStream" uid="uid://clednyr1vx6i0" path="res://assets/audio/ambience/amb_air_terjun_tilanga.ogg" id="10_katm1"]
+[ext_resource type="Texture2D" uid="uid://cdmwknccycwx6" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW00.png" id="10_uf06x"]
+[ext_resource type="Texture2D" uid="uid://cwidrda52k51u" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW01.png" id="11_xa166"]
 [ext_resource type="AudioStream" uid="uid://be2sku4stbtw3" path="res://assets/audio/music/bgm_hutan.ogg" id="11_xsd8s"]
+[ext_resource type="Texture2D" uid="uid://p7xxnyudvseu" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW02.png" id="12_giw42"]
+[ext_resource type="Texture2D" uid="uid://dav5t5vmxfi0k" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW03.png" id="13_phtp4"]
+[ext_resource type="Texture2D" uid="uid://bky4p3c3nrixo" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW04.png" id="14_2b7al"]
+[ext_resource type="Texture2D" uid="uid://wha6so4sgtid" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW05.png" id="15_s17ey"]
+[ext_resource type="Texture2D" uid="uid://c7kl1y1t1k1rc" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW06.png" id="16_sfixy"]
+[ext_resource type="Texture2D" uid="uid://b57t1vsjsohwn" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW07.png" id="17_qgwaw"]
+[ext_resource type="Texture2D" uid="uid://d3u6tpdqdtfgv" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW08.png" id="18_sxke2"]
+[ext_resource type="Texture2D" uid="uid://cioaac88128bc" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW09.png" id="19_8pnak"]
+[ext_resource type="Texture2D" uid="uid://cdqpeu3mqones" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW10 2.png" id="20_2r6uy"]
+[ext_resource type="Texture2D" uid="uid://bye4sr7rvrsw8" path="res://assets/art/bombo/sprite_BOMBO0.png" id="22_qgwaw"]
+[ext_resource type="Texture2D" uid="uid://bm7igy7jlx6ww" path="res://assets/art/bombo/sprite_BOMBO1.png" id="23_sxke2"]
+[ext_resource type="Texture2D" uid="uid://dpi5blaqyq1vf" path="res://assets/art/bombo/sprite_BOMBO2.png" id="24_8pnak"]
+[ext_resource type="Texture2D" uid="uid://df84omjab324w" path="res://assets/art/bombo/sprite_BOMBO3.png" id="25_2r6uy"]
+[ext_resource type="Texture2D" uid="uid://iejqm82do5vg" path="res://assets/art/bombo/sprite_BOMBO4.png" id="26_7a37d"]
+[ext_resource type="Texture2D" uid="uid://il1sa0l21v32" path="res://assets/art/bombo/sprite_BOMBO5.png" id="27_id5mf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ctscf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_uf06x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xa166")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_giw42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_phtp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2b7al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_s17ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sfixy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qgwaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_sxke2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8pnak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_2r6uy")
+}],
+"loop": 0,
+"name": &"emerge",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_uf06x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xa166")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_giw42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_phtp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2b7al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_s17ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sfixy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qgwaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_sxke2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8pnak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_2r6uy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_uf06x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xa166")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_giw42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_phtp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2b7al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_s17ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sfixy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qgwaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_sxke2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8pnak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_2r6uy")
+}],
+"loop": 0,
+"name": &"submerge",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mn8ll"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_qgwaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_sxke2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_8pnak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_2r6uy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_7a37d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_id5mf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vbmls"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctscf"]
+size = Vector2(347, 283)
 
 [node name="MataAirTilanga" type="Node2D" unique_id=496410919]
+script = ExtResource("1_kfqnq")
+masapi_fade_in_duration = 1.2
+masapi_fade_out_duration = 1.2
+sfx_masapi_emerge = ExtResource("2_xa166")
+sfx_masapi_speak = ExtResource("2_xa166")
+sfx_masapi_submerge = ExtResource("2_xa166")
+back_scene_path = "uid://kxqwntuxkorx"
+sfx_ibu_shiver = ExtResource("3_8pnak")
+sfx_bombo_giggle = ExtResource("4_2r6uy")
+sfx_bombo_jumpscare = ExtResource("5_7a37d")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1977714247]
 scale = Vector2(2, 2)
 texture = ExtResource("1_a8l4s")
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1417526252]
-scale = Vector2(2, 2)
-texture = ExtResource("2_ygxmi")
 
 [node name="spawn_points" type="Node2D" parent="." unique_id=949915196]
 
@@ -38,6 +213,12 @@ target_spawn = "from_mata_air"
 completes_objective_id = "kembali_ke_desa"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=986001336]
+
+[node name="MasapiBonga" type="AnimatedSprite2D" parent="WorldObject" unique_id=357982029]
+position = Vector2(-127, 0)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_ctscf")
+animation = &"emerge"
 
 [node name="RitualTree" parent="WorldObject" unique_id=759172908 node_paths=PackedStringArray("checkpoint_respawn_marker") instance=ExtResource("4_u11jo")]
 position = Vector2(0, 192)
@@ -88,6 +269,77 @@ unique_name_in_owner = true
 [node name="TreeCheckpointMarker" type="Marker2D" parent="WorldObject" unique_id=850062407]
 position = Vector2(-121, 292)
 
+[node name="Bombo" type="AnimatedSprite2D" parent="WorldObject" unique_id=1114102385]
+visible = false
+position = Vector2(-768, 468)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_mn8ll")
+frame = 1
+frame_progress = 0.32362685
+
+[node name="JumpscareLayer" type="CanvasLayer" parent="." unique_id=873704362]
+layer = 50
+
+[node name="BlackoutRect" type="ColorRect" parent="JumpscareLayer" unique_id=1325924114]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FlashRect" type="ColorRect" parent="JumpscareLayer" unique_id=297994683]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.47843137, 0.043137256, 0.043137256, 1)
+
+[node name="BomboJumpscare" type="AnimatedSprite2D" parent="JumpscareLayer" unique_id=501128917]
+position = Vector2(583, 309)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_vbmls")
+
+[node name="StageEndLabel" type="Label" parent="JumpscareLayer" unique_id=415683756]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -92.0
+offset_right = 2.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Bersambung..."
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="BackButton" type="Button" parent="JumpscareLayer" unique_id=1588442922]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -64.0
+offset_right = 35.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Kembali"
+
+[node name="NightFogRect" type="ColorRect" parent="." unique_id=617404815]
+z_index = 10
+offset_left = -832.0
+offset_top = -481.0
+offset_right = 773.0
+offset_bottom = 607.0
+color = Color(0.08, 0.11, 0.16, 0)
+
 [node name="ShopUI" parent="." unique_id=95028663 instance=ExtResource("4_t6dsp")]
 visible = false
 
@@ -95,3 +347,26 @@ visible = false
 script = ExtResource("9_j1j3f")
 bgm_stream = ExtResource("11_xsd8s")
 ambience_stream = ExtResource("10_katm1")
+
+[node name="CutsceneMarkers" type="Node2D" parent="." unique_id=1279599672]
+
+[node name="IbuArrivalSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=385790411]
+position = Vector2(-646, 414)
+
+[node name="RitualIbuSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=296791799]
+position = Vector2(-120, 292)
+
+[node name="PondFocusSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=434345784]
+position = Vector2(-118, 129)
+
+[node name="BomboSpawnSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=2029938794]
+position = Vector2(-766, 465)
+
+[node name="NightModulate" type="CanvasModulate" parent="." unique_id=1071700570]
+
+[node name="BomboTrigger" type="Area2D" parent="." unique_id=550580790]
+position = Vector2(-743, 469)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BomboTrigger" unique_id=1685559811]
+position = Vector2(85.5, -3.5)
+shape = SubResource("RectangleShape2D_ctscf")

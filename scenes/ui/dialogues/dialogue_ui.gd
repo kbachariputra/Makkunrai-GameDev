@@ -27,6 +27,8 @@ var _word_end_indices: Array[int] = []
 var _word_index: int = -1
 var _word_timer: float = 0.0
 var _is_typing: bool = false
+var _handles_own_input: bool = false
+var _input_block_frame: int = -1
 
 func _ready() -> void:
 	SanityManager.sanity_depleted.connect(_on_sanity_depleted)
@@ -56,6 +58,25 @@ func start_dialogue(new_lines: Array[Dictionary]) -> void:
 		hotbar.visible = false
 	
 	show_current_line()
+
+func start_cutscene_dialogue(new_lines: Array[Dictionary]) -> void:
+	if new_lines.is_empty():
+		push_warning("Cutscene dialogue started with no lines")
+		return
+	_handles_own_input = true
+	_input_block_frame = Engine.get_process_frames()
+	start_dialogue(new_lines)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_active or not _handles_own_input:
+		return
+	if Engine.get_process_frames() == _input_block_frame:
+		return
+	if event.is_echo():
+		return
+	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		next_line()
+		get_viewport().set_input_as_handled()
 
 func show_current_line() -> void:
 	var current_dialogue = lines[current_line]
@@ -165,6 +186,7 @@ func next_line() -> void:
 		end_dialogue()
 
 func end_dialogue() -> void:
+	_handles_own_input = false
 	#hotbar.visible = true
 	_finish_typing()
 	is_active = false

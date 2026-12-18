@@ -4334,7 +4334,7 @@ tile_set = SubResource("TileSet_6afpv")
 [node name="spawn_points" type="Node2D" parent="." unique_id=779305877]
 
 [node name="default" type="Marker2D" parent="spawn_points" unique_id=44523309 groups=["spawn_points"]]
-position = Vector2(370, 315)
+position = Vector2(170, 780)
 
 [node name="from_desa" type="Marker2D" parent="spawn_points" unique_id=1692331737 groups=["spawn_points"]]
 position = Vector2(1240, 880)
@@ -4347,19 +4347,19 @@ required_objective_id = "periksa_setiap_ruangan_rumah"
 completes_objective_id = "pergi_keluar_rumah"
 
 [node name="dapur_trigger" parent="." unique_id=1967478376 instance=ExtResource("7_1tgbk")]
-position = Vector2(811, 1090)
+position = Vector2(541, 1208)
 objective_id = "periksa_setiap_ruangan_rumah"
 
 [node name="kamar_trigger" parent="." unique_id=2133207716 instance=ExtResource("7_1tgbk")]
-position = Vector2(703, 128)
+position = Vector2(839, 160)
 objective_id = "periksa_setiap_ruangan_rumah"
 
 [node name="ruang_tengah_trigger" parent="." unique_id=211914284 instance=ExtResource("7_1tgbk")]
-position = Vector2(964, 615)
+position = Vector2(1251, 745)
 objective_id = "periksa_setiap_ruangan_rumah"
 
 [node name="sang_ibu" parent="." unique_id=53272092 instance=ExtResource("4_rpiws")]
-position = Vector2(375, 368)
+position = Vector2(175, 768)
 scale = Vector2(1.7, 1.7)
 default_surface = "kayu"
 

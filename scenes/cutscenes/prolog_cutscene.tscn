@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c7jn5acgprkok"]
+
+[ext_resource type="Script" uid="uid://dry5fohr7cawr" path="res://scenes/cutscenes/prolog_cutscene.gd" id="1_43oxw"]
+[ext_resource type="VideoStream" uid="uid://boyscrnlryh15" path="res://assets/cutscenes/Prolog-Makkunrai.ogv" id="2_43oxw"]
+
+[node name="PrologCutscene" type="Control" unique_id=1076516093]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_43oxw")
+next_scene_path = "uid://x0mi418yvdi2"
+
+[node name="Background" type="ColorRect" parent="." unique_id=305491564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="." unique_id=454927373]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.77771
+offset_top = 1.0
+offset_right = -1.777832
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_43oxw")
+expand = true
+
+[node name="SkipButton" type="Button" parent="." unique_id=286888388]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -83.0
+offset_top = 11.0
+offset_right = -23.0
+offset_bottom = 42.0
+grow_horizontal = 0
+text = "Lewati"
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1100283930]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

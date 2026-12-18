@@ -32,6 +32,7 @@ WorldState="*uid://q5p6kgr4ynlv"
 MapRouter="*uid://0nkos1c0j3kg"
 AudioManager="*uid://ca5oi0bow5k74"
 SaveManager="*uid://jwsx2irs0xi6"
+CutsceneManager="*uid://t8lqc22fkrfl"
 
 [display]
 

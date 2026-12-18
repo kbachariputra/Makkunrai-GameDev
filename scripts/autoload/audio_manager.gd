@@ -15,7 +15,7 @@ var _ambience_player: AudioStreamPlayer
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _sfx_index := 0
 var _music_tween: Tween
-
+var _ambience_tween: Tween
 
 func _ready() -> void:
 	# Tetap berjalan saat game di-pause (misalnya saat Game Over / menu)
@@ -87,6 +87,12 @@ func play_music(stream: AudioStream, fade_duration: float = DEFAULT_FADE_SEC) ->
 		stop_music(fade_duration)
 		return
 	if _active_music.playing and _active_music.stream == stream:
+		if _music_tween and _music_tween.is_valid():
+			_music_tween.kill()
+		var other_player := _music_b if _active_music == _music_a else _music_a
+		if other_player.playing:
+			other_player.stop()
+		_active_music.volume_db = 0.0
 		return
 
 	var next_player := _music_b if _active_music == _music_a else _music_a
@@ -106,19 +112,36 @@ func play_music(stream: AudioStream, fade_duration: float = DEFAULT_FADE_SEC) ->
 		_music_tween.tween_property(prev_player, "volume_db", -40.0, fade_duration)
 		_music_tween.chain().tween_callback(prev_player.stop)
 
-
 func stop_music(fade_duration: float = DEFAULT_FADE_SEC) -> void:
-	if not _active_music.playing:
-		return
 	if _music_tween and _music_tween.is_valid():
 		_music_tween.kill()
 
-	_music_tween = create_tween()
-	_music_tween.tween_property(_active_music, "volume_db", -40.0, fade_duration)
-	_music_tween.tween_callback(_active_music.stop)
+	var playing_players: Array[AudioStreamPlayer] = []
+	if _music_a.playing:
+		playing_players.append(_music_a)
+	if _music_b.playing:
+		playing_players.append(_music_b)
+	if playing_players.is_empty():
+		return
+
+	if fade_duration <= 0.0:
+		for player in playing_players:
+			player.stop()
+		return
+
+	_music_tween = create_tween().set_parallel(true)
+	for player in playing_players:
+		_music_tween.tween_property(player, "volume_db", -40.0, fade_duration)
+	_music_tween.chain().tween_callback(func() -> void:
+		for player in playing_players:
+			if is_instance_valid(player):
+				player.stop()
+	)
 
 
 func play_ambience(stream: AudioStream, volume_db: float = 0.0) -> void:
+	if _ambience_tween and _ambience_tween.is_valid():
+		_ambience_tween.kill()
 	if stream == null:
 		_ambience_player.stop()
 		return
@@ -130,14 +153,34 @@ func play_ambience(stream: AudioStream, volume_db: float = 0.0) -> void:
 	_ambience_player.play()
 
 
+func stop_ambience(fade_duration: float = DEFAULT_FADE_SEC) -> void:
+	if _ambience_tween and _ambience_tween.is_valid():
+		_ambience_tween.kill()
+	if not _ambience_player.playing:
+		return
+	if fade_duration <= 0.0:
+		_ambience_player.stop()
+		return
+
+	_ambience_tween = create_tween()
+	_ambience_tween.tween_property(_ambience_player, "volume_db", -40.0, fade_duration)
+	_ambience_tween.tween_callback(_ambience_player.stop)
+
+
+func fade_out_music_and_ambience(fade_duration: float = DEFAULT_FADE_SEC) -> void:
+	stop_music(fade_duration)
+	stop_ambience(fade_duration)
+
+
 func cut_all_for_horror_beat() -> void:
 	# Memotong musik & ambience seketika sebelum kemunculan Bombo
 	if _music_tween and _music_tween.is_valid():
 		_music_tween.kill()
+	if _ambience_tween and _ambience_tween.is_valid():
+		_ambience_tween.kill()
 	_music_a.stop()
 	_music_b.stop()
 	_ambience_player.stop()
-
 
 # --- SFX ONE-SHOT ---
 
