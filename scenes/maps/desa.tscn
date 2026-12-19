@@ -36,8 +36,7 @@
 [ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
 [ext_resource type="AudioStream" uid="uid://cm6jbgh1scrvi" path="res://assets/audio/music/bgm_desa.ogg" id="33_4q3vn"]
 [ext_resource type="Texture2D" uid="uid://b356ojae17ijx" path="res://assets/desa/Jembatanpng.png" id="33_y82qn"]
-[ext_resource type="Shader" uid="uid://vjldcawea6lu" path="res://assets/shaders/outer_map_fog.gdshader" id="37_s8dmu"]
-[ext_resource type="Script" uid="uid://diyxkp6ohedhe" path="res://scripts/outer_map_fog.gd" id="38_mrpsg"]
+[ext_resource type="PackedScene" uid="uid://2jry3pi2d4l7" path="res://scenes/effects/world_fog.tscn" id="37_s8dmu"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
 script = ExtResource("11_2tflj")
@@ -125,20 +124,6 @@ size = Vector2(505, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctscf"]
 size = Vector2(600, 473.5)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ctscf"]
-shader = ExtResource("37_s8dmu")
-shader_parameter/map_min = Vector2(-1804, -583)
-shader_parameter/map_max = Vector2(1856, 659)
-shader_parameter/inner_feather = 110.0
-shader_parameter/outer_solid_dist = 160.0
-shader_parameter/fog_color_inner = Color(0.11, 0.14, 0.16, 0.85)
-shader_parameter/fog_color_outer = Color(0.04, 0.06, 0.08, 1)
-shader_parameter/pixel_size = 4.0
-shader_parameter/noise_scale = 0.0055
-shader_parameter/scroll_speed = 12.0
-shader_parameter/wind_dir_a = Vector2(1, 0.25)
-shader_parameter/wind_dir_b = Vector2(-0.6, 0.35)
 
 [node name="Desa" type="Node2D" unique_id=154898983]
 script = ExtResource("1_6mr2m")
@@ -489,23 +474,4 @@ position = Vector2(1043, -133)
 position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_ctscf")
 
-[node name="WorldFog" type="Node2D" parent="." unique_id=1665192052 node_paths=PackedStringArray("bounds_rect", "fog_rect")]
-z_index = 20
-script = ExtResource("38_mrpsg")
-bounds_rect = NodePath("PlayableBounds")
-fog_rect = NodePath("FogRect")
-
-[node name="PlayableBounds" type="ReferenceRect" parent="WorldFog" unique_id=1528572820]
-offset_left = -1804.0
-offset_top = -583.0
-offset_right = 1856.0
-offset_bottom = 659.0
-mouse_filter = 2
-
-[node name="FogRect" type="ColorRect" parent="WorldFog" unique_id=116358515]
-material = SubResource("ShaderMaterial_ctscf")
-offset_left = -2324.0
-offset_top = -1103.0
-offset_right = 2376.0
-offset_bottom = 1179.0
-mouse_filter = 2
+[node name="WorldFog" parent="." unique_id=122570613 instance=ExtResource("37_s8dmu")]

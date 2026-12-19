@@ -384,7 +384,7 @@ position = Vector2(-120, 292)
 position = Vector2(-118, 129)
 
 [node name="BomboSpawnSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=2029938794]
-position = Vector2(-766, 465)
+position = Vector2(-708, 417)
 
 [node name="NightModulate" type="CanvasModulate" parent="." unique_id=1071700570]
 
@@ -415,3 +415,4 @@ offset_top = -858.0
 offset_right = 1138.0
 offset_bottom = 986.0
 mouse_filter = 2
+color = Color(0.08, 0.14, 0.18, 0.88)
