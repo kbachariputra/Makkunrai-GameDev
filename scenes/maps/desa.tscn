@@ -36,6 +36,7 @@
 [ext_resource type="AudioStream" uid="uid://btc533gjap5qt" path="res://assets/audio/ambience/amb_desa.ogg" id="30_juc7s"]
 [ext_resource type="AudioStream" uid="uid://cm6jbgh1scrvi" path="res://assets/audio/music/bgm_desa.ogg" id="33_4q3vn"]
 [ext_resource type="Texture2D" uid="uid://b356ojae17ijx" path="res://assets/desa/Jembatanpng.png" id="33_y82qn"]
+[ext_resource type="PackedScene" uid="uid://2jry3pi2d4l7" path="res://scenes/effects/world_fog.tscn" id="37_s8dmu"]
 
 [sub_resource type="Resource" id="Resource_xilbg"]
 script = ExtResource("11_2tflj")
@@ -152,12 +153,14 @@ target_spawn = "from_desa"
 position = Vector2(2007, -145)
 target_scene = "uid://b8xtfhv1jt357"
 target_spawn = "from_desa"
+required_objective_id = "serahkan_bahan_persembahan"
 completes_objective_id = "pergi_ke_mata_air"
 
 [node name="WorldObject" type="Node2D" parent="." unique_id=1653820320]
 y_sort_enabled = true
 
 [node name="DecorativeBuildings" type="Node2D" parent="WorldObject" unique_id=99831166]
+z_index = 1
 y_sort_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldObject/DecorativeBuildings" unique_id=439965149]
@@ -209,6 +212,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("10_11ah2")
 
 [node name="InteractiveBuildings" type="Node2D" parent="WorldObject" unique_id=1109343824]
+z_index = 1
 y_sort_enabled = true
 
 [node name="toko_sayur" parent="WorldObject/InteractiveBuildings" unique_id=386641937 instance=ExtResource("3_i64iw")]
@@ -228,6 +232,7 @@ position = Vector2(-914, 462)
 building_data = SubResource("Resource_mf4ji")
 
 [node name="padati" parent="WorldObject" unique_id=915670387 instance=ExtResource("24_mf4ji")]
+z_index = 1
 position = Vector2(1169, -206)
 npc_name = "Padati"
 objective_id = "temui_padati"
@@ -257,10 +262,13 @@ dialogue_lines_after = Array[Dictionary]([{
 can_receive_submission = true
 
 [node name="AmboSalle" parent="WorldObject" unique_id=1352311939 instance=ExtResource("25_y82qn")]
+z_index = 1
 position = Vector2(-1567, 121)
 scale = Vector2(1.25, 1.25)
 
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("8_l2s4h")]
+z_index = 1
+y_sort_enabled = true
 position = Vector2(348, -224)
 scale = Vector2(1.25, 1.25)
 default_surface = "rumput"
@@ -272,30 +280,37 @@ scale = Vector2(0.5, 0.5)
 unique_name_in_owner = true
 
 [node name="IbuIbu" parent="WorldObject" unique_id=772037841 instance=ExtResource("27_5avt1")]
+z_index = 1
 position = Vector2(-1244, 141)
 scale = Vector2(1.25, 1.25)
 
 [node name="IbuIbu2" parent="WorldObject" unique_id=1699381928 instance=ExtResource("27_5avt1")]
+z_index = 1
 position = Vector2(-1097, 141)
 scale = Vector2(1.25, 1.25)
 
 [node name="IbuIbu3" parent="WorldObject" unique_id=815954003 instance=ExtResource("27_5avt1")]
+z_index = 1
 position = Vector2(-202, -248)
 scale = Vector2(1.25, 1.25)
 
 [node name="IbuIbu4" parent="WorldObject" unique_id=1038821800 instance=ExtResource("27_5avt1")]
+z_index = 1
 position = Vector2(36.99997, -220.00002)
 scale = Vector2(1.25, 1.25)
 
 [node name="AnakAnak" parent="WorldObject" unique_id=1134278553 instance=ExtResource("28_y82qn")]
+z_index = 1
 position = Vector2(-1270, 148)
 scale = Vector2(1.25, 1.25)
 
 [node name="AnakAnak2" parent="WorldObject" unique_id=705634820 instance=ExtResource("28_y82qn")]
+z_index = 1
 position = Vector2(-226, -237)
 scale = Vector2(1.25, 1.25)
 
 [node name="BapakBapak" parent="WorldObject" unique_id=1678498648 instance=ExtResource("29_oj58q")]
+z_index = 1
 position = Vector2(-22, -224)
 
 [node name="collision" type="Node2D" parent="." unique_id=2122643628]
@@ -389,6 +404,10 @@ shape = SubResource("RectangleShape2D_n1p0m")
 position = Vector2(1681.75, 399.75)
 shape = SubResource("RectangleShape2D_j8xf7")
 
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=1297685169]
+position = Vector2(2423, -126)
+shape = SubResource("RectangleShape2D_j8xf7")
+
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="collision/MapBoundary" unique_id=1919175188]
 position = Vector2(1895, -497.25)
 shape = SubResource("RectangleShape2D_ta7fy")
@@ -411,12 +430,14 @@ ambience_stream = ExtResource("30_juc7s")
 ambience_volume_db = 1.0
 
 [node name="jembatan_dan_pohon" type="Node2D" parent="." unique_id=1351099340]
+y_sort_enabled = true
 
 [node name="pohon" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=2000273018]
 scale = Vector2(2, 2)
 texture = ExtResource("28_11ah2")
 
 [node name="Sprite2D" type="Sprite2D" parent="jembatan_dan_pohon" unique_id=1236893764]
+z_index = 1
 scale = Vector2(2, 2)
 texture = ExtResource("33_y82qn")
 
@@ -452,3 +473,5 @@ position = Vector2(1043, -133)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneMarkers/PadatiTrigger" unique_id=806991603]
 position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_ctscf")
+
+[node name="WorldFog" parent="." unique_id=122570613 instance=ExtResource("37_s8dmu")]

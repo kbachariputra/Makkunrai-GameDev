@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://fmfcd4vhchl2" path="res://scenes/ui/hud.tscn" id="5_k2rqd"]
 [ext_resource type="PackedScene" uid="uid://bawepsrr3mt3o" path="res://scenes/entities/npc.tscn" id="5_lowsh"]
 [ext_resource type="AudioStream" uid="uid://gaejrfaa30e3" path="res://assets/audio/sfx/ritual/sfx_jampe_jampe.wav" id="6_katm1"]
+[ext_resource type="Texture2D" uid="uid://0gp26nswu6bb" path="res://assets/mata_air_tilanga/Mata Air Tilanga (Collision 2).png" id="7_2r6uy"]
 [ext_resource type="Script" uid="uid://b410i5cablvcg" path="res://scripts/map_music.gd" id="9_j1j3f"]
 [ext_resource type="AudioStream" uid="uid://clednyr1vx6i0" path="res://assets/audio/ambience/amb_air_terjun_tilanga.ogg" id="10_katm1"]
 [ext_resource type="Texture2D" uid="uid://cdmwknccycwx6" path="res://assets/art/masapi_bonga/sprite_MASAPI KECIL NEW00.png" id="10_uf06x"]
@@ -33,6 +34,8 @@
 [ext_resource type="Texture2D" uid="uid://df84omjab324w" path="res://assets/art/bombo/sprite_BOMBO3.png" id="25_2r6uy"]
 [ext_resource type="Texture2D" uid="uid://iejqm82do5vg" path="res://assets/art/bombo/sprite_BOMBO4.png" id="26_7a37d"]
 [ext_resource type="Texture2D" uid="uid://il1sa0l21v32" path="res://assets/art/bombo/sprite_BOMBO5.png" id="27_id5mf"]
+[ext_resource type="Script" uid="uid://diyxkp6ohedhe" path="res://scripts/outer_map_fog.gd" id="34_7a37d"]
+[ext_resource type="Shader" uid="uid://vjldcawea6lu" path="res://assets/shaders/outer_map_fog.gdshader" id="35_id5mf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ctscf"]
 animations = [{
@@ -182,6 +185,20 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctscf"]
 size = Vector2(347, 283)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_id5mf"]
+shader = ExtResource("35_id5mf")
+shader_parameter/map_min = Vector2(-695, -338)
+shader_parameter/map_max = Vector2(618, 466)
+shader_parameter/inner_feather = 110.0
+shader_parameter/outer_solid_dist = 160.0
+shader_parameter/fog_color_inner = Color(0.11, 0.14, 0.16, 0.85)
+shader_parameter/fog_color_outer = Color(0.04, 0.06, 0.08, 1)
+shader_parameter/pixel_size = 4.0
+shader_parameter/noise_scale = 0.0055
+shader_parameter/scroll_speed = 12.0
+shader_parameter/wind_dir_a = Vector2(1, 0.25)
+shader_parameter/wind_dir_b = Vector2(-0.6, 0.35)
+
 [node name="MataAirTilanga" type="Node2D" unique_id=496410919]
 script = ExtResource("1_kfqnq")
 masapi_fade_in_duration = 1.2
@@ -197,6 +214,12 @@ sfx_bombo_jumpscare = ExtResource("5_7a37d")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1977714247]
 scale = Vector2(2, 2)
 texture = ExtResource("1_a8l4s")
+
+[node name="Sprite2D (Hutan)" type="Sprite2D" parent="." unique_id=657664425]
+z_index = 1
+y_sort_enabled = true
+scale = Vector2(2, 2)
+texture = ExtResource("7_2r6uy")
 
 [node name="spawn_points" type="Node2D" parent="." unique_id=949915196]
 
@@ -254,7 +277,7 @@ checkpoint_respawn_marker = NodePath("../TreeCheckpointMarker")
 [node name="StaticBody2D" type="StaticBody2D" parent="WorldObject/collision" unique_id=1293077047]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WorldObject/collision/StaticBody2D" unique_id=1414310431]
-polygon = PackedVector2Array(-831, 398, -754, 398, -689, 329, -689, 241, -720, 241, -720, -241, -447, -241, -447, -182, -480, -182, -480, -149, -512, -149, -512, -70, -505, -70, -505, 183, -472, 190, -472, 215, -441, 223, -441, 247, 314, 250, 314, 223, 346, 213, 346, 190, 380, 180, 379, 158, 412, 149, 412, -59, 423, -70, 422, -84, 407, -88, 407, -122, 376, -122, 376, -152, 345, -152, 345, -183, 313, -185, 313, -217, 237, -217, 237, -274, 339, -274, 339, -365, 383, -365, 388, -329, 422, -322, 457, -293, 471, -274, 484, -270, 522, -273, 552, -272, 596, -275, 623, -275, 623, 236, 429, 434, 146, 434, 146, 464, 48, 464, -16, 536, -16, 607, 771, 609, 770, -487, -842, -486)
+polygon = PackedVector2Array(-831, 398, -754, 398, -689, 329, -689, 241, -720, 241, -720, -241, -447, -241, -447, -182, -480, -182, -480, -149, -512, -149, -512, -70, -505, -70, -505, 183, -472, 190, -472, 215, -441, 223, -441, 247, 314, 250, 314, 223, 346, 213, 346, 190, 380, 180, 379, 158, 412, 149, 412, -59, 423, -70, 422, -84, 407, -88, 407, -122, 376, -122, 376, -152, 345, -152, 345, -183, 313, -185, 313, -217, 237, -217, 237, -274, 339, -274, 339, -365, 383, -365, 388, -329, 422, -322, 457, -293, 471, -274, 484, -270, 522, -273, 552, -272, 596, -275, 623, -275, 623, 236, 429, 434, 146, 434, 146, 464, 48, 464, -16, 536, -16, 607, -831, 608, -832, 669, 774, 669, 770, -487, -894, -487, -898, 607, -831, 608)
 
 [node name="sang_ibu" parent="WorldObject" unique_id=53272092 instance=ExtResource("3_ygxmi")]
 position = Vector2(-665.99976, 453.99994)
@@ -279,6 +302,7 @@ frame_progress = 0.32362685
 
 [node name="JumpscareLayer" type="CanvasLayer" parent="." unique_id=873704362]
 layer = 50
+visible = false
 
 [node name="BlackoutRect" type="ColorRect" parent="JumpscareLayer" unique_id=1325924114]
 anchors_preset = 15
@@ -360,7 +384,7 @@ position = Vector2(-120, 292)
 position = Vector2(-118, 129)
 
 [node name="BomboSpawnSpot" type="Marker2D" parent="CutsceneMarkers" unique_id=2029938794]
-position = Vector2(-766, 465)
+position = Vector2(-708, 417)
 
 [node name="NightModulate" type="CanvasModulate" parent="." unique_id=1071700570]
 
@@ -370,3 +394,25 @@ position = Vector2(-743, 469)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BomboTrigger" unique_id=1685559811]
 position = Vector2(85.5, -3.5)
 shape = SubResource("RectangleShape2D_ctscf")
+
+[node name="WorldFog" type="Node2D" parent="." unique_id=1823785048 node_paths=PackedStringArray("bounds_rect", "fog_rect")]
+z_index = 20
+script = ExtResource("34_7a37d")
+bounds_rect = NodePath("PlayableBounds")
+fog_rect = NodePath("FogRect")
+
+[node name="PlayableBounds" type="ReferenceRect" parent="WorldFog" unique_id=1473227168]
+offset_left = -695.0
+offset_top = -338.0
+offset_right = 618.0
+offset_bottom = 466.0
+mouse_filter = 2
+
+[node name="FogRect" type="ColorRect" parent="WorldFog" unique_id=528476550]
+material = SubResource("ShaderMaterial_id5mf")
+offset_left = -1215.0
+offset_top = -858.0
+offset_right = 1138.0
+offset_bottom = 986.0
+mouse_filter = 2
+color = Color(0.08, 0.14, 0.18, 0.88)

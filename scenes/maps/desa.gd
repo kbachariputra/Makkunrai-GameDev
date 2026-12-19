@@ -253,9 +253,9 @@ func _play_cutscene_pertemuan_padati() -> void:
 	if not CutsceneManager.is_token_active(token):
 		return
 
-	WorldState.set_value(CUTSCENE_BRIDGE_KEY, true)
-	if padati != null and padati.has_method("set_custom_dialogue"):
-		padati.set_custom_dialogue(_get_bridge_waiting_lines())
+	WorldState.set_value(CUTSCENE_PADATI_KEY, true)
+	if ObjectiveManager.is_active(OBJ_TEMUI_PADATI):
+		ObjectiveManager.add_progress(OBJ_TEMUI_PADATI)
 	CutsceneManager.end_cutscene(token)
 
 func _on_padati_submission_completed() -> void:
@@ -320,7 +320,9 @@ func _play_cutscene_padati_ke_jembatan() -> void:
 			return
 
 	WorldState.set_value(CUTSCENE_BRIDGE_KEY, true)
-	CutsceneManager.end_cutscene(token) 
+	if padati != null and padati.has_method("set_custom_dialogue"):
+		padati.set_custom_dialogue(_get_bridge_waiting_lines())
+	CutsceneManager.end_cutscene(token)
 
 func _get_bridge_waiting_lines() -> Array[Dictionary]:
 	return [

@@ -11,13 +11,14 @@
 bg_color = Color(0.6, 0.85882354, 0.6, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qguk"]
-bg_color = Color(0.6, 0.20392157, 0.6, 1)
+bg_color = Color(0.078431375, 0.06666667, 0.0627451, 1)
 
 [node name="hud" type="CanvasLayer" unique_id=1422023191]
 layer = 10
 script = ExtResource("1_0mwgc")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=90593771]
+custom_minimum_size = Vector2(280, 0)
 offset_right = 244.0
 offset_bottom = 40.0
 theme_override_constants/margin_left = 10

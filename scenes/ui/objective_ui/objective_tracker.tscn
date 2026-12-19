@@ -1,14 +1,47 @@
 [gd_scene format=3 uid="uid://bsmc5qy6ii8q4"]
 
 [ext_resource type="Script" uid="uid://bhsftlbtbw0ci" path="res://scenes/ui/objective_ui/objective_tracker.gd" id="1_nv804"]
-[ext_resource type="PackedScene" uid="uid://b6hnbb2bnar41" path="res://scenes/ui/objective_ui/objective_row.tscn" id="2_qds3a"]
 
-[node name="objective_tracker" type="VBoxContainer" unique_id=1833514098]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ctscf"]
+bg_color = Color(0.050980393, 0.07058824, 0.08627451, 0.78039217)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72156864, 0.6117647, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 10.0
+expand_margin_top = 8.0
+expand_margin_right = 10.0
+expand_margin_bottom = 8.0
+
+[node name="objective_tracker" type="PanelContainer" unique_id=184026559]
+custom_minimum_size = Vector2(280, 0)
+offset_right = 6.0
+offset_bottom = 50.0
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(10.155, 7.925)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ctscf")
 script = ExtResource("1_nv804")
 
-[node name="objective_row" parent="." unique_id=1583288392 instance=ExtResource("2_qds3a")]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1708412900]
 layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="description" type="Label" parent="." unique_id=244568911]
-custom_maximum_size = Vector2(50, 50)
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1583547184]
+custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.8901961, 0.7137255, 1)
+theme_override_font_sizes/font_size = 14
+text = "Misi Aktif"
+autowrap_mode = 3
+
+[node name="SubObjectiveLabel" type="Label" parent="VBoxContainer" unique_id=1496178681]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3

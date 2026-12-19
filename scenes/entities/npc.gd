@@ -15,7 +15,7 @@ const SKILL_CHECK_SCENE := preload("res://scenes/ui/minigame_ui/masapi_skill_che
 @export var needle_speed_deg := 180.0
 @export var zone_size_deg := 50.0
 @export var sanity_penalty_per_miss := 25.0
-@export var world_id = ""
+@export var world_id: String = ""
 @export var dialogue_lines_before: Array[Dictionary] = []
 @export var dialogue_lines_after: Array[Dictionary] = []
 @export var can_receive_submission := false
@@ -46,6 +46,8 @@ var materials_submitted: bool = false
 var _awaiting_submission: bool = false
 var interact_enabled: bool = true
 var _custom_dialogue: Array[Dictionary] = []
+var _in_dialogue: bool = false
+var _interact_cooldown_until_ms: int = 0
 
 
 func _ready() -> void:
@@ -62,7 +64,7 @@ func _ready() -> void:
 		_play_idle_animation()
 	
 	var base_world_key := WorldState.id_for(self, world_id)
-	world_key = WorldState.id_for(self, world_id) + ":minigame_done"
+	world_key = base_world_key + ":minigame_done"
 	submission_step_key = base_world_key + ":submission_step"
 	
 	minigame_done = WorldState.has_value(world_key)
@@ -72,49 +74,66 @@ func _ready() -> void:
 	else:
 		submission_step = clampi(int(WorldState.get_value(submission_step_key, 0)), 0, 2)
 		
-	prompt_label.visible = false
+	if prompt_label != null:
+		prompt_label.visible = false
 	
 	if inventory_ui != null:
 		inventory_ui.item_submitted.connect(_on_item_submitted)
 		inventory_ui.submission_cancelled.connect(_on_submission_cancelled)
+	
+	if dialogue_box != null:
+		if dialogue_box.has_signal("dialogue_completed") and not dialogue_box.dialogue_completed.is_connected(_on_dialogue_completed):
+			dialogue_box.dialogue_completed.connect(_on_dialogue_completed)
+		if dialogue_box.has_signal("dialogue_ended") and not dialogue_box.dialogue_ended.is_connected(_on_dialogue_ended):
+			dialogue_box.dialogue_ended.connect(_on_dialogue_ended)
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or not interact_enabled or minigame_running or PlayerLock.is_locked():
+	if has_node("/root/CutsceneManager") and not CutsceneManager.cutscene_ended.is_connected(_on_cutscene_ended):
+		CutsceneManager.cutscene_ended.connect(_on_cutscene_ended)
+
+func _exit_tree() -> void:
+	if is_instance_valid(dialogue_box):
+		if dialogue_box.has_signal("dialogue_completed") and dialogue_box.dialogue_completed.is_connected(_on_dialogue_completed):
+			dialogue_box.dialogue_completed.disconnect(_on_dialogue_completed)
+		if dialogue_box.has_signal("dialogue_ended") and dialogue_box.dialogue_ended.is_connected(_on_dialogue_ended):
+			dialogue_box.dialogue_ended.disconnect(_on_dialogue_ended)
+	if has_node("/root/CutsceneManager") and CutsceneManager.cutscene_ended.is_connected(_on_cutscene_ended):
+		CutsceneManager.cutscene_ended.disconnect(_on_cutscene_ended)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or not interact_enabled or minigame_running:
+		return
+	if CutsceneManager.is_playing or PlayerLock.is_locked():
+		return
+	if Time.get_ticks_msec() < _interact_cooldown_until_ms:
+		return
+	if dialogue_box == null or dialogue_box.is_active:
+		return
+	if not player_in_range or not event.is_action_pressed("interact") or event.is_echo():
 		return
 
-	if player_in_range and event.is_action_pressed("interact"):
-		if dialogue_box == null:
-			return
-
-		# Proses penyerahan bahan terlebih dahulu
-		if can_receive_submission and ObjectiveManager.is_active(submission_objective_id) and not materials_submitted:
-			_start_material_submission()
-			get_viewport().set_input_as_handled()
-			return
-		
-		# Jika cutscene mantra & transisi minigame dikendalikan oleh script map
-		if starts_minigame and not minigame_done and not minigame_dialogue_requested.get_connections().is_empty():
-			prompt_label.visible = false
-			minigame_dialogue_requested.emit()
-			get_viewport().set_input_as_handled()
-			return
-	
-		# Memulai dialogue
-		if not dialogue_box.is_active:
-			print("Starting dialogue...")
-			print("Dialogue lines: ", dialogue_lines_before)
-
-			prompt_label.visible = false
-			dialogue_box.start_dialogue(_get_current_dialogue())
-		else:
-			# Melanjutkan dialogue
-			dialogue_box.next_line()
-
-			if not dialogue_box.is_active:
-				prompt_label.visible = true
-				_on_dialogue_finished()
-
+	# Proses penyerahan bahan terlebih dahulu
+	if can_receive_submission and ObjectiveManager.is_active(submission_objective_id) and not materials_submitted:
+		_start_material_submission()
 		get_viewport().set_input_as_handled()
+		return
+
+	# Jika cutscene mantra & transisi minigame dikendalikan oleh script map
+	if starts_minigame and not minigame_done and not minigame_dialogue_requested.get_connections().is_empty():
+		if prompt_label != null:
+			prompt_label.visible = false
+		minigame_dialogue_requested.emit()
+		get_viewport().set_input_as_handled()
+		return
+
+	# Memulai dialog (lanjut/tutup dialog ditangani langsung oleh dialogue_ui.gd)
+	_in_dialogue = true
+	if prompt_label != null:
+		prompt_label.visible = false
+	dialogue_box.start_dialogue(_get_current_dialogue())
+	if not dialogue_box.is_active:
+		_in_dialogue = false
+		_refresh_prompt()
+	get_viewport().set_input_as_handled()
 
 # Memulai submission sesuai urutan item
 func _start_material_submission() -> void:
@@ -127,6 +146,8 @@ func _start_material_submission() -> void:
 		WorldState.set_value(submission_step_key, submission_step)
 
 	_awaiting_submission = true
+	if prompt_label != null:
+		prompt_label.visible = false
 	if submission_step == 1:
 		inventory_ui.open_for_submission("KA1")
 	elif submission_step == 2:
@@ -160,7 +181,13 @@ func _on_item_submitted() -> void:
 		print("Semua bahan berhasil diserahkan!")
 		if submission_completed.get_connections().is_empty():
 			if dialogue_box != null:
+				_in_dialogue = true
+				if prompt_label != null:
+					prompt_label.visible = false
 				dialogue_box.start_dialogue(dialogue_lines_after)
+				if not dialogue_box.is_active:
+					_in_dialogue = false
+					_refresh_prompt()
 		else:
 			submission_completed.emit()
 
@@ -173,25 +200,59 @@ func _on_submission_cancelled() -> void:
 	# Progress yang sudah berhasil tidak diulang.
 	# Submission berikutnya akan tetap meminta item yang belum diserahkan.
 	print("Submission dibatalkan")
+	_refresh_prompt()
 
 
 # Signal ketika pemain memasuki jangkauan NPC
 func _on_interaction_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = true
-		prompt_label.visible = interact_enabled
+		_refresh_prompt()
 
 
 # Signal ketika pemain meninggalkan jangkauan NPC
 func _on_interaction_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = false
-		prompt_label.visible = false
-		if CutsceneManager.is_playing: return
+		_refresh_prompt()
+		if CutsceneManager.is_playing:
+			return
+		if _in_dialogue and dialogue_box != null and dialogue_box.is_active:
+			dialogue_box.end_dialogue(false)
 
-		if dialogue_box != null and dialogue_box.is_active:
-			dialogue_box.end_dialogue() 
+func set_interact_enabled(enabled: bool) -> void:
+	interact_enabled = enabled
+	_refresh_prompt()
 
+func _on_dialogue_completed() -> void:
+	if not _in_dialogue:
+		return
+	_in_dialogue = false
+	_interact_cooldown_until_ms = Time.get_ticks_msec() + 180
+	_on_dialogue_finished()
+	_refresh_prompt()
+
+func _on_dialogue_ended() -> void:
+	if _in_dialogue:
+		_in_dialogue = false
+		_interact_cooldown_until_ms = Time.get_ticks_msec() + 180
+	_refresh_prompt()
+
+func _on_cutscene_ended(_cutscene_id: String) -> void:
+	_refresh_prompt()
+
+func _refresh_prompt() -> void:
+	if prompt_label == null:
+		return
+	var dialogue_active: bool = dialogue_box != null and bool(dialogue_box.is_active)
+	prompt_label.visible = (
+		interact_enabled
+		and player_in_range
+		and not minigame_running
+		and not CutsceneManager.is_playing
+		and not PlayerLock.is_locked()
+		and not dialogue_active
+	)
 
 func _report_progress() -> void:
 	if objective_id == "":
@@ -210,10 +271,10 @@ func _on_dialogue_finished() -> void:
 		_report_progress()
 		_try_save_checkpoint()
 
-
 func _start_minigame() -> void:
 	minigame_running = true
-	prompt_label.visible = false
+	if prompt_label != null:
+		prompt_label.visible = false
 
 	var check = SKILL_CHECK_SCENE.instantiate()
 	check.needle_speed_deg = needle_speed_deg
@@ -225,7 +286,6 @@ func _start_minigame() -> void:
 	check.finished.connect(_on_minigame_finished.bind(check))
 	check.check_resolved.connect(_on_check_resolved)
 	check.start()
-
 
 func _on_check_resolved(success: bool) -> void:
 	if not success:
@@ -256,11 +316,15 @@ func _on_minigame_finished(success: bool, check: Node) -> void:
 	minigame_running = false
 
 	var has_listener := not minigame_completed.get_connections().is_empty()
-	prompt_label.visible = player_in_range and not (success and has_listener)
+	if success and has_listener:
+		if prompt_label != null:
+			prompt_label.visible = false
+	else:
+		_refresh_prompt()
 
 	if success:
 		minigame_done = true
-		WorldState.set_value(world_key)
+		WorldState.set_value(world_key, true)
 		_report_progress()
 		_try_save_checkpoint()
 
@@ -313,8 +377,3 @@ func set_custom_dialogue(lines: Array[Dictionary]) -> void:
 
 func clear_custom_dialogue() -> void:
 	_custom_dialogue.clear()
-
-func set_interact_enabled(enabled: bool) -> void:
-	interact_enabled = enabled
-	if prompt_label != null:
-		prompt_label.visible = enabled and player_in_range

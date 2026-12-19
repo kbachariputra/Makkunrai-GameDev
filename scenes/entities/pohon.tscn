@@ -28,7 +28,7 @@ offset_top = 91.0
 offset_right = 62.0
 offset_bottom = 114.0
 theme_override_font_sizes/font_size = 16
-text = "[Spasi] Interaksi"
+text = "[E] Interaksi"
 horizontal_alignment = 1
 vertical_alignment = 1
 
