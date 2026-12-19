@@ -105,7 +105,7 @@ func _check() -> void:
 		AudioManager.play_sfx(sfx_skill_fail, -4.0)
 		misses += 1
 	
-	await get_tree().create_timer(wait_time).timeout
+	await get_tree().create_timer(wait_time, false).timeout
 	if not is_inside_tree() or run_id != _run_id or not _owns_lock:
 		return
 	

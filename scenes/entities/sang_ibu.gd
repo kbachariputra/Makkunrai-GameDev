@@ -9,7 +9,7 @@ extends CharacterBody2D
 @export var footsteps_rumput: Array[AudioStream] = []
 
 # movement speed constant
-const SPEED = 500
+const SPEED = 200
 
 var _active_surfaces: Array[String] = []
 var _step_timer: float = 0.0

@@ -43,7 +43,7 @@ const CUTSCENE_BOMBO_KEY := "cutscene:tilanga_bombo_jumpscare"
 @export_file("*.tscn") var back_scene_path: String = ""
 ## True = setelah jumpscare, layar kembali ke map dengan map_exit aktif (lanjut menuju Desa).
 ## False = berhenti di layar hitam + BackButton (jika back_scene_path / next_scene_path diisi).
-@export var resume_to_exit_after_bombo: bool = false
+@export var resume_to_exit_after_bombo: bool = true
 ## Opsional (hanya untuk mode BackButton jika target langsung ke desa.tscn tanpa lewat map_exit).
 @export var return_to_desa_objective_id: String = ""
 
@@ -421,7 +421,25 @@ func _play_cutscene_bombo() -> void:
 		if b_anim != &"":
 			bombo_world_sprite.play(b_anim)
 		create_tween().tween_property(bombo_world_sprite, "modulate:a", 1.0, 0.65)
-	
+
+	await CutsceneManager.pan_camera(spawn_pos, 0.9)
+	if not CutsceneManager.is_token_active(token):
+		_stop_shiver_audio()
+		return
+
+	var zoom_tween: Tween = null
+	if cam != null:
+		zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		zoom_tween.tween_property(cam, "zoom", original_zoom * 1.18, 0.8)
+
+	var encounter_lines: Array[Dictionary] = [_line("Sang Ibu", "Siapa... yang berdiri di ujung jalan itu?")]
+	await CutsceneManager.play_dialogue(encounter_lines)
+	if not CutsceneManager.is_token_active(token):
+		_stop_shiver_audio()
+		if is_instance_valid(zoom_tween):
+			zoom_tween.kill()
+		return
+
 	_stop_shiver_audio()
 	if has_node("/root/AudioManager"):
 		AudioManager.cut_all_for_horror_beat()
@@ -429,14 +447,18 @@ func _play_cutscene_bombo() -> void:
 	var ending_path: String = _resolve_ending_scene_path()
 	var should_resume_exit: bool = resume_to_exit_after_bombo or ending_path == ""
 	if not resume_to_exit_after_bombo and ending_path == "":
-		push_warning("[Cutscene 6] back_scene_path dan next_scene_path kosong; setelah jumpscare pemain dikembalikan ke jalur exit menuju Desa agar tidak terkunci di layar hitam.")
+		push_warning("[Cutscene 6] back_scene_path dan next_scene_path kosong; pemain dikembalikan ke jalur exit menuju Desa agar tidak terkunci di layar hitam.")
 
 	await CutsceneManager.wait(0.35)
 	if not CutsceneManager.is_token_active(token):
+		if is_instance_valid(zoom_tween):
+			zoom_tween.kill()
 		return
 
 	await _run_bombo_jumpscare(token)
 	if not CutsceneManager.is_token_active(token):
+		if is_instance_valid(zoom_tween):
+			zoom_tween.kill()
 		return
 
 	WorldState.set_value(CUTSCENE_BOMBO_KEY, true)
@@ -444,7 +466,11 @@ func _play_cutscene_bombo() -> void:
 	if should_resume_exit:
 		await CutsceneManager.wait(0.8)
 		if not CutsceneManager.is_token_active(token):
+			if is_instance_valid(zoom_tween):
+				zoom_tween.kill()
 			return
+		if is_instance_valid(zoom_tween):
+			zoom_tween.kill()
 		_finish_bombo_to_exit(token, cam, original_zoom)
 		return
 
@@ -454,8 +480,12 @@ func _play_cutscene_bombo() -> void:
 
 	await CutsceneManager.wait(back_button_delay)
 	if not CutsceneManager.is_token_active(token):
+		if is_instance_valid(zoom_tween):
+			zoom_tween.kill()
 		return
 
+	if is_instance_valid(zoom_tween):
+		zoom_tween.kill()
 	if cam != null:
 		cam.zoom = original_zoom
 
@@ -463,72 +493,13 @@ func _play_cutscene_bombo() -> void:
 		_show_back_button()
 		return
 
-	# Fallback tanpa BackButton memakai resolver tujuan yang sama
+	# Fallback tanpa BackButton memakai resolver tujuan dan progres objektif yang sama
 	_restore_world_exit()
+	if return_to_desa_objective_id != "" and ending_path.get_file() == "desa.tscn" and ObjectiveManager.is_active(return_to_desa_objective_id):
+		ObjectiveManager.add_progress(return_to_desa_objective_id)
 	_bombo_cutscene_token = -1
 	CutsceneManager.end_cutscene(token)
 	get_tree().change_scene_to_file(ending_path)
-	
-	await CutsceneManager.pan_camera(spawn_pos, 0.9)
-	if not CutsceneManager.is_token_active(token):
-		_stop_shiver_audio()
-		return
-
-	if cam != null:
-		create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).tween_property(cam, "zoom", original_zoom * 1.18, 0.8)
-
-	var encounter_lines: Array[Dictionary] = [_line("Sang Ibu", "Siapa... yang berdiri di ujung jalan itu?")]
-	await CutsceneManager.play_dialogue(encounter_lines)
-	if not CutsceneManager.is_token_active(token):
-		_stop_shiver_audio()
-		return
-
-	_stop_shiver_audio()
-	await CutsceneManager.wait(0.35)
-	if not CutsceneManager.is_token_active(token):
-		return
-	
-	if _resolve_ending_scene_path() == "":
-		push_warning("[Cutscene 6] back_scene_path dan next_scene_path belum diisi; membatalkan blackout agar pemain tidak terkunci.")
-		if cam != null:
-			cam.zoom = original_zoom
-		if map_exit != null and "monitoring" in map_exit:
-			map_exit.set_deferred("monitoring", true)
-		if padati_npc != null and padati_npc.has_method("set_interact_enabled"):
-			padati_npc.set_interact_enabled(true)
-		_bombo_cutscene_token = -1
-		CutsceneManager.end_cutscene(token)
-		return
-		
-	await _run_bombo_jumpscare(token)
-	if not CutsceneManager.is_token_active(token):
-		return
-
-	if stage_end_label != null and stage_end_text != "":
-		stage_end_label.text = stage_end_text
-		create_tween().tween_property(stage_end_label, "modulate:a", 1.0, 0.9)
-
-	WorldState.set_value(CUTSCENE_BOMBO_KEY, true)
-	await CutsceneManager.wait(back_button_delay)
-	if not CutsceneManager.is_token_active(token):
-		return
-
-	if cam != null:
-		cam.zoom = original_zoom
-
-	if back_button != null:
-		_show_back_button()
-		return
-
-	# Fallback otomatis hanya jika node BackButton belum ditambahkan
-	var target_path: String = _resolve_ending_scene_path()
-	_bombo_cutscene_token = -1
-	CutsceneManager.end_cutscene(token)
-	if target_path != "":
-		get_tree().change_scene_to_file(target_path)
-	elif jumpscare_layer != null:
-		jumpscare_layer.visible = false
-
 
 func _run_bombo_jumpscare(token: int) -> void:
 	if jumpscare_layer != null:
@@ -596,6 +567,8 @@ func _finish_bombo_to_exit(token: int, cam: Camera2D, original_zoom: Vector2) ->
 		jumpscare_layer.visible = false
 	if cam != null:
 		cam.zoom = original_zoom
+	if bombo_world_sprite != null:
+		bombo_world_sprite.visible = false
 	_restore_world_exit()
 	_bombo_cutscene_token = -1
 	CutsceneManager.end_cutscene(token)

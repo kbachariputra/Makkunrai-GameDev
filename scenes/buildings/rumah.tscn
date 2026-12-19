@@ -29,7 +29,7 @@ offset_left = -62.0
 offset_top = 129.0
 offset_right = 62.0
 offset_bottom = 152.0
-text = "[Spasi] Interaksi"
+text = "[E] Interaksi"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="[rumah]interaction_area" to="." method="_on_rumahinteraction_area_body_entered"]

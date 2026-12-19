@@ -229,7 +229,7 @@ offset_bottom = -25.0
 grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
 theme_override_font_sizes/font_size = 20
-text = "[ Spasi ] Bicara"
+text = "[E] Bicara"
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=550622719]
