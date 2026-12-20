@@ -226,7 +226,6 @@ animations = [{
 layer = 9
 script = ExtResource("1_vp72a")
 max_misses = 4
-required_hits = 2
 sfx_skill_success = ExtResource("2_gxc8a")
 sfx_skill_fail = ExtResource("3_uxay1")
 sfx_masapi_open_it_mouth = ExtResource("4_uxay1")
